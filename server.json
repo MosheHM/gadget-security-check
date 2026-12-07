@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MosheHM/aliexpress-security-mcp",
+  "title": "AliExpress Security Scorer",
+  "description": "Security risk score for AliExpress/marketplace electronics, with live CVE (NVD, CIRCL, KEV) lookups.",
+  "repository": {
+    "url": "https://github.com/MosheHM/aliexpress-security-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://aliexpress-security-mcp.vercel.app",
+  "version": "0.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aliexpress-security-mcp.vercel.app/mcp"
+    }
+  ]
+}

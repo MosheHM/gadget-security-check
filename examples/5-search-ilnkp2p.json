@@ -1,0 +1,98 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "## Vulnerability search: “iLnkP2P” — 3 shown of 3\nSources: nvd=cached(3), circl=cached(3), github=cached, cisa-kev=cached\n\n- 🟡 **CVE-2022-38970** [medium 6.5] — published 2022-09-26, modified 2026-06-17 — ieGeek IG20 hipcam RealServer V1.0 is vulnerable to Incorrect Access Control. The algorithm used to generate device IDs (UIDs) for devices that utilize Shenzhen Yunni Technology iLnkP2P suffers from a predictability flaw ([link](https://nvd.nist.gov/vuln/detail/CVE-2022-38970); via nvd+circl)\n- 🟠 **CVE-2019-11220** [high 8.1] — published 2019-04-26, modified 2026-06-17 — An authentication flaw in Shenzhen Yunni Technology iLnkP2P allows remote attackers to actively intercept user-to-device traffic in cleartext, including video streams and device credentials. ([link](https://nvd.nist.gov/vuln/detail/CVE-2019-11220); via nvd+circl)\n- 🟠 **CVE-2019-11219** [high 8.2] — published 2019-04-26, modified 2026-06-17 — The algorithm used to generate device IDs (UIDs) for devices that utilize Shenzhen Yunni Technology iLnkP2P suffers from a predictability flaw that allows remote attackers to establish direct connections to arbitrary dev ([link](https://nvd.nist.gov/vuln/detail/CVE-2019-11219); via nvd+circl)\n\n_Keyword matching is fuzzy: verify that each CVE applies to the exact product/firmware._"
+    }
+  ],
+  "structuredContent": {
+    "query": "iLnkP2P",
+    "results": [
+      {
+        "id": "CVE-2022-38970",
+        "aliases": [],
+        "severity": "medium",
+        "cvss": 6.5,
+        "cvssVersion": "3.1",
+        "published": "2022-09-26T11:15:09.770Z",
+        "modified": "2026-06-17T04:57:20.980Z",
+        "summary": "ieGeek IG20 hipcam RealServer V1.0 is vulnerable to Incorrect Access Control. The algorithm used to generate device IDs (UIDs) for devices that utilize Shenzhen Yunni Technology iLnkP2P suffers from a predictability flaw that allows remote attackers to establish direct connections to arbitrary devices.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-38970",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.realinfosec.net/cybersecurity-news/iegeek-vulnerabilities-still-prevalent-in-2022-amazon-ft-ig20/",
+          "https://www.realinfosec.net/cybersecurity-news/iegeek-vulnerabilities-still-prevalent-in-2022-amazon-ft-ig20/"
+        ]
+      },
+      {
+        "id": "CVE-2019-11220",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 8.1,
+        "cvssVersion": "3.0",
+        "published": "2019-04-26T19:29:00.400Z",
+        "modified": "2026-06-17T02:12:33.913Z",
+        "summary": "An authentication flaw in Shenzhen Yunni Technology iLnkP2P allows remote attackers to actively intercept user-to-device traffic in cleartext, including video streams and device credentials.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11220",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://hacked.camera/",
+          "https://hacked.camera/"
+        ]
+      },
+      {
+        "id": "CVE-2019-11219",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 8.2,
+        "cvssVersion": "3.0",
+        "published": "2019-04-26T19:29:00.337Z",
+        "modified": "2026-06-17T02:12:33.790Z",
+        "summary": "The algorithm used to generate device IDs (UIDs) for devices that utilize Shenzhen Yunni Technology iLnkP2P suffers from a predictability flaw that allows remote attackers to establish direct connections to arbitrary devices.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11219",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://hacked.camera/",
+          "https://hacked.camera/"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source": "nvd",
+        "status": "cached",
+        "count": 3
+      },
+      {
+        "source": "circl",
+        "status": "cached",
+        "count": 3
+      },
+      {
+        "source": "github",
+        "status": "cached",
+        "count": 0
+      },
+      {
+        "source": "cisa-kev",
+        "status": "cached",
+        "count": 0,
+        "note": "catalog 2026.12.07, 1815 entries"
+      }
+    ],
+    "totalBeforeLimit": 3,
+    "generatedAt": "2026-12-07T21:40:13.279Z",
+    "notes": [
+      "Keyword matching is fuzzy: verify that each CVE applies to the exact product/firmware."
+    ]
+  }
+}

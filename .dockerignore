@@ -1,0 +1,13 @@
+node_modules
+dist
+cache-data
+.env
+.env.*
+!.env.example
+examples
+scripts
+api
+public
+.git
+.github
+*.log

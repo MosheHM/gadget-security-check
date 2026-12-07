@@ -1,0 +1,318 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "## 🔴 Security risk 77/100 — HIGH (confidence: medium)\n**Product:** Type-C Wired Wireless CarPlay Android Auto USB Adapter for Mazda 2 3 6 CX3 CX5 CX8 CX9 MX5 Demio Miata TK78669U0C Retrofit  Kit — seller: Stone's Store — US $52.46\n**Category:** Wireless CarPlay / Android Auto adapter\n**Basis:** Category/metadata heuristics applied to the parsed product page. No device was inspected.\n\n### Issues\n- **[critical] Unauthenticated, unsigned firmware update over Wi-Fi** — Researched dongles (Mayton AutoPro2/Lylink, Herilary C-4) accept firmware uploads on an unauthenticated HTTP CGI endpoint with no signature check (MD5 only) — anyone on the dongle's hotspot can get persistent root in about a minute.\n  - _Mitigation:_ Treat the dongle's Wi-Fi as hostile; prefer a wired USB connection; unplug when parked.\n  - _Refs:_ https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research , https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9\n- **[high] Shared hardcoded Wi-Fi/root credentials across the model family** — The same Wi-Fi password and root password (weak DES crypt) were found across all units of a model, often not changeable from the UI. Default IP 192.168.1.101 with HTTP-only admin is typical.\n  - _Mitigation:_ Change the hotspot password if the UI allows it; if not, assume anyone nearby can join.\n  - _Refs:_ https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research , https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9\n- **[high] Unauthenticated Bluetooth services / outdated CarPlay stack** — RFCOMM channels accepted connections without pairing and the CarPlay libraries predated 2025 AirBorne patches. Some models expose ADB/root shell at boot.\n  - _Refs:_ https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research , https://github.com/gxcreator/aa-smartbox-re\n- **[high] CarPlay/AirPlay SDK RCE (AirBorne, CVE-2025-24132) unlikely to be patched** — Apple fixed the AirPlay SDK / CarPlay plug-in in April 2025, but Oligo reported that few vendors shipped it. Dongles with a known Wi-Fi password and 'Just Works' Bluetooth pairing are reachable for zero-click RCE. CarlinKit CPC200-CCPA also accepted unsigned USB update packages (CVE-2025-2763).\n  - _Refs:_ https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface , https://support.apple.com/en-us/122403 , https://www.zerodayinitiative.com/advisories/ZDI-25-179/\n- **[high] Live: recent high/critical CVEs for “CarPlay”** — Live search found 8 matching records. Fresh (≤365d) high/critical: CVE-2020-36904 (9.3), CVE-2020-36903 (8.5). Keyword match: verify it applies to this exact device and firmware.\n  - _Mitigation:_ Check the vendor's firmware changelog for these CVE ids before buying; prefer models with fixed firmware.\n  - _Refs:_ https://vulnerability.circl.lu/vuln/cve-2020-36904 , https://vulnerability.circl.lu/vuln/cve-2020-36903\n- **[medium] Hardcoded cloud (Alibaba/Aliyun) credentials and log uploads** — Firmware contained embedded Alibaba Cloud keys used to upload device logs (serials, dmesg) — a data-exfiltration path with no privacy disclosure.\n  - _Refs:_ https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research , https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9\n- **[medium] No published security-update period** — Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.\n  - _Mitigation:_ Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.\n  - _Refs:_ https://www.legislation.gov.uk/uksi/2023/1007/schedule/2 , https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030\n- **[medium] No identifiable brand / white-label product** — White-label devices share firmware/SDKs across many resellers (as with Eken doorbells sold under 10+ names), so nobody is accountable for patches.\n  - _Refs:_ https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/ , https://www.fbi.gov/investigate/cyber/alerts/2025/home-internet-connected-devices-facilitate-criminal-activity\n\n**Related CVEs (device families/SDKs):** CVE-2020-36903, CVE-2020-36904, CVE-2025-24132, CVE-2025-2763\n**Live CVE cross-reference:** ok — queried CarPlay → +3 points\n\n### Before you plug it in\n- Put the device on a separate IoT/guest network, never on the LAN with your work laptop.\n- Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.\n- Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.\n- Check for firmware updates on day one and note whether the vendor publishes a support period.\n\n_Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product._"
+    },
+    {
+      "type": "resource",
+      "resource": {
+        "uri": "ui://aliexpress-sec/score-card/1005008248173007",
+        "mimeType": "text/html;profile=mcp-app",
+        "_meta": {
+          "mcpui.dev/ui-preferred-frame-size": [
+            "760px",
+            "640px"
+          ]
+        },
+        "text": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\n:root{--bg:var(--color-background-primary,#fff);--fg:var(--color-text-primary,#111827);--muted:var(--color-text-secondary,#6b7280);--card:var(--color-background-secondary,#f9fafb);--border:var(--color-border-primary,#e5e7eb);\n--crit:#b91c1c;--high:#ea580c;--med:#d97706;--low:#2563eb;--info:#059669;font-family:var(--font-sans,system-ui,-apple-system,Segoe UI,Roboto,sans-serif)}\n@media (prefers-color-scheme:dark){:root{--bg:var(--color-background-primary,#111827);--fg:var(--color-text-primary,#f3f4f6);--muted:var(--color-text-secondary,#9ca3af);--card:var(--color-background-secondary,#1f2937);--border:var(--color-border-primary,#374151)}}\n[data-theme=dark]{--bg:var(--color-background-primary,#111827);--fg:var(--color-text-primary,#f3f4f6);--muted:var(--color-text-secondary,#9ca3af);--card:var(--color-background-secondary,#1f2937);--border:var(--color-border-primary,#374151)}\n[data-theme=light]{--bg:var(--color-background-primary,#fff);--fg:var(--color-text-primary,#111827);--muted:var(--color-text-secondary,#6b7280);--card:var(--color-background-secondary,#f9fafb);--border:var(--color-border-primary,#e5e7eb)}\nbody{margin:0;background:var(--bg);color:var(--fg);font-size:14px}\n.wrap{padding:16px;max-width:760px}\n.head{display:flex;gap:16px;align-items:center}\n.dial{flex:none}\n.band{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em}\n.title{font-weight:600;font-size:15px;margin:4px 0}\n.muted{color:var(--muted);font-size:12px}\n.basis{margin:12px 0;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:12px}\n.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}\n.filters button,.actions button{border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}\n.filters button.on{outline:2px solid var(--fg)}\n.issue{border:1px solid var(--border);border-left:5px solid var(--sev);border-radius:8px;margin:8px 0;background:var(--card)}\n.issue summary{cursor:pointer;padding:8px 10px;list-style:none;display:flex;gap:8px;align-items:center}\n.issue summary::-webkit-details-marker{display:none}\n.sev{font-size:10px;font-weight:700;text-transform:uppercase;color:#fff;background:var(--sev);border-radius:4px;padding:1px 6px;flex:none}\n.body{padding:0 12px 10px 12px;font-size:13px;line-height:1.45}\n.mit{margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--bg)}\na{color:inherit}\n.refs a{display:block;font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:3px}\n.chips span{display:inline-block;margin:2px;padding:2px 8px;border-radius:6px;background:var(--card);border:1px solid var(--border);font-family:ui-monospace,monospace;font-size:11px}\n.pos{color:var(--info)}\n.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\nh3{font-size:13px;margin:16px 0 4px}\n</style></head>\n<body><div id=\"root\"></div>\n<script>\n\nconst SEV={critical:'var(--crit)',high:'var(--high)',medium:'var(--med)',low:'var(--low)',info:'var(--info)'};\nconst BANDC={high:'#b91c1c',medium:'#d97706',low:'#059669'};\nconst esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nfunction dial(score,band){const r=42,c=2*Math.PI*r,off=c*(1-score/100);\n return '<svg class=\"dial\" width=\"110\" height=\"110\" viewBox=\"0 0 110 110\" role=\"img\" aria-label=\"risk '+score+'\"><circle cx=\"55\" cy=\"55\" r=\"'+r+'\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"10\"/>'+\n '<circle cx=\"55\" cy=\"55\" r=\"'+r+'\" fill=\"none\" stroke=\"'+BANDC[band]+'\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"'+c+'\" stroke-dashoffset=\"'+off+'\" transform=\"rotate(-90 55 55)\"/>'+\n '<text x=\"55\" y=\"58\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"currentColor\">'+score+'</text><text x=\"55\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" opacity=\".6\">/ 100 risk</text></svg>';}\nfunction renderCard(root,r,act){\n let filter='all';\n const draw=()=>{\n  const list=r.issues.filter(i=>filter==='all'||i.severity===filter);\n  const counts={};r.issues.forEach(i=>counts[i.severity]=(counts[i.severity]||0)+1);\n  root.innerHTML='<div class=\"wrap\"><div class=\"head\">'+dial(r.score,r.band)+'<div><span class=\"band\" style=\"background:'+BANDC[r.band]+'\">'+r.band.toUpperCase()+' RISK</span> <span class=\"muted\">confidence: '+esc(r.confidence)+'</span>'+\n  '<div class=\"title\">'+esc(r.product.title||'(unknown product)')+'</div><div class=\"muted\">'+esc(r.category?r.category.label:'category not detected')+(r.product.seller?' · '+esc(r.product.seller):'')+(r.product.price?' · '+esc(r.product.price):'')+'</div></div></div>'+\n  '<div class=\"basis\">ℹ️ '+esc(r.basis)+(r.live?'<br>🛰️ Live CVE check: '+esc(r.live.status)+(r.live.delta?' (+'+r.live.delta+')':'')+' — '+esc(r.live.note):'')+'</div>'+\n  (r.components&&r.components.length?'<div class=\"chips\">'+r.components.map(c=>'<span>'+esc(c.query)+' · '+esc(c.kind)+'</span>').join('')+'</div>':'')+\n  '<div class=\"filters\">'+['all','critical','high','medium','low'].filter(k=>k==='all'||counts[k]).map(k=>'<button data-f=\"'+k+'\" class=\"'+(k===filter?'on':'')+'\">'+k+(k==='all'?' ('+r.issues.length+')':' ('+counts[k]+')')+'</button>').join('')+'</div>'+\n  list.map((i,n)=>'<details class=\"issue\" style=\"--sev:'+SEV[i.severity]+'\"'+(n<2?' open':'')+'><summary><span class=\"sev\">'+esc(i.severity)+'</span><span>'+esc(i.title)+'</span></summary><div class=\"body\">'+esc(i.explanation)+\n   (i.matched?'<div class=\"muted\">matched: “'+esc(i.matched)+'”</div>':'')+(i.mitigation?'<div class=\"mit\">🛡️ '+esc(i.mitigation)+'</div>':'')+\n   (i.references.length?'<div class=\"refs\">'+i.references.map(x=>'<a data-url=\"'+esc(x.url)+'\">'+esc(x.title)+(x.ids?' — '+esc(x.ids.join(', ')):'')+'</a>').join('')+'</div>':'')+'</div></details>').join('')+\n  (r.positives.length?'<h3>Positive signals</h3>'+r.positives.map(p=>'<div class=\"pos\">✔ '+esc(p.title)+'</div>').join(''):'')+\n  (r.cves.length?'<h3>Related CVEs (device families / SDKs)</h3><div class=\"chips\">'+r.cves.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div>':'')+\n  '<div class=\"actions\"><button data-ask=\"alt\">🔎 Suggest safer alternatives</button><button data-ask=\"harden\">🛠️ How do I harden it?</button>'+(r.product.url?'<button data-url=\"'+esc(r.product.url)+'\">↗ Open listing</button>':'')+'</div>'+\n  '<p class=\"muted\">'+esc(r.disclaimer)+'</p></div>';\n };\n root.addEventListener('click',e=>{const t=e.target.closest('[data-f],[data-url],[data-ask]');if(!t)return;\n  if(t.dataset.f){filter=t.dataset.f;draw();return}\n  if(t.dataset.url){e.preventDefault();act.link(t.dataset.url);return}\n  const name=r.product.title||r.product.url||'this product';\n  act.ask(t.dataset.ask==='alt'?'Suggest 3 safer alternatives to \"'+name+'\" (risk '+r.score+'/100, '+(r.category?r.category.label:'')+'), preferring local-first devices with published security-update policies.':\n   'Give me a step-by-step hardening checklist for \"'+name+'\" addressing: '+r.issues.slice(0,5).map(i=>i.title).join('; ')+'.');});\n draw();\n}\n\nconst post = (msg) => window.parent.postMessage(msg, '*');\nrenderCard(document.getElementById('root'), {\"components\":[],\"score\":77,\"band\":\"high\",\"confidence\":\"medium\",\"basis\":\"Category/metadata heuristics applied to the parsed product page. No device was inspected.\",\"category\":{\"id\":\"carplay-dongle\",\"label\":\"Wireless CarPlay / Android Auto adapter\",\"matchedKeywords\":[\"carplay\",\"android\\\\s*auto\",\"car\\\\s*play\"]},\"product\":{\"url\":\"https://www.aliexpress.com/item/1005008248173007.html\",\"specs\":{\"High-concerned chemical\":\"None\",\"Origin\":\"Mainland China\",\"Store positive reviews\":\"100.0%\",\"Store Communication\":\"4.8\",\"Store Items as description\":\"5.0\",\"AliExpress category path\":\"34/200000285/202175206\",\"Description URL\":\"https://pdp.aliexpress-media.com/product/description/pc/v2/en_US/desc.htm?productId=1005008248173007&key=S97655874f35848e1b4c13d7b25d9801co.zip&token=c450294e3ce43b68795eadcae7a6857d&sellerId=2678280160\",\"User manual\":\"https://ae-pic-a1.aliexpress-media.com/kf/S0d294f1ce9cf488b830674d5e2bc79a4p.pdf\"},\"site\":\"aliexpress.com\",\"itemId\":\"1005008248173007\",\"title\":\"Type-C Wired Wireless CarPlay Android Auto USB Adapter for Mazda 2 3 6 CX3 CX5 CX8 CX9 MX5 Demio Miata TK78669U0C Retrofit  Kit\",\"description\":\"Smarter Shopping, Better Living! Aliexpress.com\",\"seller\":\"Stone's Store\",\"price\":\"US $52.46\",\"priceUsd\":52.46,\"sellerRating\":5,\"storeUrl\":\"https://m.aliexpress.com/store/storeHome.htm?sellerAdminSeq=2678280160\",\"soldCount\":\"2,000+ sold\",\"fullDescription\":\"Please note before ordering using Android auto： If you are an Android phone, please make sure that your phone can be connected to the Android auto drive system before ordering (all Android phones can download the Android autopilot plug-in, but some Android phone manufacturers have modified the Android system, which will lead to the inability to connect). If your Android phone cannot connect to an Android car, please use a cable that supports data transfer to connect, or you can connect to CarPlay for testing. If CarPlay can be used normally, it means the device is working properly. Suggest clearing the Android auto cache, uninstalling this app, re downloading the latest Android auto version, and turning on the phone&#x27;s USB debugging function to try connecting again Please note before purchasing: If connecting a wired CarPlay to an Apple 15 or Apple 16 phone, you need to use the provided Type-C to USB adapter for connection。 Notice: Mazda has restricted the Android auto touch function of all cars to be controlled by rotary knobs, and CarPlay is also prohibited from touching while driving Before starting the installation, please check your version information, if it is lower than version 70 please upgrade the firmware version first! CarPlay-AndroidAuto Installation guide https://drive.google.com/drive/folders/1py59HsES0DGyTd-4iIwjt1TUJh_zimZR?usp=sharing Firmware MCU upgrade file https://drive.google.com/drive/folders/11u5OqqKLLiFBqOqz1wisAoTtZoaUqHBu?usp=drive_link https://drive.google.com/drive/folders/1FtKtz4HU0V2sL0DUYUxp8Hui7jIf4iWf?usp=sharing MZD-TYPE-C CarPlay Note 1. The main picture reflects the latest 2024 Type-C port, fast charging map, connection speed chart, 2. Performance embodiment: The latest European rules standard plug Type-C, supports fast charging, connecting speed is 1200 milliseconds than the original, 3. Function: Wired CarPlay connection, wireless CarPlay connection (option) and support fast charge function, wired Android Auto and support fast charge 4. Product PK comparison advantage, the USB port connection speed is slow, does not support fast charging, Type-C port, the latest 2024 Mazda Type-C, supports fast charging, connection speed stability reflects 5. Installation position reflection 6. Product Specification Size/Weight/Title Version/Accessories Listing\"},\"fetch\":{\"status\":\"fetched\",\"note\":\"affiliate-api: skipped — ALIEXPRESS_APP_KEY/SECRET not set; http: fetched — Product page parsed; headless: fetched — headless desktop: product JSON captured\",\"httpStatus\":200,\"attempts\":[{\"method\":\"affiliate-api\",\"status\":\"skipped\",\"note\":\"ALIEXPRESS_APP_KEY/SECRET not set\"},{\"method\":\"http\",\"status\":\"fetched\",\"note\":\"Product page parsed\"},{\"method\":\"headless\",\"status\":\"fetched\",\"note\":\"headless desktop: product JSON captured\"}],\"method\":\"headless\"},\"issues\":[{\"id\":\"carplay-unsigned-fw\",\"severity\":\"critical\",\"title\":\"Unauthenticated, unsigned firmware update over Wi-Fi\",\"explanation\":\"Researched dongles (Mayton AutoPro2/Lylink, Herilary C-4) accept firmware uploads on an unauthenticated HTTP CGI endpoint with no signature check (MD5 only) — anyone on the dongle's hotspot can get persistent root in about a minute.\",\"mitigation\":\"Treat the dongle's Wi-Fi as hostile; prefer a wired USB connection; unplug when parked.\",\"source\":\"category\",\"references\":[{\"title\":\"GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)\",\"url\":\"https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research\"},{\"title\":\"louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)\",\"url\":\"https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9\"}]},{\"id\":\"carplay-shared-creds\",\"severity\":\"high\",\"title\":\"Shared hardcoded Wi-Fi/root credentials across the model family\",\"explanation\":\"The same Wi-Fi password and root password (weak DES crypt) were found across all units of a model, often not changeable from the UI. Default IP 192.168.1.101 with HTTP-only admin is typical.\",\"mitigation\":\"Change the hotspot password if the UI allows it; if not, assume anyone nearby can join.\",\"source\":\"category\",\"references\":[{\"title\":\"GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)\",\"url\":\"https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research\"},{\"title\":\"louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)\",\"url\":\"https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9\"}]},{\"id\":\"carplay-bt-unauth\",\"severity\":\"high\",\"title\":\"Unauthenticated Bluetooth services / outdated CarPlay stack\",\"explanation\":\"RFCOMM channels accepted connections without pairing and the CarPlay libraries predated 2025 AirBorne patches. Some models expose ADB/root shell at boot.\",\"source\":\"category\",\"references\":[{\"title\":\"GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)\",\"url\":\"https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research\"},{\"title\":\"gxcreator/aa-smartbox-re — V851S Android Auto dongle exposes ADB at boot\",\"url\":\"https://github.com/gxcreator/aa-smartbox-re\"}]},{\"id\":\"carplay-airborne\",\"severity\":\"high\",\"title\":\"CarPlay/AirPlay SDK RCE (AirBorne, CVE-2025-24132) unlikely to be patched\",\"explanation\":\"Apple fixed the AirPlay SDK / CarPlay plug-in in April 2025, but Oligo reported that few vendors shipped it. Dongles with a known Wi-Fi password and 'Just Works' Bluetooth pairing are reachable for zero-click RCE. CarlinKit CPC200-CCPA also accepted unsigned USB update packages (CVE-2025-2763).\",\"source\":\"category\",\"references\":[{\"title\":\"Oligo — Pwn My Ride: CarPlay attack surface (AirBorne, CVE-2025-24132; Apple patched SDK Apr 2025, few vendors shipped it)\",\"url\":\"https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface\",\"ids\":[\"CVE-2025-24132\"]},{\"title\":\"Apple — security content of AirPlay SDK 2.7.1 / CarPlay Communication Plug-in R18.1\",\"url\":\"https://support.apple.com/en-us/122403\",\"ids\":[\"CVE-2025-24132\"]},{\"title\":\"ZDI-25-179 — CarlinKit CPC200-CCPA improper signature verification (unsigned update → root)\",\"url\":\"https://www.zerodayinitiative.com/advisories/ZDI-25-179/\",\"ids\":[\"CVE-2025-2763\",\"ZDI-25-179\"]}]},{\"id\":\"live-category:carplay-dongle\",\"severity\":\"high\",\"title\":\"Live: recent high/critical CVEs for “CarPlay”\",\"explanation\":\"Live search found 8 matching records. Fresh (≤365d) high/critical: CVE-2020-36904 (9.3), CVE-2020-36903 (8.5). Keyword match: verify it applies to this exact device and firmware.\",\"mitigation\":\"Check the vendor's firmware changelog for these CVE ids before buying; prefer models with fixed firmware.\",\"source\":\"signal\",\"matched\":\"CarPlay\",\"weight\":3,\"references\":[{\"title\":\"CVE-2020-36904 (critical)\",\"url\":\"https://vulnerability.circl.lu/vuln/cve-2020-36904\",\"ids\":[\"CVE-2020-36904\"]},{\"title\":\"CVE-2020-36903 (high)\",\"url\":\"https://vulnerability.circl.lu/vuln/cve-2020-36903\",\"ids\":[\"CVE-2020-36903\"]}]},{\"id\":\"carplay-cloud-keys\",\"severity\":\"medium\",\"title\":\"Hardcoded cloud (Alibaba/Aliyun) credentials and log uploads\",\"explanation\":\"Firmware contained embedded Alibaba Cloud keys used to upload device logs (serials, dmesg) — a data-exfiltration path with no privacy disclosure.\",\"source\":\"category\",\"references\":[{\"title\":\"GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)\",\"url\":\"https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research\"},{\"title\":\"louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)\",\"url\":\"https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9\"}]},{\"id\":\"no-security-update-commitment\",\"severity\":\"medium\",\"title\":\"No published security-update period\",\"explanation\":\"Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.\",\"mitigation\":\"Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.\",\"source\":\"category\",\"references\":[{\"title\":\"UK PSTI Regulations 2023, Schedule 1–2 (no universal default passwords, published support period)\",\"url\":\"https://www.legislation.gov.uk/uksi/2023/1007/schedule/2\"},{\"title\":\"EU Delegated Regulation 2022/30 (RED cybersecurity, applies from 1 Aug 2025)\",\"url\":\"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030\"}]},{\"id\":\"meta-generic-brand\",\"severity\":\"medium\",\"title\":\"No identifiable brand / white-label product\",\"explanation\":\"White-label devices share firmware/SDKs across many resellers (as with Eken doorbells sold under 10+ names), so nobody is accountable for patches.\",\"source\":\"metadata\",\"references\":[{\"title\":\"Consumer Reports — Video doorbells sold by big retailers have major security flaws (Eken/Tuck)\",\"url\":\"https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/\"},{\"title\":\"FBI PSA I-060525-PSA — BADBOX 2.0: home IoT devices facilitate criminal activity\",\"url\":\"https://www.fbi.gov/investigate/cyber/alerts/2025/home-internet-connected-devices-facilitate-criminal-activity\",\"ids\":[\"I-060525-PSA\"]}]}],\"positives\":[],\"breakdown\":[{\"label\":\"Category base: Wireless CarPlay / Android Auto adapter\",\"delta\":68},{\"label\":\"No / generic brand\",\"delta\":6},{\"label\":\"Live CVEs for CarPlay (2 fresh high/critical)\",\"delta\":3}],\"cves\":[\"CVE-2020-36903\",\"CVE-2020-36904\",\"CVE-2025-24132\",\"CVE-2025-2763\"],\"generalAdvice\":[\"Put the device on a separate IoT/guest network, never on the LAN with your work laptop.\",\"Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.\",\"Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.\",\"Check for firmware updates on day one and note whether the vendor publishes a support period.\"],\"disclaimer\":\"Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product.\",\"live\":{\"status\":\"ok\",\"note\":\"queried CarPlay\",\"delta\":3,\"components\":[{\"component\":\"category:carplay-dongle\",\"query\":\"CarPlay\",\"delta\":3,\"freshHighCritical\":[{\"id\":\"CVE-2020-36904\",\"severity\":\"critical\",\"cvss\":9.3,\"published\":\"2025-12-31T18:39:08.542Z\",\"url\":\"https://vulnerability.circl.lu/vuln/cve-2020-36904\",\"kev\":false},{\"id\":\"CVE-2020-36903\",\"severity\":\"high\",\"cvss\":8.5,\"published\":\"2025-12-31T18:39:08.084Z\",\"url\":\"https://vulnerability.circl.lu/vuln/cve-2020-36903\",\"kev\":false}],\"kev\":[],\"totalMatches\":8,\"sources\":\"nvd=cached, circl=cached, github=cached, cisa-kev=cached\"}]}}, {\n  link: (url) => post({ type: 'link', payload: { url } }),\n  ask: (prompt) => post({ type: 'prompt', payload: { prompt } }),\n});\nconst ro = new ResizeObserver(() => post({ type: 'ui-size-change', payload: { height: document.documentElement.scrollHeight } }));\nro.observe(document.body);\npost({ type: 'ui-lifecycle-iframe-ready' });\n</script></body></html>"
+      },
+      "annotations": {
+        "audience": [
+          "user"
+        ]
+      }
+    }
+  ],
+  "structuredContent": {
+    "components": [],
+    "score": 77,
+    "band": "high",
+    "confidence": "medium",
+    "basis": "Category/metadata heuristics applied to the parsed product page. No device was inspected.",
+    "category": {
+      "id": "carplay-dongle",
+      "label": "Wireless CarPlay / Android Auto adapter",
+      "matchedKeywords": [
+        "carplay",
+        "android\\s*auto",
+        "car\\s*play"
+      ]
+    },
+    "product": {
+      "url": "https://www.aliexpress.com/item/1005008248173007.html",
+      "specs": {
+        "High-concerned chemical": "None",
+        "Origin": "Mainland China",
+        "Store positive reviews": "100.0%",
+        "Store Communication": "4.8",
+        "Store Items as description": "5.0",
+        "AliExpress category path": "34/200000285/202175206",
+        "Description URL": "https://pdp.aliexpress-media.com/product/description/pc/v2/en_US/desc.htm?productId=1005008248173007&key=S97655874f35848e1b4c13d7b25d9801co.zip&token=c450294e3ce43b68795eadcae7a6857d&sellerId=2678280160",
+        "User manual": "https://ae-pic-a1.aliexpress-media.com/kf/S0d294f1ce9cf488b830674d5e2bc79a4p.pdf"
+      },
+      "site": "aliexpress.com",
+      "itemId": "1005008248173007",
+      "title": "Type-C Wired Wireless CarPlay Android Auto USB Adapter for Mazda 2 3 6 CX3 CX5 CX8 CX9 MX5 Demio Miata TK78669U0C Retrofit  Kit",
+      "description": "Smarter Shopping, Better Living! Aliexpress.com",
+      "seller": "Stone's Store",
+      "price": "US $52.46",
+      "priceUsd": 52.46,
+      "sellerRating": 5,
+      "storeUrl": "https://m.aliexpress.com/store/storeHome.htm?sellerAdminSeq=2678280160",
+      "soldCount": "2,000+ sold",
+      "fullDescription": "Please note before ordering using Android auto： If you are an Android phone, please make sure that your phone can be connected to the Android auto drive system before ordering (all Android phones can download the Android autopilot plug-in, but some Android phone manufacturers have modified the Android system, which will lead to the inability to connect). If your Android phone cannot connect to an Android car, please use a cable that supports data transfer to connect, or you can connect to CarPlay for testing. If CarPlay can be used normally, it means the device is working properly. Suggest clearing the Android auto cache, uninstalling this app, re downloading the latest Android auto version, and turning on the phone&#x27;s USB debugging function to try connecting again Please note before purchasing: If connecting a wired CarPlay to an Apple 15 or Apple 16 phone, you need to use the provided Type-C to USB adapter for connection。 Notice: Mazda has restricted the Android auto touch function of all cars to be controlled by rotary knobs, and CarPlay is also prohibited from touching while driving Before starting the installation, please check your version information, if it is lower than version 70 please upgrade the firmware version first! CarPlay-AndroidAuto Installation guide https://drive.google.com/drive/folders/1py59HsES0DGyTd-4iIwjt1TUJh_zimZR?usp=sharing Firmware MCU upgrade file https://drive.google.com/drive/folders/11u5OqqKLLiFBqOqz1wisAoTtZoaUqHBu?usp=drive_link https://drive.google.com/drive/folders/1FtKtz4HU0V2sL0DUYUxp8Hui7jIf4iWf?usp=sharing MZD-TYPE-C CarPlay Note 1. The main picture reflects the latest 2024 Type-C port, fast charging map, connection speed chart, 2. Performance embodiment: The latest European rules standard plug Type-C, supports fast charging, connecting speed is 1200 milliseconds than the original, 3. Function: Wired CarPlay connection, wireless CarPlay connection (option) and support fast charge function, wired Android Auto and support fast charge 4. Product PK comparison advantage, the USB port connection speed is slow, does not support fast charging, Type-C port, the latest 2024 Mazda Type-C, supports fast charging, connection speed stability reflects 5. Installation position reflection 6. Product Specification Size/Weight/Title Version/Accessories Listing"
+    },
+    "fetch": {
+      "status": "fetched",
+      "note": "affiliate-api: skipped — ALIEXPRESS_APP_KEY/SECRET not set; http: fetched — Product page parsed; headless: fetched — headless desktop: product JSON captured",
+      "httpStatus": 200,
+      "attempts": [
+        {
+          "method": "affiliate-api",
+          "status": "skipped",
+          "note": "ALIEXPRESS_APP_KEY/SECRET not set"
+        },
+        {
+          "method": "http",
+          "status": "fetched",
+          "note": "Product page parsed"
+        },
+        {
+          "method": "headless",
+          "status": "fetched",
+          "note": "headless desktop: product JSON captured"
+        }
+      ],
+      "method": "headless"
+    },
+    "issues": [
+      {
+        "id": "carplay-unsigned-fw",
+        "severity": "critical",
+        "title": "Unauthenticated, unsigned firmware update over Wi-Fi",
+        "explanation": "Researched dongles (Mayton AutoPro2/Lylink, Herilary C-4) accept firmware uploads on an unauthenticated HTTP CGI endpoint with no signature check (MD5 only) — anyone on the dongle's hotspot can get persistent root in about a minute.",
+        "mitigation": "Treat the dongle's Wi-Fi as hostile; prefer a wired USB connection; unplug when parked.",
+        "source": "category",
+        "references": [
+          {
+            "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+            "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+          },
+          {
+            "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+            "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+          }
+        ]
+      },
+      {
+        "id": "carplay-shared-creds",
+        "severity": "high",
+        "title": "Shared hardcoded Wi-Fi/root credentials across the model family",
+        "explanation": "The same Wi-Fi password and root password (weak DES crypt) were found across all units of a model, often not changeable from the UI. Default IP 192.168.1.101 with HTTP-only admin is typical.",
+        "mitigation": "Change the hotspot password if the UI allows it; if not, assume anyone nearby can join.",
+        "source": "category",
+        "references": [
+          {
+            "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+            "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+          },
+          {
+            "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+            "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+          }
+        ]
+      },
+      {
+        "id": "carplay-bt-unauth",
+        "severity": "high",
+        "title": "Unauthenticated Bluetooth services / outdated CarPlay stack",
+        "explanation": "RFCOMM channels accepted connections without pairing and the CarPlay libraries predated 2025 AirBorne patches. Some models expose ADB/root shell at boot.",
+        "source": "category",
+        "references": [
+          {
+            "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+            "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+          },
+          {
+            "title": "gxcreator/aa-smartbox-re — V851S Android Auto dongle exposes ADB at boot",
+            "url": "https://github.com/gxcreator/aa-smartbox-re"
+          }
+        ]
+      },
+      {
+        "id": "carplay-airborne",
+        "severity": "high",
+        "title": "CarPlay/AirPlay SDK RCE (AirBorne, CVE-2025-24132) unlikely to be patched",
+        "explanation": "Apple fixed the AirPlay SDK / CarPlay plug-in in April 2025, but Oligo reported that few vendors shipped it. Dongles with a known Wi-Fi password and 'Just Works' Bluetooth pairing are reachable for zero-click RCE. CarlinKit CPC200-CCPA also accepted unsigned USB update packages (CVE-2025-2763).",
+        "source": "category",
+        "references": [
+          {
+            "title": "Oligo — Pwn My Ride: CarPlay attack surface (AirBorne, CVE-2025-24132; Apple patched SDK Apr 2025, few vendors shipped it)",
+            "url": "https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface",
+            "ids": [
+              "CVE-2025-24132"
+            ]
+          },
+          {
+            "title": "Apple — security content of AirPlay SDK 2.7.1 / CarPlay Communication Plug-in R18.1",
+            "url": "https://support.apple.com/en-us/122403",
+            "ids": [
+              "CVE-2025-24132"
+            ]
+          },
+          {
+            "title": "ZDI-25-179 — CarlinKit CPC200-CCPA improper signature verification (unsigned update → root)",
+            "url": "https://www.zerodayinitiative.com/advisories/ZDI-25-179/",
+            "ids": [
+              "CVE-2025-2763",
+              "ZDI-25-179"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "live-category:carplay-dongle",
+        "severity": "high",
+        "title": "Live: recent high/critical CVEs for “CarPlay”",
+        "explanation": "Live search found 8 matching records. Fresh (≤365d) high/critical: CVE-2020-36904 (9.3), CVE-2020-36903 (8.5). Keyword match: verify it applies to this exact device and firmware.",
+        "mitigation": "Check the vendor's firmware changelog for these CVE ids before buying; prefer models with fixed firmware.",
+        "source": "signal",
+        "matched": "CarPlay",
+        "weight": 3,
+        "references": [
+          {
+            "title": "CVE-2020-36904 (critical)",
+            "url": "https://vulnerability.circl.lu/vuln/cve-2020-36904",
+            "ids": [
+              "CVE-2020-36904"
+            ]
+          },
+          {
+            "title": "CVE-2020-36903 (high)",
+            "url": "https://vulnerability.circl.lu/vuln/cve-2020-36903",
+            "ids": [
+              "CVE-2020-36903"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "carplay-cloud-keys",
+        "severity": "medium",
+        "title": "Hardcoded cloud (Alibaba/Aliyun) credentials and log uploads",
+        "explanation": "Firmware contained embedded Alibaba Cloud keys used to upload device logs (serials, dmesg) — a data-exfiltration path with no privacy disclosure.",
+        "source": "category",
+        "references": [
+          {
+            "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+            "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+          },
+          {
+            "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+            "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+          }
+        ]
+      },
+      {
+        "id": "no-security-update-commitment",
+        "severity": "medium",
+        "title": "No published security-update period",
+        "explanation": "Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.",
+        "mitigation": "Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.",
+        "source": "category",
+        "references": [
+          {
+            "title": "UK PSTI Regulations 2023, Schedule 1–2 (no universal default passwords, published support period)",
+            "url": "https://www.legislation.gov.uk/uksi/2023/1007/schedule/2"
+          },
+          {
+            "title": "EU Delegated Regulation 2022/30 (RED cybersecurity, applies from 1 Aug 2025)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030"
+          }
+        ]
+      },
+      {
+        "id": "meta-generic-brand",
+        "severity": "medium",
+        "title": "No identifiable brand / white-label product",
+        "explanation": "White-label devices share firmware/SDKs across many resellers (as with Eken doorbells sold under 10+ names), so nobody is accountable for patches.",
+        "source": "metadata",
+        "references": [
+          {
+            "title": "Consumer Reports — Video doorbells sold by big retailers have major security flaws (Eken/Tuck)",
+            "url": "https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/"
+          },
+          {
+            "title": "FBI PSA I-060525-PSA — BADBOX 2.0: home IoT devices facilitate criminal activity",
+            "url": "https://www.fbi.gov/investigate/cyber/alerts/2025/home-internet-connected-devices-facilitate-criminal-activity",
+            "ids": [
+              "I-060525-PSA"
+            ]
+          }
+        ]
+      }
+    ],
+    "positives": [],
+    "breakdown": [
+      {
+        "label": "Category base: Wireless CarPlay / Android Auto adapter",
+        "delta": 68
+      },
+      {
+        "label": "No / generic brand",
+        "delta": 6
+      },
+      {
+        "label": "Live CVEs for CarPlay (2 fresh high/critical)",
+        "delta": 3
+      }
+    ],
+    "cves": [
+      "CVE-2020-36903",
+      "CVE-2020-36904",
+      "CVE-2025-24132",
+      "CVE-2025-2763"
+    ],
+    "generalAdvice": [
+      "Put the device on a separate IoT/guest network, never on the LAN with your work laptop.",
+      "Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.",
+      "Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.",
+      "Check for firmware updates on day one and note whether the vendor publishes a support period."
+    ],
+    "disclaimer": "Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product.",
+    "live": {
+      "status": "ok",
+      "note": "queried CarPlay",
+      "delta": 3,
+      "components": [
+        {
+          "component": "category:carplay-dongle",
+          "query": "CarPlay",
+          "delta": 3,
+          "freshHighCritical": [
+            {
+              "id": "CVE-2020-36904",
+              "severity": "critical",
+              "cvss": 9.3,
+              "published": "2025-12-31T18:39:08.542Z",
+              "url": "https://vulnerability.circl.lu/vuln/cve-2020-36904",
+              "kev": false
+            },
+            {
+              "id": "CVE-2020-36903",
+              "severity": "high",
+              "cvss": 8.5,
+              "published": "2025-12-31T18:39:08.084Z",
+              "url": "https://vulnerability.circl.lu/vuln/cve-2020-36903",
+              "kev": false
+            }
+          ],
+          "kev": [],
+          "totalMatches": 8,
+          "sources": "nvd=cached, circl=cached, github=cached, cisa-kev=cached"
+        }
+      ]
+    }
+  }
+}

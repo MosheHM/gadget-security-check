@@ -1,0 +1,22 @@
+// Usage: node scripts/remote-check.mjs https://your-host/mcp
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+const url = new URL(process.argv[2] ?? "https://aliexpress-security-mcp.vercel.app/mcp");
+const t0 = Date.now();
+const c = new Client({ name: "remote-check", version: "1.0.0" }, { capabilities: { extensions: { "io.modelcontextprotocol/ui": { mimeTypes: ["text/html;profile=mcp-app"] } } } });
+await c.connect(new StreamableHTTPClientTransport(url));
+console.log("initialize:", c.getServerVersion(), `${Date.now() - t0}ms`);
+console.log("tools:", (await c.listTools()).tools.map((t) => t.name).join(", "));
+const tpl = await c.readResource({ uri: "ui://aliexpress-sec/score-card" });
+console.log("ui resource:", tpl.contents[0].mimeType, tpl.contents[0].text.length, "chars");
+let t = Date.now();
+const v = await c.callTool({ name: "search_vulnerabilities", arguments: { query: "Hikvision", limit: 5 } }, undefined, { timeout: 120000 });
+console.log(`search_vulnerabilities Hikvision (${Date.now() - t}ms):`, v.structuredContent.sources.map((s) => `${s.source}=${s.status}`).join(", "));
+for (const r of v.structuredContent.results) console.log(`  ${r.id} ${r.severity} ${r.cvss ?? ""} ${r.published?.slice(0, 10)}${r.kev ? " KEV" : ""}`);
+t = Date.now();
+const s = await c.callTool({ name: "score_product", arguments: { url: process.argv[3] ?? "https://www.aliexpress.com/item/1005008248173007.html" } }, undefined, { timeout: 120000 });
+const sc = s.structuredContent;
+console.log(`score_product (${Date.now() - t}ms): score=${sc.score} band=${sc.band} category=${sc.category?.id} title=${(sc.product?.title ?? "").slice(0, 70)}`);
+for (const a of sc.fetch?.attempts ?? []) console.log(`  attempt ${a.method}: ${a.status} — ${a.note.slice(0, 140)}`);
+console.log("  live:", sc.live?.status, sc.live?.note);
+await c.close();

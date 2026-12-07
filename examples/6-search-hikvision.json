@@ -1,0 +1,218 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "## Vulnerability search: “Hikvision” — 10 shown of 77\nSources: nvd=cached(48), circl=cached(77), github=cached, cisa-kev=cached\n\n- 🟡 **CVE-2026-85544** [medium 6.1] — published 2026-09-10, modified 2026-09-18 — Some Hikvision intercom products utilize an immutable factory value which should be obtained from local network or physical interaction with the device within their main card, which may allow attackers to forge a legitim ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-85544); via nvd+circl)\n- 🟡 **CVE-2026-85543** [medium 4.3] — published 2026-09-10, modified 2026-09-10 — Some Wi-Fi series camera products have insufficient permission validation on certain interfaces, allowing authenticated low-privileged users to obtain device Wi-Fi configuration information through these interfaces. ([link](https://vulnerability.circl.lu/vuln/cve-2026-85543); via circl)\n- 🟠 **CVE-2026-85545** [high 7.1] — published 2026-09-10, modified 2026-09-10 — There is an Vulnerability in some HikCentral Access Control versions. Authenticated low-privilege users can invoke API interfaces that their role is not authorized to access. ([link](https://vulnerability.circl.lu/vuln/cve-2026-85545); via circl)\n- 🟠 **CVE-2026-16843** [high 7.2] — published 2026-07-31, modified 2026-08-28 — Some Hikvision Networking Products are vulnerable to authenticated command execution due to insufficient input validation. Attackers with valid credentials can exploit this flaw by sending crafted packets containing mali ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-16843); via nvd+circl)\n- 🟡 **CVE-2026-61392** [medium 5.3] — published 2026-07-22, modified 2026-07-22 — There is a information disclosure vulnerability in some Hikvision cameras, allowing unauthenticated attackers to obtain partial information from the device’s memory. ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-61392); via nvd+circl)\n- 🟠 **CVE-2026-61391** [high 7.2] — published 2026-07-22, modified 2026-07-22 — There is a stack-based buffer overflow vulnerability in some Hikvision cameras, which may allow authenticated attackers to cause device malfunction by sending specially crafted packets. ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-61391); via nvd+circl)\n- 🟠 **CVE-2026-61390** [high 7.7] — published 2026-07-22, modified 2026-07-22 — There is a heap buffer overflow vulnerability in some Hikvision cameras, which may allow unauthenticated attackers to cause device malfunction by sending specially crafted packets. ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-61390); via nvd+circl)\n- 🟠 **CVE-2026-57600** [high 7.5] — published 2026-07-22, modified 2026-07-22 — Insufficient validation of input parameters in the firmware of some Hikvision cameras allows unauthenticated attackers to retrieve partial sensitive data. ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-57600); via nvd+circl)\n- 🟡 **CVE-2026-57599** [medium 6.6] — published 2026-07-22, modified 2026-10-24 — There is a privilege escalation vulnerability in some Hikvision cameras. Due to incorrect permission allocation in the device program, attackers can escalate privileges and gain full control of the device after authentic ([link](https://nvd.nist.gov/vuln/detail/CVE-2026-57599); via nvd+circl)\n- 🔵 **CVE-2026-32684** [low 2.9] — published 2026-05-12, modified 2026-06-02 — The application does not impose strict enough restrictions on directory access permissions, posing a risk that other malicious applications could obtain sensitive information. ([link](https://vulnerability.circl.lu/vuln/cve-2026-32684); via circl)\n\n_Keyword matching is fuzzy: verify that each CVE applies to the exact product/firmware._"
+    }
+  ],
+  "structuredContent": {
+    "query": "Hikvision",
+    "results": [
+      {
+        "id": "CVE-2026-85544",
+        "aliases": [],
+        "severity": "medium",
+        "cvss": 6.1,
+        "cvssVersion": "3.1",
+        "published": "2026-09-10T13:20:32.433Z",
+        "modified": "2026-09-18T10:17:06.593Z",
+        "summary": "Some Hikvision intercom products utilize an immutable factory value which should be obtained from local network or physical interaction with the device within their main card, which may allow attackers to forge a legitimate main card, thereby gaining the permission to issue cards.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85544",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-intercom-products"
+        ]
+      },
+      {
+        "id": "CVE-2026-85543",
+        "aliases": [],
+        "severity": "medium",
+        "cvss": 4.3,
+        "cvssVersion": "3.1",
+        "published": "2026-09-10T12:47:29.537Z",
+        "modified": "2026-09-10T14:40:09.499Z",
+        "summary": "Some Wi-Fi series camera products have insufficient permission validation on certain interfaces, allowing authenticated low-privileged users to obtain device Wi-Fi configuration information through these interfaces.",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2026-85543",
+        "sources": [
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/content/dam/hikvision/en/support/download/firmware/ipc/cve-temp-fw/Network-Camera-V5.7.26-Release-Note-E8.pdf"
+        ]
+      },
+      {
+        "id": "CVE-2026-85545",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 7.1,
+        "cvssVersion": "3.1",
+        "published": "2026-09-10T12:27:07.037Z",
+        "modified": "2026-09-10T14:46:23.183Z",
+        "summary": "There is an Vulnerability in some HikCentral Access Control versions. Authenticated low-privilege users can invoke API interfaces that their role is not authorized to access.",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2026-85545",
+        "sources": [
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerability-in-hikcentral-access-control"
+        ]
+      },
+      {
+        "id": "CVE-2026-16843",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 7.2,
+        "cvssVersion": "3.1",
+        "published": "2026-07-31T11:17:05.567Z",
+        "modified": "2026-08-28T16:08:09.497Z",
+        "summary": "Some Hikvision Networking Products are vulnerable to authenticated command execution due to insufficient input validation. Attackers with valid credentials can exploit this flaw by sending crafted packets containing malicious commands to affected devices, leading to arbitrary command execution.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16843",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/command-execution-vulnerability-in-some-wireless-ap-products/"
+        ]
+      },
+      {
+        "id": "CVE-2026-61392",
+        "aliases": [],
+        "severity": "medium",
+        "cvss": 5.3,
+        "cvssVersion": "3.1",
+        "published": "2026-07-22T12:18:18.350Z",
+        "modified": "2026-07-22T20:50:36.493Z",
+        "summary": "There is a information disclosure vulnerability in some Hikvision cameras, allowing unauthenticated attackers to obtain partial information from the device’s memory.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61392",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/"
+        ]
+      },
+      {
+        "id": "CVE-2026-61391",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 7.2,
+        "cvssVersion": "3.1",
+        "published": "2026-07-22T12:18:18.247Z",
+        "modified": "2026-07-22T20:50:36.493Z",
+        "summary": "There is a stack-based buffer overflow vulnerability in some Hikvision cameras, which may allow authenticated attackers to cause device malfunction by sending specially crafted packets.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61391",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/"
+        ]
+      },
+      {
+        "id": "CVE-2026-61390",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 7.7,
+        "cvssVersion": "3.1",
+        "published": "2026-07-22T12:18:18.137Z",
+        "modified": "2026-07-22T20:50:36.493Z",
+        "summary": "There is a heap buffer overflow vulnerability in some Hikvision cameras, which may allow unauthenticated attackers to cause device malfunction by sending specially crafted packets.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61390",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/"
+        ]
+      },
+      {
+        "id": "CVE-2026-57600",
+        "aliases": [],
+        "severity": "high",
+        "cvss": 7.5,
+        "cvssVersion": "3.1",
+        "published": "2026-07-22T12:18:16.883Z",
+        "modified": "2026-07-22T20:50:36.493Z",
+        "summary": "Insufficient validation of input parameters in the firmware of some Hikvision cameras allows unauthenticated attackers to retrieve partial sensitive data.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57600",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/"
+        ]
+      },
+      {
+        "id": "CVE-2026-57599",
+        "aliases": [],
+        "severity": "medium",
+        "cvss": 6.6,
+        "cvssVersion": "3.1",
+        "published": "2026-07-22T12:18:16.757Z",
+        "modified": "2026-10-24T17:10:00.220Z",
+        "summary": "There is a privilege escalation vulnerability in some Hikvision cameras. Due to incorrect permission allocation in the device program, attackers can escalate privileges and gain full control of the device after authenticating via SSH.",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57599",
+        "sources": [
+          "nvd",
+          "circl"
+        ],
+        "references": [
+          "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikvision-cameras/"
+        ]
+      },
+      {
+        "id": "CVE-2026-32684",
+        "aliases": [],
+        "severity": "low",
+        "cvss": 2.9,
+        "cvssVersion": "3.1",
+        "published": "2026-05-12T10:51:08.585Z",
+        "modified": "2026-06-02T16:04:38.256Z",
+        "summary": "The application does not impose strict enough restrictions on directory access permissions, posing a risk that other malicious applications could obtain sensitive information.",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2026-32684",
+        "sources": [
+          "circl"
+        ],
+        "references": [
+          "https://pinfo.hikvision.com/hkwsen/unzip/20260511114030_14652_doc/GUID-A47A8570-631E-4F62-BCEE-37E9F2983DD7.html"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source": "nvd",
+        "status": "cached",
+        "count": 48
+      },
+      {
+        "source": "circl",
+        "status": "cached",
+        "count": 77
+      },
+      {
+        "source": "github",
+        "status": "cached",
+        "count": 0
+      },
+      {
+        "source": "cisa-kev",
+        "status": "cached",
+        "count": 0,
+        "note": "catalog 2026.12.07, 1815 entries"
+      }
+    ],
+    "totalBeforeLimit": 77,
+    "generatedAt": "2026-12-07T21:40:13.290Z",
+    "notes": [
+      "Keyword matching is fuzzy: verify that each CVE applies to the exact product/firmware."
+    ]
+  }
+}

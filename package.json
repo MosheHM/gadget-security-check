@@ -1,0 +1,73 @@
+{
+  "name": "aliexpress-security-mcp",
+  "version": "0.3.0",
+  "description": "MCP server that scores AliExpress / marketplace electronics for security risk (IoT cameras, CarPlay dongles, trackers, TV boxes...) with live CVE cross-reference (NVD, CIRCL, GitHub, CISA KEV) and an MCP Apps score card",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "start:http": "node dist/server.js --http",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "test:ui": "node scripts/ui-render-test.mjs",
+    "test:http": "npm run build && node scripts/http-test.mjs",
+    "test": "npm run smoke && npm run test:http && npm run test:ui",
+    "test:ci": "npm run build && node scripts/http-test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "author": "Moshe Haim Makies (https://github.com/MosheHM)",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@mcp-ui/server": "^6.1.0",
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "bin": {
+    "aliexpress-security-mcp": "dist/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "mcpName": "io.github.MosheHM/aliexpress-security-mcp",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "RESEARCH.md",
+    ".env.example",
+    "server.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MosheHM/aliexpress-security-mcp.git"
+  },
+  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/MosheHM/aliexpress-security-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "mcp-apps",
+    "mcp-ui",
+    "aliexpress",
+    "iot-security",
+    "cve",
+    "nvd",
+    "security",
+    "chatgpt"
+  ],
+  "optionalDependencies": {
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "puppeteer-core": "^26.0.0"
+  }
+}

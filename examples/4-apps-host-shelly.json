@@ -1,0 +1,128 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "## 🟢 Security risk 28/100 — LOW (confidence: medium)\n**Product:** Shelly Plus Plug S Matter WiFi smart plug local control\n**Category:** Smart plug / switch / relay\n**Basis:** Category/metadata heuristics applied to details you supplied. No device was inspected.\n\n### Issues\n- **[medium] Vendor-cloud dependency; white-label (Tuya-type) plugs had weak OTA/provisioning** — Tuya-Convert (35C3) showed unencrypted SmartConfig provisioning and an OTA path that let anyone in Wi-Fi range flash arbitrary firmware; patched since, but white-label plugs still depend on a vendor cloud.\n  - _Mitigation:_ Put on an IoT VLAN/guest Wi-Fi; prefer local-control firmware (Tasmota/ESPHome) or Matter/Zigbee devices.\n  - _Refs:_ https://github.com/ct-Open-Source/tuya-convert , https://blog.secmate.dev/posts/tuya-arduino-tuyaopen-vulnerabilities-disclosure/\n- **[medium] No published security-update period** — Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.\n  - _Mitigation:_ Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.\n  - _Refs:_ https://www.legislation.gov.uk/uksi/2023/1007/schedule/2 , https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030\n\n### Positive signals\n- Local-first ecosystem (Matter / Tasmota / ESPHome / Zigbee)\n- Recognised brand: shelly\n\n**Related CVEs (device families/SDKs):** CVE-2026-28519, CVE-2026-28520, CVE-2026-28521, CVE-2026-28522\n**Live CVE cross-reference:** skipped — live CVE cross-reference disabled\n\n### Before you plug it in\n- Put the device on a separate IoT/guest network, never on the LAN with your work laptop.\n- Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.\n- Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.\n- Check for firmware updates on day one and note whether the vendor publishes a support period.\n\n_Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product._"
+    }
+  ],
+  "structuredContent": {
+    "components": [],
+    "score": 28,
+    "band": "low",
+    "confidence": "medium",
+    "basis": "Category/metadata heuristics applied to details you supplied. No device was inspected.",
+    "category": {
+      "id": "smart-plug",
+      "label": "Smart plug / switch / relay",
+      "matchedKeywords": [
+        "smart\\s*plug"
+      ]
+    },
+    "product": {
+      "specs": {},
+      "title": "Shelly Plus Plug S Matter WiFi smart plug local control",
+      "brand": "Shelly"
+    },
+    "fetch": {
+      "status": "skipped",
+      "note": "No URL"
+    },
+    "issues": [
+      {
+        "id": "plug-cloud-ota",
+        "severity": "medium",
+        "title": "Vendor-cloud dependency; white-label (Tuya-type) plugs had weak OTA/provisioning",
+        "explanation": "Tuya-Convert (35C3) showed unencrypted SmartConfig provisioning and an OTA path that let anyone in Wi-Fi range flash arbitrary firmware; patched since, but white-label plugs still depend on a vendor cloud.",
+        "mitigation": "Put on an IoT VLAN/guest Wi-Fi; prefer local-control firmware (Tasmota/ESPHome) or Matter/Zigbee devices.",
+        "source": "category",
+        "references": [
+          {
+            "title": "ct-Open-Source/tuya-convert — OTA-flash Tuya devices without soldering (35C3 'Smart Home – Smart Hack')",
+            "url": "https://github.com/ct-Open-Source/tuya-convert"
+          },
+          {
+            "title": "SecMate (2026) — four TuyaOpen framework vulnerabilities (LAN DNS heap overflow → RCE), fixed in 1.2.1",
+            "url": "https://blog.secmate.dev/posts/tuya-arduino-tuyaopen-vulnerabilities-disclosure/",
+            "ids": [
+              "CVE-2026-28519",
+              "CVE-2026-28520",
+              "CVE-2026-28521",
+              "CVE-2026-28522"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "no-security-update-commitment",
+        "severity": "medium",
+        "title": "No published security-update period",
+        "explanation": "Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.",
+        "mitigation": "Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.",
+        "source": "category",
+        "references": [
+          {
+            "title": "UK PSTI Regulations 2023, Schedule 1–2 (no universal default passwords, published support period)",
+            "url": "https://www.legislation.gov.uk/uksi/2023/1007/schedule/2"
+          },
+          {
+            "title": "EU Delegated Regulation 2022/30 (RED cybersecurity, applies from 1 Aug 2025)",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030"
+          }
+        ]
+      }
+    ],
+    "positives": [
+      {
+        "id": "pos-local-first",
+        "severity": "info",
+        "title": "Local-first ecosystem (Matter / Tasmota / ESPHome / Zigbee)",
+        "explanation": "Can be controlled without the vendor cloud and isolated on your LAN; Matter mandates per-device setup codes.",
+        "source": "signal",
+        "references": [],
+        "matched": "Matter",
+        "weight": -8
+      },
+      {
+        "id": "pos-brand",
+        "severity": "info",
+        "title": "Recognised brand: shelly",
+        "explanation": "Vendor has a public update / security-response history. Marketplace units can still be grey-market or counterfeit — verify the seller is the official store.",
+        "source": "metadata",
+        "references": []
+      }
+    ],
+    "breakdown": [
+      {
+        "label": "Category base: Smart plug / switch / relay",
+        "delta": 42
+      },
+      {
+        "label": "Signal local-first (\"Matter\")",
+        "delta": -8
+      },
+      {
+        "label": "Known brand with update track record (shelly)",
+        "delta": -6
+      }
+    ],
+    "cves": [
+      "CVE-2026-28519",
+      "CVE-2026-28520",
+      "CVE-2026-28521",
+      "CVE-2026-28522"
+    ],
+    "generalAdvice": [
+      "Put the device on a separate IoT/guest network, never on the LAN with your work laptop.",
+      "Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.",
+      "Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.",
+      "Check for firmware updates on day one and note whether the vendor publishes a support period."
+    ],
+    "disclaimer": "Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product.",
+    "live": {
+      "status": "skipped",
+      "note": "live CVE cross-reference disabled",
+      "delta": 0,
+      "components": []
+    }
+  }
+}
