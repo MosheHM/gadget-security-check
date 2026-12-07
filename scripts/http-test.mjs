@@ -116,5 +116,26 @@ srv2.kill("SIGTERM");
 await new Promise((res) => srv2.on("exit", res));
 check(!health2.includes(TOKEN) && !srv2.logs().includes(TOKEN), "bearer token never appears in /health or logs");
 
+// --- 3. OpenAI plugin directory domain verification ---
+const P3 = PORT + 2;
+const srv3 = start(P3, { OPENAI_APPS_CHALLENGE: "" });
+await waitHealth(`http://127.0.0.1:${P3}`);
+const ch0 = await fetch(`http://127.0.0.1:${P3}/.well-known/openai-apps-challenge`);
+check(ch0.status === 404, "openai-apps-challenge unset → 404 (no empty token)");
+srv3.kill("SIGTERM");
+await new Promise((res) => srv3.on("exit", res));
+
+const P4 = PORT + 3;
+const CHALLENGE = "verify-" + Math.random().toString(36).slice(2);
+const srv4 = start(P4, { OPENAI_APPS_CHALLENGE: CHALLENGE });
+await waitHealth(`http://127.0.0.1:${P4}`);
+const ch1 = await fetch(`http://127.0.0.1:${P4}/.well-known/openai-apps-challenge`);
+const chText = await ch1.text();
+check(ch1.status === 200 && chText === CHALLENGE && /^text\/plain/.test(ch1.headers.get("content-type") ?? ""), "openai-apps-challenge set → 200 text/plain exact token");
+const chPost = await fetch(`http://127.0.0.1:${P4}/.well-known/openai-apps-challenge`, { method: "POST" });
+check(chPost.status === 405, "openai-apps-challenge POST → 405");
+srv4.kill("SIGTERM");
+await new Promise((res) => srv4.on("exit", res));
+
 console.log(`\n${failures ? "HTTP TEST FAILED" : "HTTP TEST PASSED"} (${failures} failures)`);
 process.exit(failures ? 1 : 0);

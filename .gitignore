@@ -6,3 +6,6 @@ dist/
 cache-data/
 .vercel/
 *.log
+
+dist-packages/
+*.mcpb

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "aliexpress-security-mcp",
+  "display_name": "AliExpress Security Scorer",
+  "version": "0.3.0",
+  "description": "Security risk score for AliExpress / marketplace electronics, with live CVE lookups and an MCP Apps score card.",
+  "long_description": "Scores consumer electronics and IoT products sold on AliExpress, Temu, Amazon and similar marketplaces (IP cameras, baby monitors, CarPlay dongles, GPS trackers, TV boxes, smart locks, Bluetooth audio). It combines research-backed heuristics with live CVE cross-referencing against NVD, CIRCL, GitHub Security Advisories and CISA KEV. Results are heuristic estimates, not a penetration test.",
+  "author": {
+    "name": "Moshe Haim Makies",
+    "url": "https://github.com/MosheHM"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MosheHM/aliexpress-security-mcp.git"
+  },
+  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp",
+  "documentation": "https://github.com/MosheHM/aliexpress-security-mcp#readme",
+  "support": "https://github.com/MosheHM/aliexpress-security-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["mcp", "security", "iot", "cve", "aliexpress", "shopping"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.js"],
+      "env": {
+        "NVD_API_KEY": "${user_config.nvd_api_key}",
+        "GITHUB_TOKEN": "${user_config.github_token}",
+        "ALIEXPRESS_APP_KEY": "${user_config.aliexpress_app_key}",
+        "ALIEXPRESS_APP_SECRET": "${user_config.aliexpress_app_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "nvd_api_key": {
+      "type": "string",
+      "title": "NVD API key (optional)",
+      "description": "Free key from nvd.nist.gov/developers/request-an-api-key. Speeds up live CVE lookups.",
+      "sensitive": true,
+      "required": false
+    },
+    "github_token": {
+      "type": "string",
+      "title": "GitHub token (optional)",
+      "description": "Fine-grained token without repository permissions, used for GitHub Security Advisories.",
+      "sensitive": true,
+      "required": false
+    },
+    "aliexpress_app_key": {
+      "type": "string",
+      "title": "AliExpress Open Platform app key (optional)",
+      "description": "Enables the official AliExpress Affiliate API for product data.",
+      "sensitive": true,
+      "required": false
+    },
+    "aliexpress_app_secret": {
+      "type": "string",
+      "title": "AliExpress Open Platform app secret (optional)",
+      "description": "Secret paired with the AliExpress app key.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "score_product", "description": "Estimate the security risk (0-100) of a marketplace electronics / IoT product from a link or pasted listing details." },
+    { "name": "search_vulnerabilities", "description": "Search live CVE / advisory sources (NVD, CIRCL, GitHub, CISA KEV) for a brand, model, chipset or SDK." },
+    { "name": "search", "description": "ChatGPT-style search over vulnerability records; returns {results:[{id,title,url}]}." },
+    { "name": "fetch", "description": "ChatGPT-style fetch of one CVE/GHSA record by id; returns {id,title,text,url,metadata}." },
+    { "name": "server_status", "description": "Show which optional capabilities are configured (booleans only)." },
+    { "name": "list_heuristics", "description": "List the scoring categories, signals, weights and references." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

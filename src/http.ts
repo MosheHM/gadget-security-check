@@ -114,7 +114,7 @@ export function healthPayload() {
   return { status: "ok", name: SERVER_NAME, version: VERSION, transport: "streamable-http", uptimeSec: Math.round((Date.now() - startedAt) / 1000), capabilities: capabilities() };
 }
 
-/** Static server card (SEP-1649) for registries/scanners, e.g. Smithery: built from the real tools/list. */
+/** Static server card (SEP-1649) for registries/scanners: built from the real tools/list. */
 let cardCache: unknown;
 export async function serverCard(): Promise<unknown> {
   if (cardCache) return cardCache;
@@ -136,6 +136,25 @@ export async function serverCard(): Promise<unknown> {
   return cardCache;
 }
 
+/**
+ * OpenAI / ChatGPT plugin directory domain verification.
+ * Serves the verification token from OPENAI_APPS_CHALLENGE as text/plain.
+ * 404 while unset, so an empty token is never published by accident.
+ */
+export function openAiAppsChallenge(res: ServerResponse, method: string): void {
+  const token = (process.env.OPENAI_APPS_CHALLENGE ?? "").trim();
+  res.setHeader("Cache-Control", "no-store");
+  if (method !== "GET" && method !== "HEAD") {
+    res.writeHead(405, { "Content-Type": "text/plain; charset=utf-8", Allow: "GET, HEAD" }).end("Method not allowed\n");
+    return;
+  }
+  if (!token) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("OPENAI_APPS_CHALLENGE is not configured\n");
+    return;
+  }
+  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" }).end(method === "HEAD" ? undefined : token);
+}
+
 /** Node (req, res) handler, usable from node:http, Express, or a Vercel Node function. */
 export async function handleHttp(req: IncomingMessage & { body?: unknown }, res: ServerResponse): Promise<void> {
   const reqId = randomUUID().slice(0, 8);
@@ -151,6 +170,7 @@ export async function handleHttp(req: IncomingMessage & { body?: unknown }, res:
   }
   if (path === "/health" || path === "/api/health" || path === "/healthz") return json(res, 200, healthPayload());
   if (path === "/.well-known/mcp/server-card.json" && method === "GET") return json(res, 200, await serverCard());
+  if (path === "/.well-known/openai-apps-challenge") return openAiAppsChallenge(res, method);
   if (path === "/" && method === "GET") {
     return json(res, 200, { name: SERVER_NAME, version: VERSION, mcp: "/mcp", health: "/health", docs: "https://github.com/MosheHM/aliexpress-security-mcp" });
   }

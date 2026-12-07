@@ -1,0 +1,15 @@
+{
+  "name": "moshehm-plugins",
+  "owner": {
+    "name": "Moshe Haim Makies",
+    "url": "https://github.com/MosheHM"
+  },
+  "plugins": [
+    {
+      "name": "aliexpress-security",
+      "source": "./packages/claude-plugin",
+      "description": "Security risk score for marketplace electronics, with live CVE lookups and an interactive score card."
+    }
+  ],
+  "description": "Claude plugins by Moshe Haim Makies (MosheHM)."
+}

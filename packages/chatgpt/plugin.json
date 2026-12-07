@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aliexpress-security",
+  "version": "0.3.0",
+  "description": "Check whether consumer electronics and IoT gadgets sold on AliExpress, Temu or Amazon are a security risk. Get a 0-100 risk score, the risky signals and live CVE matches.",
+  "author": {
+    "name": "Moshe Haim Makies",
+    "url": "https://github.com/MosheHM"
+  },
+  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp",
+  "repository": "https://github.com/MosheHM/aliexpress-security-mcp",
+  "license": "MIT",
+  "keywords": ["security", "iot", "cve", "aliexpress", "shopping", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AliExpress Security Scorer",
+        "shortDescription": "Security risk score for marketplace electronics",
+        "longDescription": "Estimates the security and privacy risk of consumer electronics and IoT products sold on AliExpress, Temu, Amazon and similar marketplaces (IP cameras, baby monitors, CarPlay dongles, GPS trackers, TV boxes, smart locks, Bluetooth audio). Combines research-backed heuristics with live CVE cross-referencing against NVD, CIRCL, GitHub Security Advisories and CISA KEV. Heuristic estimate, not a penetration test.",
+        "developerName": "Moshe Haim Makies",
+        "category": "Shopping",
+        "capabilities": ["Read"],
+        "websiteURL": "https://github.com/MosheHM/aliexpress-security-mcp",
+        "defaultPrompt": [
+          "Is this camera safe to buy? https://www.aliexpress.com/item/1005008248173007.html",
+          "Check the security of this CarPlay dongle before I order it."
+        ],
+        "brandColor": "#10B981",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/product-security-check/SKILL.md"
+    }
+  }
+}

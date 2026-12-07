@@ -210,7 +210,21 @@ CVE-2026-16843 high   7.2 2026-07-31  …   KEV matches: CVE-2021-36260, CVE-201
 
 More JSON outputs are in [`examples/`](examples/). The legacy MCP-UI card: [`examples/screenshot-legacy-mcp-ui.png`](examples/screenshot-legacy-mcp-ui.png).
 
-## Using it in ChatGPT
+## Install paths by provider
+
+| Provider | Install path | Artifact / location |
+|---|---|---|
+| **Claude Desktop** (local, one-click) | Download `aliexpress-security-mcp.mcpb` and open it, or use Settings → Extensions → Install Extension | [`manifest.json`](manifest.json), built by `npm run build:mcpb` |
+| **Claude** (claude.ai, Cowork, Claude Code): directory | Remote server listed as an **MCP connector**, plus a **plugin bundle** (connector + skill) | [`packages/claude-plugin/`](packages/claude-plugin/) |
+| **Claude Code**: marketplace | `/plugin marketplace add MosheHM/aliexpress-security-mcp` then `/plugin install aliexpress-security --marketplace MosheHM/aliexpress-security-mcp` | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
+| **ChatGPT** (personal test) | Plugins → ＋ → Add custom MCP server → URL `https://aliexpress-security-mcp.vercel.app/mcp`, **No authentication** | none |
+| **ChatGPT + Codex**: universal plugin directory | Upload the plugin ZIP in the OpenAI submission portal; domain verification via `/.well-known/openai-apps-challenge` | [`packages/chatgpt/`](packages/chatgpt/), built by `npm run build:chatgpt` |
+| **Official MCP Registry** | `mcp-publisher login github && mcp-publisher publish` | [`server.json`](server.json) |
+| **mcp.so** | Free: comment on the intake issue. Paid: $39 one-time web form | none |
+| **Agent CLIs** (Claude Code, Codex CLI, Cursor, Copilot CLI, Antigravity) | Local stdio or remote HTTP entry in the client's MCP config (see [Quick start](#quick-start)) | `dist/server.js` or the hosted URL |
+| **Agent Skill** (any skills-capable agent) | Copy [`skill/product-security-check/`](skill/product-security-check/) into the agent's skills folder; it is also bundled in the Claude and ChatGPT packages | [`skill/product-security-check/SKILL.md`](skill/product-security-check/SKILL.md) |
+
+### ChatGPT personal test
 
 ChatGPT implements MCP Apps, so the score card renders inline.
 1. Go to ChatGPT → **Plugins** (Settings → Apps & Connectors on older UIs) → **＋** → **Add custom MCP server**.
@@ -221,13 +235,17 @@ ChatGPT implements MCP Apps, so the score card renders inline.
 3. Accept the risk notice, then choose **Create**.
 4. In a chat, type `@AliExpress Security` and paste a product link or listing text.
 
-Availability of custom MCP servers depends on your ChatGPT plan and workspace policy; see OpenAI's help article "Connecting custom MCP servers in ChatGPT". All tools are read-only, and `search`/`fetch` are provided for read-only/deep-research modes.
+Availability of custom MCP servers depends on your ChatGPT plan and workspace policy. All tools are read-only, and `search`/`fetch` are provided for read-only/deep-research modes. For the public directory, the plugin is submitted as a **no-auth** connector, because public ChatGPT submissions accept OAuth or no authentication only (no API keys or bearer tokens). Optional API keys are server-side environment variables.
 
-## Registries
+### Build the distribution packages
 
-- **Official MCP Registry**: `server.json` (name `io.github.MosheHM/aliexpress-security-mcp`, remote `streamable-http`). Publish with `mcp-publisher login github && mcp-publisher publish`.
-- **Smithery**: URL publishing of `https://aliexpress-security-mcp.vercel.app/mcp`. A server card is served at `/.well-known/mcp/server-card.json`.
-- **mcp.so** and others: see [docs/PUBLISHING.md](docs/PUBLISHING.md).
+```bash
+npm ci && npm run build
+npm run build:mcpb        # -> dist-packages/aliexpress-security-mcp.mcpb            (Claude Desktop)
+npm run build:chatgpt     # -> dist-packages/aliexpress-security-chatgpt-plugin.zip   (ChatGPT / Codex directory)
+```
+
+Full step-by-step submission instructions, with exact commands, are in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Development
 
