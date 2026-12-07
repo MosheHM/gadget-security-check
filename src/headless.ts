@@ -8,6 +8,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { cfg, redact } from "./config.js";
+import { assertPublicHttpUrl, BlockedUrlError } from "./netGuard.js";
 
 export interface HeadlessResult {
   ok: boolean;
@@ -100,6 +101,7 @@ async function attempt(url: string, mode: "desktop" | "mobile", isAli: boolean):
       await page.setCookie({ name: "aep_usuc_f", value: `site=glo&c_tp=USD&region=${cfg.aliShipTo}&b_locale=en_US`, domain: ".aliexpress.com" });
     }
     let punished = false;
+    let navBlocked = false;
     page.on("response", async (res: any) => {
       const u: string = res.url();
       if (/_____tmd_____\/punish|\/punish\?x5secdata/.test(u)) punished = true;
@@ -114,6 +116,17 @@ async function attempt(url: string, mode: "desktop" | "mobile", isAli: boolean):
       } catch {
         /* body may be unavailable for redirects */
       }
+    });
+    // SSRF guard for every top-level navigation (covers redirect hops inside the browser)
+    await page.setRequestInterception(true);
+    page.on("request", (r: any) => {
+      if (!r.isNavigationRequest() || r.frame() !== page.mainFrame()) return void r.continue().catch(() => {});
+      assertPublicHttpUrl(r.url())
+        .then(() => r.continue())
+        .catch(() => {
+          navBlocked = true;
+          r.abort("blockedbyclient").catch(() => {});
+        });
     });
     const timeout = cfg.headlessTimeoutMs;
     if (isAli && mode === "desktop") {
@@ -142,6 +155,7 @@ async function attempt(url: string, mode: "desktop" | "mobile", isAli: boolean):
     let descriptionText: string | undefined;
     if (desc) descriptionText = desc.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 20000);
     const status = resp?.status?.() ?? 0;
+    if (navBlocked && !pdp) return { ok: false, status: "blocked", note: `headless ${mode}: navigation to a private / non-public address refused by SSRF guard`, attempts: [], finalUrl: page.url() };
     if (pdp) return { ok: true, status: "fetched", note: `headless ${mode}: product JSON captured`, attempts: [], finalUrl: page.url(), html, bodyText: info.text, pdp, descriptionText };
     if (punished && !info.captcha && info.text.length > 1500)
       return { ok: false, status: "partial", note: `headless ${mode}: anti-bot 'punish' challenge on the product API — only rendered DOM text (${info.text.length} chars) available`, attempts: [], finalUrl: page.url(), html, bodyText: info.text, descriptionText };
@@ -159,6 +173,11 @@ async function attempt(url: string, mode: "desktop" | "mobile", isAli: boolean):
 export async function headlessFetch(url: string): Promise<HeadlessResult> {
   if (cfg.headless === "off") return { ok: false, status: "unavailable", note: "headless disabled (HEADLESS=off)", attempts: [] };
   if (!findChrome()) return { ok: false, status: "unavailable", note: "no Chrome/Chromium available", attempts: [] };
+  try {
+    await assertPublicHttpUrl(url);
+  } catch (e: any) {
+    if (e instanceof BlockedUrlError) return { ok: false, status: "blocked", note: `URL refused by SSRF guard: ${e.message}`, attempts: [] };
+  }
   const run = async (): Promise<HeadlessResult> => {
     const isAli = /aliexpress\./i.test(url);
     const plan: ("desktop" | "mobile")[] = [];

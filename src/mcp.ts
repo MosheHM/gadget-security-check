@@ -66,11 +66,10 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
       title: "Score product security risk",
       description:
         "Estimate the security risk (0–100, low/medium/high) of a consumer electronics / IoT product from a marketplace link (AliExpress etc.). " +
-        "Fetches the page when possible; AliExpress often blocks scraping, so also accepts pasted title/specs/seller as fallback. " +
-        "Pulls the full listing (title, description, all specs, seller, price) via the AliExpress Affiliate API when configured, plain HTTP, or headless Chrome; falls back to pasted title/specs. " +
+          "Pulls the full listing (title, description, all specs, seller, price) via the AliExpress Affiliate API when configured, plain HTTP, or headless Chrome (local only). AliExpress may block scraping; pasted title/specs are then used as fallback. Only public http(s) URLs are fetched. " +
         "Returns documented red flags (default creds, unsigned firmware, P2P cloud, BADBOX, etc.) with mitigations and references, and cross-references detected chipsets/SDKs/apps against live CVE sources. Heuristic, not a pentest.",
       inputSchema: inputShape,
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       _meta: { ui: { resourceUri: CARD_URI } },
     },
     async (args) => {
@@ -129,7 +128,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
         minSeverity: z.enum(["low", "medium", "high", "critical"]).optional(),
         sources: z.array(z.enum(["nvd", "circl", "github", "kev"])).optional().describe("Default: all."),
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
     async (args) => {
       const r = await searchVulnerabilities(args.query, { limit: args.limit ?? 20, sinceDays: args.sinceDays, sort: args.sort, minSeverity: args.minSeverity, sources: args.sources });
@@ -143,7 +142,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
       title: "Server capabilities",
       description: "Which optional capabilities are configured on the server (API keys present: yes/no — values are never shown), headless browser availability.",
       inputSchema: {},
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async () => {
       const st = { version: VERSION, transport: opts.transport, ...capabilities(), chromeFound: !!findChrome(), legacyUi: LEGACY_UI };
@@ -157,7 +156,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
       title: "List scoring heuristics",
       description: "Show the categories, signals, weights and references used by score_product (edit src/heuristics.ts to tune).",
       inputSchema: {},
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async () => {
       const data = {
@@ -177,7 +176,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
       title: "Search vulnerabilities (search/fetch convention)",
       description: "Search CVE/GHSA advisories for a brand, model, chipset or SDK. Returns {results:[{id,title,url}]} as JSON text; use fetch(id) for details.",
       inputSchema: { query: z.string().min(2).describe("Brand, model, chipset, SDK or keyword") },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
     async ({ query }) => {
       const r = await searchVulnerabilities(query, { limit: 20 });
@@ -191,7 +190,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
       title: "Fetch one vulnerability record",
       description: "Fetch a CVE or GHSA record by id (as returned by search). Returns {id,title,text,url,metadata} as JSON text.",
       inputSchema: { id: z.string().describe("e.g. CVE-2021-28372") },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
     async ({ id }) => {
       const key = id.trim().toUpperCase();

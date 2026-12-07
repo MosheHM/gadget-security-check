@@ -134,6 +134,12 @@ Hardening:
 - Structured JSON logs on stderr, with every configured secret redacted.
 - Graceful shutdown on SIGTERM/SIGINT.
 - Optional static bearer auth (`MCP_BEARER_TOKEN`), compared in constant time.
+- Optional Host-header allow-list (`ALLOWED_HOSTS`) against DNS rebinding, and a JSON-only `Content-Type` check (415 otherwise).
+- **SSRF guard** on product URLs. Only public `http`/`https` URLs on ports 80/443 are fetched:
+  - loopback, private, link-local (cloud metadata), CGNAT, multicast and reserved addresses are refused, by literal IP or by DNS answer;
+  - redirects are followed manually and every hop is re-checked;
+  - the headless browser applies the same check to every top-level navigation;
+  - response bodies are capped at 5 MB.
 
 ## Configuration (environment only; every key is optional)
 
@@ -150,6 +156,8 @@ Keys are read from the process environment or from a `.env` file next to `packag
 | `MCP_TRANSPORT` | `stdio` | `http` starts the HTTP server (same as `--http`) |
 | `PORT` / `HOST` | `8080` / `0.0.0.0` | HTTP listen address |
 | `MCP_BEARER_TOKEN` | – | Require `Authorization: Bearer <token>` on `/mcp` |
+| `ALLOWED_HOSTS` | – | Comma-separated Host-header allow-list (DNS-rebinding protection). Empty = any Host |
+| `TRUST_PROXY` | off (on for Vercel) | Use `X-Forwarded-For` / `X-Real-IP` for per-IP rate limiting. Leave off unless you run behind a trusted proxy |
 | `RATE_LIMIT_PER_MIN`, `MAX_BODY_BYTES`, `REQUEST_TIMEOUT_MS`, `CORS_ORIGIN`, `LOG_LEVEL` | 60, 1e6, 120000, `*`, `info` | HTTP hardening |
 | `HEADLESS` | `auto` (stdio) / `off` (http) | Headless Chrome fetch: `auto` = always for AliExpress, `on`, `off` |
 | `CHROME_PATH`, `HEADLESS_RETRIES` (2), `HEADLESS_TIMEOUT_MS` (60000), `FETCH_TIMEOUT_MS` (12000) | | Fetch tuning |

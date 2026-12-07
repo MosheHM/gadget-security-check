@@ -4,6 +4,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 let failures = 0;
+const hdrs = { "content-type": "application/json", accept: "application/json, text/event-stream" };
 const check = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) failures++; };
 const children = [];
 process.on("exit", () => children.forEach((c) => c.kill("SIGKILL")));
@@ -32,7 +33,7 @@ async function waitHealth(base) {
 // --- 1. public server ---
 const PORT = 18000 + Math.floor(Math.random() * 1000);
 const base = `http://127.0.0.1:${PORT}`;
-const srv = start(PORT, { RATE_LIMIT_PER_MIN: "40" });
+const srv = start(PORT, { RATE_LIMIT_PER_MIN: "60", ALLOWED_HOSTS: "127.0.0.1,localhost" });
 const h = await waitHealth(base);
 check(h.status === "ok" && h.transport === "streamable-http", "/health returns ok");
 check(h.capabilities.headless === "off", "hosted HTTP mode defaults HEADLESS=off");
@@ -65,6 +66,18 @@ await client.close();
 
 const card = await (await fetch(`${base}/.well-known/mcp/server-card.json`)).json();
 check(card.serverInfo?.name === "aliexpress-security-mcp" && card.tools?.length >= 6, "/.well-known/mcp/server-card.json lists the tools");
+const ct = await fetch(`${base}/mcp`, { method: "POST", headers: { "content-type": "text/plain" }, body: "{}" });
+check(ct.status === 415, "non-JSON Content-Type → 415");
+const { request } = await import("node:http");
+const postWithHost = (host) => new Promise((resolve, reject) => {
+  const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+  const r = request({ host: "127.0.0.1", port: PORT, path: "/mcp", method: "POST", headers: { ...hdrs, host, "content-length": Buffer.byteLength(body) } }, (res) => { res.resume(); res.on("end", () => resolve(res.statusCode)); });
+  r.on("error", reject);
+  r.end(body);
+});
+const okHost = { status: await postWithHost("127.0.0.1:" + PORT) };
+const badHost = { status: await postWithHost("evil.example") };
+check(okHost.status === 200 && badHost.status === 403, `ALLOWED_HOSTS: listed host 200, foreign Host 403 (${okHost.status}/${badHost.status})`);
 const g = await fetch(`${base}/mcp`);
 check(g.status === 405, "GET /mcp → 405 (stateless)");
 let bigStatus;
@@ -79,7 +92,7 @@ check(bad.status === 400, "invalid JSON → 400");
 const opt = await fetch(`${base}/mcp`, { method: "OPTIONS" });
 check(opt.status === 204 && opt.headers.get("access-control-allow-origin") === "*", "CORS preflight");
 let limited = false;
-for (let i = 0; i < 45 && !limited; i++) limited = (await fetch(`${base}/mcp`)).status === 429;
+for (let i = 0; i < 70 && !limited; i++) limited = (await fetch(`${base}/mcp`)).status === 429;
 check(limited, "rate limit → 429");
 
 srv.kill("SIGTERM");
@@ -92,7 +105,7 @@ const TOKEN = "test-token-" + Math.random().toString(36).slice(2);
 const srv2 = start(P2, { MCP_BEARER_TOKEN: TOKEN });
 await waitHealth(`http://127.0.0.1:${P2}`);
 const init = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" } } };
-const hdr = { "content-type": "application/json", accept: "application/json, text/event-stream" };
+const hdr = hdrs;
 const noAuth = await fetch(`http://127.0.0.1:${P2}/mcp`, { method: "POST", headers: hdr, body: JSON.stringify(init) });
 check(noAuth.status === 401, "MCP_BEARER_TOKEN set: missing token → 401");
 const withAuth = await fetch(`http://127.0.0.1:${P2}/mcp`, { method: "POST", headers: { ...hdr, authorization: `Bearer ${TOKEN}` }, body: JSON.stringify(init) });

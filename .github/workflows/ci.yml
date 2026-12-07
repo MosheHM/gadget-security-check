@@ -21,6 +21,7 @@ jobs:
       - run: npm run build
       # Offline-safe tests: HTTP transport, MCP Apps template, auth, limits (live CVE sources are queried best-effort).
       - run: node scripts/http-test.mjs
+      - run: node scripts/ssrf-test.mjs
         env:
           LIVE_CVE: "off"
   docker:

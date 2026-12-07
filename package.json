@@ -10,9 +10,10 @@
     "smoke": "npm run build && node scripts/smoke.mjs",
     "test:ui": "node scripts/ui-render-test.mjs",
     "test:http": "npm run build && node scripts/http-test.mjs",
-    "test": "npm run smoke && npm run test:http && npm run test:ui",
-    "test:ci": "npm run build && node scripts/http-test.mjs",
-    "prepublishOnly": "npm run build"
+    "test": "npm run smoke && npm run test:http && npm run test:ui && npm run test:ssrf",
+    "test:ci": "npm run build && node scripts/http-test.mjs && node scripts/ssrf-test.mjs",
+    "prepublishOnly": "npm run build",
+    "test:ssrf": "npm run build && node scripts/ssrf-test.mjs"
   },
   "author": "Moshe Haim Makies (https://github.com/MosheHM)",
   "license": "MIT",

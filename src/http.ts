@@ -32,9 +32,28 @@ function rateLimited(ip: string): { limited: boolean; retryAfter: number } {
 }
 
 function clientIp(req: IncomingMessage): string {
-  const xff = req.headers["x-forwarded-for"];
-  const first = (Array.isArray(xff) ? xff[0] : xff)?.split(",")[0]?.trim();
-  return first || req.socket.remoteAddress || "unknown";
+  // Forwarding headers are only trusted behind a known proxy (TRUST_PROXY=true, or Vercel which always sets them).
+  if (cfg.trustProxy) {
+    const real = req.headers["x-real-ip"];
+    const xff = req.headers["x-vercel-forwarded-for"] ?? req.headers["x-forwarded-for"];
+    const first = (Array.isArray(real) ? real[0] : real) || (Array.isArray(xff) ? xff[0] : xff)?.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return req.socket.remoteAddress || "unknown";
+}
+
+/** DNS-rebinding protection: when ALLOWED_HOSTS is set, reject requests whose Host header is not listed. */
+function hostAllowed(req: IncomingMessage): boolean {
+  if (!cfg.allowedHosts.length) return true;
+  const host = String(req.headers.host ?? "").toLowerCase();
+  const bare = host.replace(/:\d+$/, "");
+  return cfg.allowedHosts.includes(host) || cfg.allowedHosts.includes(bare);
+}
+
+/** Only accept JSON bodies on the MCP endpoint. */
+function contentTypeOk(req: IncomingMessage): boolean {
+  const ct = String(req.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase();
+  return ct === "application/json";
 }
 
 function setCors(res: ServerResponse) {
@@ -137,9 +156,12 @@ export async function handleHttp(req: IncomingMessage & { body?: unknown }, res:
   }
   if (path !== "/mcp" && path !== "/api/mcp") return json(res, 404, { error: "not found" });
 
+  if (!hostAllowed(req)) return rpcError(res, 403, -32000, "Forbidden: Host header not allowed");
+
   const rl = rateLimited(clientIp(req));
   if (rl.limited) return rpcError(res, 429, -32000, "Rate limit exceeded", { "Retry-After": String(rl.retryAfter) });
   if (!authorized(req)) return rpcError(res, 401, -32001, "Unauthorized", { "WWW-Authenticate": "Bearer" });
+  if (method === "POST" && !contentTypeOk(req)) return rpcError(res, 415, -32000, "Unsupported Media Type: Content-Type must be application/json");
   if (method !== "POST") {
     // Stateless server: no standalone SSE stream (GET) and no sessions to delete (DELETE).
     return rpcError(res, 405, -32000, "Method not allowed (stateless server: use POST)", { Allow: "POST, OPTIONS" });

@@ -43,6 +43,8 @@ export const cfg = {
   maxBodyBytes: num("MAX_BODY_BYTES", 1_000_000),
   requestTimeoutMs: num("REQUEST_TIMEOUT_MS", 120_000),
   corsOrigin: str("CORS_ORIGIN") ?? "*",
+  trustProxy: /^(1|true|yes)$/i.test(str("TRUST_PROXY") ?? "") || !!process.env.VERCEL,
+  allowedHosts: (str("ALLOWED_HOSTS") ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean),
   logLevel: (str("LOG_LEVEL") ?? "info") as "debug" | "info" | "warn" | "error",
   nvdApiKey: str("NVD_API_KEY"),
   githubToken: str("GITHUB_TOKEN"),

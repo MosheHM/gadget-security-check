@@ -7,6 +7,7 @@ import * as cheerio from "cheerio";
 import { cfg } from "./config.js";
 import { headlessFetch, type HeadlessResult } from "./headless.js";
 import { aliApiConfigured, fetchViaAffiliateApi } from "./aliexpressApi.js";
+import { safeFetchHtml, assertPublicHttpUrl, BlockedUrlError } from "./netGuard.js";
 
 export interface ProductInfo {
   url?: string;
@@ -157,35 +158,28 @@ export function parseHtml(html: string, base: ProductInfo): { product: ProductIn
 
 export async function fetchProduct(url: string, timeoutMs = 12000): Promise<FetchResult> {
   const base = inferFromUrl(url);
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", Accept: "text/html,application/xhtml+xml" },
-      redirect: "follow",
-      signal: ctrl.signal,
-    });
-    const html = await res.text();
+    const res = await safeFetchHtml(url, { headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", Accept: "text/html,application/xhtml+xml" } }, timeoutMs);
+    const html = res.html;
     if (!res.ok) {
-      return { status: "blocked", httpStatus: res.status, finalUrl: res.url, note: `HTTP ${res.status} from site`, product: base };
+      return { status: "blocked", httpStatus: res.status, finalUrl: res.finalUrl, note: `HTTP ${res.status} from site`, product: base };
     }
     const { product, blocked } = parseHtml(html, base);
     const gotTitle = !!product.title && product.title !== base.title;
-    if (blocked) return { status: "blocked", httpStatus: res.status, finalUrl: res.url, note: "Bot-challenge / captcha page returned", product: base };
+    if (blocked) return { status: "blocked", httpStatus: res.status, finalUrl: res.finalUrl, note: "Bot-challenge / captcha page returned", product: base };
     if (!gotTitle) {
       return {
         status: "partial",
         httpStatus: res.status,
-        finalUrl: res.url,
+        finalUrl: res.finalUrl,
         note: "Page fetched but product data is client-side rendered / empty; only URL-level inference available",
         product,
       };
     }
-    return { status: "fetched", httpStatus: res.status, finalUrl: res.url, note: "Product page parsed", product };
+    return { status: "fetched", httpStatus: res.status, finalUrl: res.finalUrl, note: "Product page parsed", product };
   } catch (e: any) {
+    if (e instanceof BlockedUrlError) return { status: "blocked", note: `URL refused by SSRF guard: ${e.message}`, product: base };
     return { status: "error", note: `Fetch failed: ${e?.name === "AbortError" ? "timeout" : e?.message ?? e}`, product: base };
-  } finally {
-    clearTimeout(t);
   }
 }
 
@@ -243,6 +237,12 @@ export async function fetchProductFull(url: string): Promise<FetchResult> {
   let httpStatus: number | undefined;
   let finalUrl: string | undefined;
   const isAli = /aliexpress\./i.test(base.site ?? "");
+
+  try {
+    await assertPublicHttpUrl(url);
+  } catch (e: any) {
+    if (e instanceof BlockedUrlError) return { status: "blocked", note: `URL refused by SSRF guard: ${e.message}`, product: base, attempts: [{ method: "http", status: "blocked", note: `URL refused by SSRF guard: ${e.message}` }] };
+  }
 
   // 1) Official API (only when keys are configured server-side)
   if (isAli && base.itemId) {
