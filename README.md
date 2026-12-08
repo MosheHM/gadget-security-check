@@ -280,6 +280,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Respect marketplace terms of service and API rate limits. Don't use this to defame sellers. Report vulnerabilities to vendors and CERTs responsibly.
 - The Affiliate API integration follows the documented signing scheme but has not been tested with real keys.
 
+## Privacy
+
+No accounts, no cookies, no personal data stored. See the [Privacy Policy](PRIVACY.md) for exactly what the server processes and which public services it calls.
+
 ## License
 
 [MIT](LICENSE) © 2026 Moshe Haim Makies. The research sources cited in RESEARCH.md belong to their respective authors.

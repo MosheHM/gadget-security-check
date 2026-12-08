@@ -10,6 +10,14 @@
   "homepage": "https://github.com/MosheHM/aliexpress-security-mcp",
   "repository": "https://github.com/MosheHM/aliexpress-security-mcp",
   "license": "MIT",
-  "keywords": ["security", "iot", "cve", "aliexpress", "shopping", "mcp"],
-  "icon": "icon.png"
+  "keywords": [
+    "security",
+    "iot",
+    "cve",
+    "aliexpress",
+    "shopping",
+    "mcp"
+  ],
+  "icon": "icon.png",
+  "privacyPolicyUrl": "https://github.com/MosheHM/aliexpress-security-mcp/blob/main/PRIVACY.md"
 }

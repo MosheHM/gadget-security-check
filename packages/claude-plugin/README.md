@@ -25,4 +25,4 @@ License: MIT.
 
 ## Privacy
 
-The hosted connector processes only the product URL or listing text sent in a tool call. It fetches public product pages and public vulnerability databases (NVD, CIRCL, GitHub Security Advisories, CISA KEV). It requires no user account, sets no cookies and stores no personal data. For security reports see [SECURITY.md](../../SECURITY.md).
+The hosted connector processes only the product URL or listing text sent in a tool call. It fetches public product pages and public vulnerability databases (NVD, CIRCL, GitHub Security Advisories, CISA KEV). It requires no user account, sets no cookies and stores no personal data. Full policy: [PRIVACY.md](../../PRIVACY.md). For security reports see [SECURITY.md](../../SECURITY.md).
