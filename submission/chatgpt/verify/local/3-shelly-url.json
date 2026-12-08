@@ -1,0 +1,157 @@
+{
+  "components": [],
+  "score": 36,
+  "band": "medium",
+  "confidence": "medium",
+  "basis": "Category/metadata heuristics applied to the parsed product page. No device was inspected.",
+  "category": {
+    "id": "smart-plug",
+    "label": "Smart plug / switch / relay",
+    "matchedKeywords": [
+      "wi-?fi\\s*plug"
+    ]
+  },
+  "product": {
+    "url": "https://www.shelly.com/products/shelly-plug-s-gen3",
+    "specs": {
+      "Quantity": "Value",
+      "Size (HxWxD):": "44x44x70 ±0.5 mm / 1.73x1.73x2.75 ±0.02 in",
+      "Weight:": "60 ±1 g / 2.08 ±0.04 oz",
+      "Compatible sockets:": "CEE 7/1, CEE 7/3 (Type F / Schuko) or CEE 7/5 (Type E)",
+      "Compatible plugs:": "CEE 7/2, CEE 7/4 (Type F / Schuko), CEE 7/7, CEE 7/16 (Type C) or CEE 7/17",
+      "Shell material:": "Plastic",
+      "Color:": "White   Black",
+      "Ambient temperature:": "-20 °C to 40 °C / -5 °F to 105 °F",
+      "Humidity": "30 % to 70 % RH",
+      "Max. altitude": "2000 m / 6562 ft",
+      "Glow-wire temperature:": "750°C",
+      "Pollution degree:": "2",
+      "Required forced cooling:": "No",
+      "Power supply:": "220 - 230 V~ 50/60 Hz",
+      "Power consumption:": "< 1 W",
+      "Rated impulse-withstand voltage:": "2500 V",
+      "Max. switching voltage:": "230 V~",
+      "Max. switching current:": "12 A",
+      "Max. output power:": "2500 W (resistive load only)",
+      "Number of switching cycles:": "10000",
+      "Overvoltage category:": "II",
+      "Duty-type:": "S1",
+      "Switch type:": "One-way",
+      "Switch configuration:": "SPNO (single-pole, normally-open)",
+      "Type of circuit disconnection:": "Micro",
+      "Internal-temperature sensor:": "Yes",
+      "Voltmeter (AC):": "Yes",
+      "Ammeter (AC):": "Yes",
+      "Power and energy meters:": "Yes",
+      "Protocol:": "4.2",
+      "RF band:": "2402 - 2480 MHz",
+      "Max. RF power:": "<10 dBm",
+      "Range:": "Up to 30 m / 98 ft outdoors, up to 10 m / 33 ft indoors (depending on local conditions)",
+      "CPU:": "ESP-Shelly-C38F",
+      "Flash:": "8 MB",
+      "Webhooks (URL actions):": "20 with 5 URLs per hook",
+      "Scripting:": "Yes",
+      "MQTT:": "Yes",
+      "CoAP:": "No"
+    },
+    "site": "shelly.com",
+    "title": "Shelly Plug S Gen3 White | Smart Wi-Fi Plug with Power Monitoring | Shelly Europe",
+    "description": "Control and monitor appliances with the Shelly Plug S Gen3, a compact smart Wi-Fi plug featuring power monitoring, Bluetooth, smart home automation, schedules, and remote app control for greater energy efficiency."
+  },
+  "fetch": {
+    "status": "fetched",
+    "note": "http: fetched — Product page parsed",
+    "httpStatus": 200,
+    "attempts": [
+      {
+        "method": "http",
+        "status": "fetched",
+        "note": "Product page parsed"
+      }
+    ],
+    "method": "http"
+  },
+  "issues": [
+    {
+      "id": "plug-cloud-ota",
+      "severity": "medium",
+      "title": "Vendor-cloud dependency; white-label (Tuya-type) plugs had weak OTA/provisioning",
+      "explanation": "Tuya-Convert (35C3) showed unencrypted SmartConfig provisioning and an OTA path that let anyone in Wi-Fi range flash arbitrary firmware; patched since, but white-label plugs still depend on a vendor cloud.",
+      "mitigation": "Put on an IoT VLAN/guest Wi-Fi; prefer local-control firmware (Tasmota/ESPHome) or Matter/Zigbee devices.",
+      "source": "category",
+      "references": [
+        {
+          "title": "ct-Open-Source/tuya-convert — OTA-flash Tuya devices without soldering (35C3 'Smart Home – Smart Hack')",
+          "url": "https://github.com/ct-Open-Source/tuya-convert"
+        },
+        {
+          "title": "SecMate (2026) — four TuyaOpen framework vulnerabilities (LAN DNS heap overflow → RCE), fixed in 1.2.1",
+          "url": "https://blog.secmate.dev/posts/tuya-arduino-tuyaopen-vulnerabilities-disclosure/",
+          "ids": [
+            "CVE-2026-28519",
+            "CVE-2026-28520",
+            "CVE-2026-28521",
+            "CVE-2026-28522"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-security-update-commitment",
+      "severity": "medium",
+      "title": "No published security-update period",
+      "explanation": "Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.",
+      "mitigation": "Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.",
+      "source": "category",
+      "references": [
+        {
+          "title": "UK PSTI Regulations 2023, Schedule 1–2 (no universal default passwords, published support period)",
+          "url": "https://www.legislation.gov.uk/uksi/2023/1007/schedule/2"
+        },
+        {
+          "title": "EU Delegated Regulation 2022/30 (RED cybersecurity, applies from 1 Aug 2025)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030"
+        }
+      ]
+    }
+  ],
+  "positives": [
+    {
+      "id": "pos-brand",
+      "severity": "info",
+      "title": "Recognised brand: shelly",
+      "explanation": "Vendor has a public update / security-response history. Marketplace units can still be grey-market or counterfeit — verify the seller is the official store.",
+      "source": "metadata",
+      "references": []
+    }
+  ],
+  "breakdown": [
+    {
+      "label": "Category base: Smart plug / switch / relay",
+      "delta": 42
+    },
+    {
+      "label": "Known brand with update track record (shelly)",
+      "delta": -6
+    }
+  ],
+  "cves": [
+    "CVE-2026-28519",
+    "CVE-2026-28520",
+    "CVE-2026-28521",
+    "CVE-2026-28522"
+  ],
+  "generalAdvice": [
+    "Put the device on a separate IoT/guest network, never on the LAN with your work laptop.",
+    "Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.",
+    "Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.",
+    "Check for firmware updates on day one and note whether the vendor publishes a support period."
+  ],
+  "disclaimer": "Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product.",
+  "live": {
+    "status": "skipped",
+    "note": "no chipset/SDK/app/brand detected to cross-reference",
+    "delta": 0,
+    "components": []
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "components": [],
+  "score": 77,
+  "band": "high",
+  "confidence": "medium",
+  "basis": "Category/metadata heuristics applied to details you supplied. No device was inspected.",
+  "category": {
+    "id": "carplay-dongle",
+    "label": "Wireless CarPlay / Android Auto adapter",
+    "matchedKeywords": [
+      "carplay",
+      "android\\s*auto",
+      "car\\s*play"
+    ]
+  },
+  "product": {
+    "specs": {},
+    "title": "Wireless CarPlay Android Auto adapter, plug and play, 5.8GHz WiFi + Bluetooth, online firmware upgrade via app"
+  },
+  "fetch": {
+    "status": "skipped",
+    "note": "No URL"
+  },
+  "issues": [
+    {
+      "id": "carplay-unsigned-fw",
+      "severity": "critical",
+      "title": "Unauthenticated, unsigned firmware update over Wi-Fi",
+      "explanation": "Researched dongles (Mayton AutoPro2/Lylink, Herilary C-4) accept firmware uploads on an unauthenticated HTTP CGI endpoint with no signature check (MD5 only) — anyone on the dongle's hotspot can get persistent root in about a minute.",
+      "mitigation": "Treat the dongle's Wi-Fi as hostile; prefer a wired USB connection; unplug when parked.",
+      "source": "category",
+      "references": [
+        {
+          "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+          "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+        },
+        {
+          "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+          "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+        }
+      ]
+    },
+    {
+      "id": "carplay-shared-creds",
+      "severity": "high",
+      "title": "Shared hardcoded Wi-Fi/root credentials across the model family",
+      "explanation": "The same Wi-Fi password and root password (weak DES crypt) were found across all units of a model, often not changeable from the UI. Default IP 192.168.1.101 with HTTP-only admin is typical.",
+      "mitigation": "Change the hotspot password if the UI allows it; if not, assume anyone nearby can join.",
+      "source": "category",
+      "references": [
+        {
+          "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+          "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+        },
+        {
+          "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+          "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+        }
+      ]
+    },
+    {
+      "id": "carplay-bt-unauth",
+      "severity": "high",
+      "title": "Unauthenticated Bluetooth services / outdated CarPlay stack",
+      "explanation": "RFCOMM channels accepted connections without pairing and the CarPlay libraries predated 2025 AirBorne patches. Some models expose ADB/root shell at boot.",
+      "source": "category",
+      "references": [
+        {
+          "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+          "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+        },
+        {
+          "title": "gxcreator/aa-smartbox-re — V851S Android Auto dongle exposes ADB at boot",
+          "url": "https://github.com/gxcreator/aa-smartbox-re"
+        }
+      ]
+    },
+    {
+      "id": "carplay-airborne",
+      "severity": "high",
+      "title": "CarPlay/AirPlay SDK RCE (AirBorne, CVE-2025-24132) unlikely to be patched",
+      "explanation": "Apple fixed the AirPlay SDK / CarPlay plug-in in April 2025, but Oligo reported that few vendors shipped it. Dongles with a known Wi-Fi password and 'Just Works' Bluetooth pairing are reachable for zero-click RCE. CarlinKit CPC200-CCPA also accepted unsigned USB update packages (CVE-2025-2763).",
+      "source": "category",
+      "references": [
+        {
+          "title": "Oligo — Pwn My Ride: CarPlay attack surface (AirBorne, CVE-2025-24132; Apple patched SDK Apr 2025, few vendors shipped it)",
+          "url": "https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface",
+          "ids": [
+            "CVE-2025-24132"
+          ]
+        },
+        {
+          "title": "Apple — security content of AirPlay SDK 2.7.1 / CarPlay Communication Plug-in R18.1",
+          "url": "https://support.apple.com/en-us/122403",
+          "ids": [
+            "CVE-2025-24132"
+          ]
+        },
+        {
+          "title": "ZDI-25-179 — CarlinKit CPC200-CCPA improper signature verification (unsigned update → root)",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-25-179/",
+          "ids": [
+            "CVE-2025-2763",
+            "ZDI-25-179"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live-category:carplay-dongle",
+      "severity": "high",
+      "title": "Live: recent high/critical CVEs for “CarPlay”",
+      "explanation": "Live search found 8 matching records. Fresh (≤365d) high/critical: CVE-2020-36904 (9.3), CVE-2020-36903 (8.5). Keyword match: verify it applies to this exact device and firmware.",
+      "mitigation": "Check the vendor's firmware changelog for these CVE ids before buying; prefer models with fixed firmware.",
+      "source": "signal",
+      "matched": "CarPlay",
+      "weight": 3,
+      "references": [
+        {
+          "title": "CVE-2020-36904 (critical)",
+          "url": "https://vulnerability.circl.lu/vuln/cve-2020-36904",
+          "ids": [
+            "CVE-2020-36904"
+          ]
+        },
+        {
+          "title": "CVE-2020-36903 (high)",
+          "url": "https://vulnerability.circl.lu/vuln/cve-2020-36903",
+          "ids": [
+            "CVE-2020-36903"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carplay-cloud-keys",
+      "severity": "medium",
+      "title": "Hardcoded cloud (Alibaba/Aliyun) credentials and log uploads",
+      "explanation": "Firmware contained embedded Alibaba Cloud keys used to upload device logs (serials, dmesg) — a data-exfiltration path with no privacy disclosure.",
+      "source": "category",
+      "references": [
+        {
+          "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+          "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+        },
+        {
+          "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+          "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+        }
+      ]
+    },
+    {
+      "id": "no-security-update-commitment",
+      "severity": "medium",
+      "title": "No published security-update period",
+      "explanation": "Cheap marketplace devices rarely state how long they will get security fixes. UK PSTI rules and EU RED 2022/30 now require this for products sold there; listings without it usually never get patched.",
+      "mitigation": "Prefer vendors that publish a support end-date and a firmware changelog; assume no patches otherwise.",
+      "source": "category",
+      "references": [
+        {
+          "title": "UK PSTI Regulations 2023, Schedule 1–2 (no universal default passwords, published support period)",
+          "url": "https://www.legislation.gov.uk/uksi/2023/1007/schedule/2"
+        },
+        {
+          "title": "EU Delegated Regulation 2022/30 (RED cybersecurity, applies from 1 Aug 2025)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030"
+        }
+      ]
+    },
+    {
+      "id": "meta-generic-brand",
+      "severity": "medium",
+      "title": "No identifiable brand / white-label product",
+      "explanation": "White-label devices share firmware/SDKs across many resellers (as with Eken doorbells sold under 10+ names), so nobody is accountable for patches.",
+      "source": "metadata",
+      "references": [
+        {
+          "title": "Consumer Reports — Video doorbells sold by big retailers have major security flaws (Eken/Tuck)",
+          "url": "https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/"
+        },
+        {
+          "title": "FBI PSA I-060525-PSA — BADBOX 2.0: home IoT devices facilitate criminal activity",
+          "url": "https://www.fbi.gov/investigate/cyber/alerts/2025/home-internet-connected-devices-facilitate-criminal-activity",
+          "ids": [
+            "I-060525-PSA"
+          ]
+        }
+      ]
+    }
+  ],
+  "positives": [],
+  "breakdown": [
+    {
+      "label": "Category base: Wireless CarPlay / Android Auto adapter",
+      "delta": 68
+    },
+    {
+      "label": "No / generic brand",
+      "delta": 6
+    },
+    {
+      "label": "Live CVEs for CarPlay (2 fresh high/critical)",
+      "delta": 3
+    }
+  ],
+  "cves": [
+    "CVE-2020-36903",
+    "CVE-2020-36904",
+    "CVE-2025-24132",
+    "CVE-2025-2763"
+  ],
+  "generalAdvice": [
+    "Put the device on a separate IoT/guest network, never on the LAN with your work laptop.",
+    "Change every default password at first setup; scan the device (nmap) for Telnet/SSH/HTTP admin.",
+    "Block or monitor its Internet egress (DNS logs / firewall) — unexpected destinations are a red flag.",
+    "Check for firmware updates on day one and note whether the vendor publishes a support period."
+  ],
+  "disclaimer": "Heuristic risk estimate based on product category, listing text and documented research on similar devices — not a penetration test. CVEs listed apply to device families/SDKs with similar characteristics, not necessarily to this exact product.",
+  "live": {
+    "status": "ok",
+    "note": "queried CarPlay",
+    "delta": 3,
+    "components": [
+      {
+        "component": "category:carplay-dongle",
+        "query": "CarPlay",
+        "delta": 3,
+        "freshHighCritical": [
+          {
+            "id": "CVE-2020-36904",
+            "severity": "critical",
+            "cvss": 9.3,
+            "published": "2025-12-31T18:39:08.542Z",
+            "url": "https://vulnerability.circl.lu/vuln/cve-2020-36904",
+            "kev": false
+          },
+          {
+            "id": "CVE-2020-36903",
+            "severity": "high",
+            "cvss": 8.5,
+            "published": "2025-12-31T18:39:08.084Z",
+            "url": "https://vulnerability.circl.lu/vuln/cve-2020-36903",
+            "kev": false
+          }
+        ],
+        "kev": [],
+        "totalMatches": 8,
+        "sources": "nvd=cached, circl=cached, github=cached, cisa-kev=cached"
+      }
+    ]
+  }
+}

@@ -31,6 +31,15 @@ function parseSpecs(s: Record<string, string> | string | undefined): Record<stri
 
 const CVE_RX = /^(CVE-\d{4}-\d{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})$/i;
 
+/**
+ * UI resource metadata. The card is fully self-contained (inlined script and styles, no network
+ * requests), so the CSP allowlists are empty. `domain` is required by ChatGPT for plugin review.
+ */
+export const CARD_RESOURCE_META = {
+  ui: { prefersBorder: true, domain: cfg.uiDomain, csp: { connectDomains: [] as string[], resourceDomains: [] as string[] } },
+  "openai/widgetDescription": "Security risk score card: 0-100 score, risk band, detected category, risk signals with mitigations, and matching CVEs.",
+};
+
 export function createServer(opts: { transport: "stdio" | "http" } = { transport: "stdio" }): McpServer {
   /** auto = embed legacy MCP-UI resource only when the client doesn't advertise MCP Apps. */
   const LEGACY_UI = cfg.legacyUi;
@@ -41,7 +50,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
 
   // 1) MCP Apps UI template resource
   registerAppResource(server, "Security score card", CARD_URI, { description: "Interactive security risk score card", mimeType: RESOURCE_MIME_TYPE }, async () => ({
-    contents: [{ uri: CARD_URI, mimeType: RESOURCE_MIME_TYPE, text: mcpAppTemplateHtml(), _meta: { ui: { prefersBorder: true } } }],
+    contents: [{ uri: CARD_URI, mimeType: RESOURCE_MIME_TYPE, text: mcpAppTemplateHtml(), _meta: CARD_RESOURCE_META }],
   }));
 
   const inputShape = {
@@ -80,6 +89,13 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
       let fr: FetchResult;
       if (args.url && args.fetch !== false) fr = await fetchProductFull(args.url);
       else fr = { status: "skipped", note: args.url ? "Fetch disabled" : "No URL", product: args.url ? inferFromUrl(args.url) : { specs: {} } };
+      if (fr.status === "blocked" && /SSRF guard/.test(fr.note ?? "") && !userSupplied) {
+        // Private / reserved addresses (routers, LAN devices, cloud metadata) are never read or scanned.
+        return {
+          isError: true,
+          content: [{ type: "text", text: `This URL can't be checked: ${fr.note}. This tool only reads public product pages; it does not scan routers, home networks or other private addresses. Share a public product link or paste the product title and specs instead.` }],
+        };
+      }
 
       // Merge: user-supplied details override fetched ones.
       const p: ProductInfo = { ...fr.product, specs: { ...fr.product.specs, ...parseSpecs(args.specs) } };

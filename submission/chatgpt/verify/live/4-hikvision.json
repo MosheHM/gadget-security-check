@@ -1,0 +1,444 @@
+{
+  "query": "Hikvision",
+  "results": [
+    {
+      "id": "CVE-2021-36260",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2021-09-22T13:15:07.690Z",
+      "modified": "2026-06-17T03:58:34.080Z",
+      "summary": "A command injection vulnerability in the web server of some Hikvision product. Due to the insufficient input validation, attacker can exploit the vulnerability to launch a command injection attack by sending some messages with malicious commands.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-36260",
+      "sources": [
+        "nvd",
+        "circl",
+        "cisa-kev"
+      ],
+      "references": [
+        "http://packetstormsecurity.com/files/164603/Hikvision-Web-Server-Build-210702-Command-Injection.html",
+        "http://packetstormsecurity.com/files/166167/Hikvision-IP-Camera-Unauthenticated-Command-Injection.html",
+        "https://therecord.media/experts-warn-of-widespread-exploitation-involving-hikvision-cameras/",
+        "https://www.cyfirma.com/wp-content/uploads/2022/08/HikvisionSurveillanceCamerasVulnerabilities.pdf",
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-notification-command-injection-vulnerability-in-some-hikvision-products/"
+      ],
+      "kev": {
+        "dateAdded": "2022-01-10",
+        "ransomware": "Unknown",
+        "requiredAction": "Apply updates per vendor instructions."
+      }
+    },
+    {
+      "id": "CVE-2017-7921",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2017-05-06T00:29:00.350Z",
+      "modified": "2026-06-17T01:25:28.927Z",
+      "summary": "An Improper Authentication issue was discovered in Hikvision DS-2CD2xx2F-I Series V5.2.0 build 140721 to V5.4.0 build 160530, DS-2CD2xx0F-I Series V5.2.0 build 140721 to V5.4.0 Build 160401, DS-2CD2xx2FWD Series V5.3.1 build 150410 to V5.4.4 Build 161125, DS-2CD4x2xFWD Series V5.2.0 build 140721 to V5.4.0 Build 160414, DS-2CD4xx5 Series V5.2.0 build 140721 to V5.4.0 Build 160421, DS-2DFx Series V5.2.0 build 140805 to V5.4.5 Build 160928, and DS-2CD63xx Series V5.0.9 build 140305 to V5.3.5 Build 160106 devices. The improper authentication vulnerability occurs when an application does not adequa",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-7921",
+      "sources": [
+        "nvd",
+        "circl",
+        "cisa-kev"
+      ],
+      "references": [
+        "http://www.hikvision.com/us/about_10805.html",
+        "http://www.securityfocus.com/bid/98313",
+        "https://ghostbin.com/paste/q2vq2",
+        "https://ics-cert.us-cert.gov/advisories/ICSA-17-124-01",
+        "http://www.hikvision.com/us/about_10805.html"
+      ],
+      "kev": {
+        "dateAdded": "2026-03-05",
+        "ransomware": "Unknown",
+        "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable."
+      }
+    },
+    {
+      "id": "CVE-2025-34067",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 10,
+      "cvssVersion": "4.0",
+      "published": "2025-07-02T14:15:24.250Z",
+      "modified": "2026-07-14T22:25:42.705Z",
+      "summary": "An unauthenticated remote command execution vulnerability exists in the applyCT component of the Hikvision Integrated Security Management Platform due to the use of a vulnerable version of the Fastjson library. The endpoint /bic/ssoService/v1/applyCT deserializes untrusted user input, allowing an attacker to trigger Fastjson's auto-type feature to load arbitrary Java classes. By referencing a malicious class via an LDAP URL, an attacker can achieve remote code execution on the underlying system. Exploitation evidence was observed by the Shadowserver Foundation on 2025-02-05 UTC.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34067",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://github.com/PeiQi0/PeiQi-WIKI-Book/blob/main/docs/wiki/iot/HIKVISION/HIKVISION%20%E7%BB%BC%E5%90%88%E5%AE%89%E9%98%B2%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%20applyCT%20Fastjson%E8%BF%9C%E7%A8%8B%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E.md",
+        "https://s4e.io/tools/hikvision-applyct-remote-code-execution",
+        "https://vulncheck.com/advisories/hikvision-ismp-rce-applyct"
+      ]
+    },
+    {
+      "id": "CVE-2017-20237",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2026-04-03T21:05:49.713Z",
+      "modified": "2026-05-14T02:06:29.788Z",
+      "summary": "Hirschmann Industrial HiVision versions prior to 06.0.07 and 07.0.03 contains an authentication bypass vulnerability in the master service that allows unauthenticated remote attackers to execute arbitrary commands with administrative privileges. Attackers can invoke exposed interface methods over the remote service to bypass authentication and achieve remote code execution on the underlying operating system.",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2017-20237",
+      "sources": [
+        "circl"
+      ],
+      "references": [
+        "https://assets.belden.com/m/1cb01df62f1f31e3/original/Unauthenticated-Remote-Code-Execution-Security-Bulletin-Hirschmann-BSECV-2017-02.pdf",
+        "https://www.vulncheck.com/advisories/hirschmann-industrial-hivision-authentication-bypass-remote-code-execution"
+      ]
+    },
+    {
+      "id": "CVE-2023-28815",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2025-10-17T12:15:37.093Z",
+      "modified": "2026-06-17T05:48:50.030Z",
+      "summary": "Some versions of Hikvision's iSecure Center Product contain insufficient parameter validation, resulting in a command injection vulnerability. Attackers may exploit this to gain platform privileges and execute arbitrary commands on the system.iSecure Center is software released for China's domestic market only, with no overseas release.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-28815",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/cn/support/CybersecurityCenter/SecurityNotices/2023-04/"
+      ]
+    },
+    {
+      "id": "CVE-2023-28814",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2025-10-17T11:15:33.647Z",
+      "modified": "2026-06-17T05:48:49.920Z",
+      "summary": "Some versions of Hikvision's iSecure Center Product have an improper file upload control vulnerability. Due to the improper verification of file to be uploaded, attackers may upload malicious files to the server. iSecure Center is software released for China's domestic market only, with no overseas release.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-28814",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/cn/support/CybersecurityCenter/SecurityNotices/2023-03/"
+      ]
+    },
+    {
+      "id": "CVE-2023-6895",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2023-12-17T08:15:07.173Z",
+      "modified": "2026-06-17T06:51:38.100Z",
+      "summary": "A vulnerability was found in Hikvision Intercom Broadcasting System 3.0.3_20201113_RELEASE(HIK). It has been declared as critical. This vulnerability affects unknown code of the file /php/ping.php. The manipulation of the argument jsondata[ip] with the input netstat -ano leads to os command injection. The exploit has been disclosed to the public and may be used. Upgrading to version 4.1.0 is able to address this issue. It is recommended to upgrade the affected component. VDB-248254 is the identifier assigned to this vulnerability.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-6895",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://github.com/willchen0011/cve/blob/main/rce.md",
+        "https://vuldb.com/?ctiid.248254",
+        "https://vuldb.com/?id.248254",
+        "https://github.com/willchen0011/cve/blob/main/rce.md",
+        "https://vuldb.com/?ctiid.248254"
+      ]
+    },
+    {
+      "id": "CVE-2023-28808",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2023-04-11T21:15:29.723Z",
+      "modified": "2026-06-17T05:48:49.027Z",
+      "summary": "Some Hikvision Hybrid SAN/Cluster Storage products have an access control vulnerability which can be used to obtain the admin permission. The attacker can exploit the vulnerability by sending crafted messages to the affected devices.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-28808",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerability-in-some-hikvision-hybrid-san-cluster-stor/",
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerability-in-some-hikvision-hybrid-san-cluster-stor/"
+      ]
+    },
+    {
+      "id": "CVE-2022-28173",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2022-12-19T16:15:10.937Z",
+      "modified": "2026-06-17T04:38:06.763Z",
+      "summary": "The web server of some Hikvision wireless bridge products have an access control vulnerability which can be used to obtain the admin permission. The attacker can exploit the vulnerability by sending crafted messages to the affected devices.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-28173",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/access-control-vulnerability-in-some-hikvision-wireless-bridge-products/",
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/access-control-vulnerability-in-some-hikvision-wireless-bridge-products/"
+      ]
+    },
+    {
+      "id": "CVE-2022-28171",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2022-06-27T18:15:09.033Z",
+      "modified": "2026-06-17T04:38:06.507Z",
+      "summary": "The web module in some Hikvision Hybrid SAN/Cluster Storage products have the following security vulnerability. Due to the insufficient input validation, attacker can exploit the vulnerability to execute restricted commands by sending messages with malicious commands to the affected device.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-28171",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "http://packetstormsecurity.com/files/170818/Hikvision-Remote-Code-Execution-XSS-SQL-Injection.html",
+        "http://packetstormsecurity.com/files/173653/Hikvision-Hybrid-SAN-Ds-a71024-SQL-Injection.html",
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerability-in-some-hikvision-hybrid-san-products/",
+        "http://packetstormsecurity.com/files/170818/Hikvision-Remote-Code-Execution-XSS-SQL-Injection.html",
+        "http://packetstormsecurity.com/files/173653/Hikvision-Hybrid-SAN-Ds-a71024-SQL-Injection.html"
+      ]
+    },
+    {
+      "id": "CVE-2013-4976",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.1",
+      "published": "2019-12-27T17:15:15.797Z",
+      "modified": "2026-06-16T23:58:11.573Z",
+      "summary": "Hikvision DS-2CD7153-E IP Camera has security bypass via hardcoded credentials",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2013-4976",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "http://www.coresecurity.com/advisories/hikvision-ip-cameras-multiple-vulnerabilities",
+        "http://www.securityfocus.com/bid/61646",
+        "https://exchange.xforce.ibmcloud.com/vulnerabilities/86293",
+        "http://www.coresecurity.com/advisories/hikvision-ip-cameras-multiple-vulnerabilities",
+        "http://www.securityfocus.com/bid/61646"
+      ]
+    },
+    {
+      "id": "CVE-2018-6414",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.8,
+      "cvssVersion": "3.0",
+      "published": "2018-08-13T15:29:00.527Z",
+      "modified": "2026-06-17T02:01:49.400Z",
+      "summary": "A buffer overflow vulnerability in the web server of some Hikvision IP Cameras allows an attacker to send a specially crafted message to affected devices. Due to the insufficient input validation, successful exploit can corrupt memory and lead to arbitrary code execution or crash the process.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-6414",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-notification--buffer-overflow-vulnerability-in-some-hik/",
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-notification--buffer-overflow-vulnerability-in-some-hik/"
+      ]
+    },
+    {
+      "id": "CVE-2023-28812",
+      "aliases": [],
+      "severity": "critical",
+      "cvss": 9.1,
+      "cvssVersion": "3.1",
+      "published": "2023-11-23T08:35:01.739Z",
+      "modified": "2024-12-02T19:42:18.930Z",
+      "summary": "There is a buffer overflow vulnerability in a web browser plug-in could allow an attacker to exploit the vulnerability by sending crafted messages to computers installed with this plug-in, which could lead to arbitrary code execution or cause process exception of the plug-in.",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2023-28812",
+      "sources": [
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-hikvision-web-browser-plug-in-locals/"
+      ]
+    },
+    {
+      "id": "CVE-2013-4977",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 10,
+      "cvssVersion": "2.0",
+      "published": "2014-03-03T16:55:04.037Z",
+      "modified": "2026-06-16T23:58:11.687Z",
+      "summary": "Buffer overflow in the RTSP Packet Handler in Hikvision DS-2CD7153-E IP camera with firmware 4.1.0 b130111 (Jan 2013), and possibly other devices, allows remote attackers to cause a denial of service (device crash and reboot) and possibly execute arbitrary code via a long string in the Range header field in an RTSP transaction.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2013-4977",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "http://archives.neohapsis.com/archives/bugtraq/2013-08/0046.html",
+        "http://packetstormsecurity.com/files/122718/Hikvision-IP-Cameras-Overflow-Bypass-Privilege-Escalation.html",
+        "http://www.coresecurity.com/advisories/hikvision-ip-cameras-multiple-vulnerabilities",
+        "http://www.securityfocus.com/bid/61642",
+        "https://exchange.xforce.ibmcloud.com/vulnerabilities/86292"
+      ]
+    },
+    {
+      "id": "CVE-2025-66177",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.8,
+      "cvssVersion": "3.1",
+      "published": "2026-01-13T03:16:01.250Z",
+      "modified": "2026-07-09T07:16:22.607Z",
+      "summary": "There is a Buffer overflow Vulnerability in the device Search and Discovery feature of Hikvision NVR/DVR/CVR/IPC models. If exploited, an attacker on the same local area network (LAN) could cause the device to malfunction by sending specially crafted packets to an unpatched device.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66177",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/buffer-overflow-vulnerabilities-in-some-hikvision-products/"
+      ]
+    },
+    {
+      "id": "CVE-2025-66176",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.8,
+      "cvssVersion": "3.1",
+      "published": "2026-01-13T03:16:01.097Z",
+      "modified": "2026-07-09T07:16:21.267Z",
+      "summary": "There is a Buffer overflow Vulnerability in the device Search and Discovery feature of Hikvision Access Control Products. If exploited, an attacker on the same local area network (LAN) could cause the device to malfunction by sending specially crafted packets to an unpatched device.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66176",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/buffer-overflow-vulnerabilities-in-some-hikvision-products/",
+        "https://www.talosintelligence.com/vulnerability_reports/TALOS-2025-2281"
+      ]
+    },
+    {
+      "id": "CVE-2013-4975",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.8,
+      "cvssVersion": "3.1",
+      "published": "2019-12-27T17:15:15.733Z",
+      "modified": "2026-06-16T23:58:11.460Z",
+      "summary": "Hikvision DS-2CD7153-E IP Camera has Privilege Escalation",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2013-4975",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "http://www.coresecurity.com/advisories/hikvision-ip-cameras-multiple-vulnerabilities",
+        "http://www.securityfocus.com/bid/61643",
+        "https://exchange.xforce.ibmcloud.com/vulnerabilities/86291",
+        "http://www.coresecurity.com/advisories/hikvision-ip-cameras-multiple-vulnerabilities",
+        "http://www.securityfocus.com/bid/61643"
+      ]
+    },
+    {
+      "id": "CVE-2017-7923",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.8,
+      "cvssVersion": "3.0",
+      "published": "2017-05-06T00:29:00.380Z",
+      "modified": "2026-06-17T01:25:29.253Z",
+      "summary": "A Password in Configuration File issue was discovered in Hikvision DS-2CD2xx2F-I Series V5.2.0 build 140721 to V5.4.0 build 160530, DS-2CD2xx0F-I Series V5.2.0 build 140721 to V5.4.0 Build 160401, DS-2CD2xx2FWD Series V5.3.1 build 150410 to V5.4.4 Build 161125, DS-2CD4x2xFWD Series V5.2.0 build 140721 to V5.4.0 Build 160414, DS-2CD4xx5 Series V5.2.0 build 140721 to V5.4.0 Build 160421, DS-2DFx Series V5.2.0 build 140805 to V5.4.5 Build 160928, and DS-2CD63xx Series V5.0.9 build 140305 to V5.3.5 Build 160106 devices. The password in configuration file vulnerability could allow a malicious user ",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-7923",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "http://www.hikvision.com/us/about_10807.html",
+        "http://www.securityfocus.com/bid/98313",
+        "https://ghostbin.com/paste/q2vq2",
+        "https://ics-cert.us-cert.gov/advisories/ICSA-17-124-01",
+        "http://www.hikvision.com/us/about_10807.html"
+      ]
+    },
+    {
+      "id": "CVE-2025-34058",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.7,
+      "cvssVersion": "4.0",
+      "published": "2025-07-01T15:15:24.340Z",
+      "modified": "2026-07-14T22:25:42.020Z",
+      "summary": "Hikvision Streaming Media Management Server v2.3.5 uses default credentials that allow remote attackers to authenticate and access restricted functionality. After authenticating with these credentials, an attacker can exploit an arbitrary file read vulnerability in the /systemLog/downFile.php endpoint via directory traversal in the fileName parameter. This exploit chain can enable unauthorized access to sensitive system files.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34058",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://blog.csdn.net/qq_40684306/article/details/115278837",
+        "https://vulncheck.com/advisories/hikvision-streaming-server-default-creds-file-read",
+        "https://www.cnvd.org.cn/flaw/show/CNVD-2021-14544",
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/"
+      ]
+    },
+    {
+      "id": "CVE-2025-39247",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.6,
+      "cvssVersion": "3.1",
+      "published": "2025-08-29T01:40:31.553Z",
+      "modified": "2025-08-29T13:32:18.140Z",
+      "summary": "There is an Access Control Vulnerability in some HikCentral Professional versions. This could allow an unauthenticated user to obtain the admin permission.",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2025-39247",
+      "sources": [
+        "circl"
+      ],
+      "references": [
+        "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikcentral-products/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "nvd",
+      "status": "cached",
+      "count": 48
+    },
+    {
+      "source": "circl",
+      "status": "cached",
+      "count": 77
+    },
+    {
+      "source": "github",
+      "status": "cached",
+      "count": 0
+    },
+    {
+      "source": "cisa-kev",
+      "status": "cached",
+      "count": 0,
+      "note": "catalog 2026.12.07, 1815 entries"
+    }
+  ],
+  "totalBeforeLimit": 77,
+  "generatedAt": "2026-12-08T14:18:40.796Z",
+  "notes": [
+    "Keyword matching is fuzzy: verify that each CVE applies to the exact product/firmware."
+  ]
+}

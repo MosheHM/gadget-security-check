@@ -24,6 +24,7 @@ jobs:
       - run: node scripts/ssrf-test.mjs
         env:
           LIVE_CVE: "off"
+      - run: node scripts/unit-test.mjs
   docker:
     runs-on: ubuntu-latest
     steps:

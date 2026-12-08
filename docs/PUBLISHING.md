@@ -18,7 +18,7 @@ How to get **AliExpress Security MCP** into every major LLM client and directory
 | Official MCP Registry | Machine-readable listing that other directories and clients ingest | [`server.json`](../server.json) | GitHub login as `MosheHM` |
 | Claude Desktop: one-click local install | Desktop extension (`.mcpb`) that runs the server locally over stdio | [`manifest.json`](../manifest.json), [`scripts/build-mcpb.sh`](../scripts/build-mcpb.sh) → `dist-packages/aliexpress-security-mcp.mcpb` | Node.js 20+ on the user's machine |
 | Claude directory | Connector listing (remote server) + plugin bundle (connector + skill) | [`packages/claude-plugin/`](../packages/claude-plugin/), [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | Paid Claude plan (Pro/Max/Ultra/Team/Enterprise), public GitHub repo for the bundle |
-| ChatGPT + Codex universal plugin directory | Plugin listing with the remote server + skill | [`packages/chatgpt/`](../packages/chatgpt/), [`scripts/build-chatgpt-zip.sh`](../scripts/build-chatgpt-zip.sh) → `dist-packages/aliexpress-security-chatgpt-plugin.zip` | OpenAI submission portal, domain verification |
+| ChatGPT + Codex universal plugin directory | Plugin listing with the remote server + skill | [`packages/chatgpt/`](../packages/chatgpt/), [`scripts/build-chatgpt-zip.sh`](../scripts/build-chatgpt-zip.sh) → `dist-packages/gadget-security-check-chatgpt-plugin.zip` | OpenAI submission portal, domain verification |
 | ChatGPT Developer Mode (personal test) | Custom MCP server in your own ChatGPT | none (UI only) | ChatGPT plan that allows custom MCP servers |
 | mcp.so | Community directory listing | none (web form or GitHub issue) | Free (review) or $39 one-time (instant) |
 | Agent CLIs (Claude Code, Codex, Cursor, Copilot CLI, Antigravity) | Local stdio or remote HTTP entry in the client's MCP config | see [README](../README.md#quick-start) | none |
@@ -168,12 +168,12 @@ packages/chatgpt/
 ├── mcp.json                                # exactly one remote server, auth.type "none"
 ├── skills/product-security-check/SKILL.md  # copy of skill/product-security-check/SKILL.md
 ├── assets/icon.png                         # 512x512 square icon
-└── README.md
+└── README.md                               # not included in the ZIP
 ```
 
 ```bash
 npm run build:chatgpt                # = bash scripts/build-chatgpt-zip.sh
-# -> dist-packages/aliexpress-security-chatgpt-plugin.zip  (plugin.json at the ZIP root)
+# -> dist-packages/gadget-security-check-chatgpt-plugin.zip  (plugin.json at the ZIP root)
 ```
 
 `mcp.json` declares the single remote server:
@@ -182,7 +182,7 @@ npm run build:chatgpt                # = bash scripts/build-chatgpt-zip.sh
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "aliexpress-security": {
+    "gadget-security-check": {
       "type": "streamable-http",
       "url": "https://aliexpress-security-mcp.vercel.app/mcp",
       "extensions": { "com.openai": { "auth": { "type": "none" } } }
@@ -195,7 +195,7 @@ npm run build:chatgpt                # = bash scripts/build-chatgpt-zip.sh
 
 ### 4c. Public submission
 
-1. OpenAI submission portal → **Upload plugin** → choose `dist-packages/aliexpress-security-chatgpt-plugin.zip`. The MCP server must be part of the initial ZIP.
+1. OpenAI submission portal → **Upload plugin** → choose `dist-packages/gadget-security-check-chatgpt-plugin.zip`. The MCP server must be part of the initial ZIP.
 2. **Authentication: no-auth.** Public remote MCP submissions accept **OAuth or no authentication only**. They do **not** accept API keys, fixed bearer tokens or non-empty server `headers`. Our hosted server is public and read-only; optional keys (NVD, GitHub, AliExpress) are **server-side environment variables** and are never requested from users. Do **not** enable `MCP_BEARER_TOKEN` on the endpoint used for the ChatGPT listing. It is declared as a **no-auth connector** (`auth.type: "none"`).
 3. **Domain verification.** The portal shows a challenge token. Set it on the deployment and make sure it is served as plain text:
 
@@ -209,8 +209,18 @@ npm run build:chatgpt                # = bash scripts/build-chatgpt-zip.sh
    ```
 
    The route lives in `src/http.ts` (`openAiAppsChallenge`) and is rewritten in `vercel.json`. It returns **404 while `OPENAI_APPS_CHALLENGE` is unset**, so an empty token is never published, and **405** for methods other than GET/HEAD. The response is the bare token, not JSON.
-4. Resolve automated findings (Metadata & Skills, MCP scans). Add review materials: for an initial MCP review the portal asks for 5 positive and 3 negative test cases and a demo video URL. They can be supplied in `plugin.json` under `extensions.com.openai.review`.
+4. Resolve automated findings (Metadata & Skills, MCP scans). Review materials are already in `plugin.json`: 5 positive and 3 negative test cases under `extensions.com.openai.review.test_cases`, `commerce: false`, and release notes under `publication`. The demo video URL is required for an initial MCP review; add it in **Review details** or as `review.demo_recording_url`.
 5. Submit for review. Once approved, choose when to publish.
+
+### 4d. Requirements this package already meets
+
+Sources: [Submit plugins](https://developers.openai.com/plugins/deploy/submission), [App review](https://developers.openai.com/plugins/deploy/app-review), [Plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines), [ChatGPT UI](https://developers.openai.com/plugins/build/chatgpt-ui).
+
+- Listing: `displayName` and `shortDescription` are 30 characters or fewer; no "MCP" or "Plugin" in the name; category is a dashboard category (`Security`); website, support, privacy and terms URLs are HTTPS ([PRIVACY.md](../PRIVACY.md), [TERMS.md](../TERMS.md)); at most 3 default prompts. `scripts/build-chatgpt-zip.sh` fails the build if any of these break.
+- Tools: every tool has a `title` and explicit `readOnlyHint`, `destructiveHint` and `openWorldHint` booleans (checked in `scripts/http-test.mjs`). `openWorldHint` is `true` for tools that call outside services and `false` for `server_status` and `list_heuristics`.
+- UI resource: `_meta.ui.domain` is set (required for plugins with UI; override with `UI_DOMAIN` when self-hosting) and `_meta.ui.csp` declares empty `connectDomains` / `resourceDomains`, because the card is self-contained and makes no network requests.
+- Auth: none. No API keys or headers are asked of users.
+- Submission materials (field values, test cases, screenshots): [`submission/chatgpt/`](../submission/chatgpt/).
 
 ## 5. mcp.so
 

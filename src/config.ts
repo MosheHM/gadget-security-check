@@ -65,6 +65,8 @@ export const cfg = {
   cacheTtlHours: num("CACHE_TTL_HOURS", 6),
   // Stateless HTTP can't see the client's capabilities on tools/call, so don't embed the legacy card by default.
   legacyUi: (str("LEGACY_UI") ?? (IS_HTTP ? "never" : "auto")) as "auto" | "always" | "never",
+  /** App origin declared on the MCP Apps UI resource (_meta.ui.domain). Override for self-hosted deployments. */
+  uiDomain: str("UI_DOMAIN") ?? "https://aliexpress-security-mcp.vercel.app",
 };
 
 /** Which optional capabilities are configured (booleans only — never values). */

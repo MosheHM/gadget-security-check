@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-blue)](https://modelcontextprotocol.io)
 [![MCP Apps](https://img.shields.io/badge/MCP%20Apps-score%20card-purple)](https://github.com/modelcontextprotocol/ext-apps)
-[![Live demo](https://img.shields.io/badge/live-aliexpress--security--mcp.vercel.app-black)](https://aliexpress-security-mcp.vercel.app)
+[![Live](https://img.shields.io/badge/live-aliexpress--security--mcp.vercel.app-black)](https://aliexpress-security-mcp.vercel.app)
 
 **An open-source MCP server that answers the question: "Is this cheap gadget a security risk?"**
 
@@ -54,7 +54,7 @@ https://aliexpress-security-mcp.vercel.app/mcp      (Streamable HTTP, no auth)
 https://aliexpress-security-mcp.vercel.app/health
 ```
 
-> The hosted endpoint is a community demo: rate-limited, with no AliExpress API keys and no headless browser. For AliExpress links it may return URL-only results. Paste the title/specs, or self-host with your own keys, for full results.
+> The public hosted instance is free and rate-limited. It runs with no AliExpress API keys and no headless browser, and makes one plain request to the page you give it. Marketplaces that answer with a bot check (AliExpress often does) give URL-only results. Paste the title/specs, or self-host with your own keys, for full results.
 
 ### 2. Run locally over stdio (full browser fetch)
 
@@ -242,7 +242,7 @@ Availability of custom MCP servers depends on your ChatGPT plan and workspace po
 ```bash
 npm ci && npm run build
 npm run build:mcpb        # -> dist-packages/aliexpress-security-mcp.mcpb            (Claude Desktop)
-npm run build:chatgpt     # -> dist-packages/aliexpress-security-chatgpt-plugin.zip   (ChatGPT / Codex directory)
+npm run build:chatgpt     # -> dist-packages/gadget-security-check-chatgpt-plugin.zip   (ChatGPT / Codex directory)
 ```
 
 Full step-by-step submission instructions, with exact commands, are in [docs/PUBLISHING.md](docs/PUBLISHING.md).

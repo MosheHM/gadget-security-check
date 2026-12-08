@@ -198,13 +198,39 @@ function parseCircl(x: any): VulnRecord | undefined {
   return undefined;
 }
 
+/**
+ * True when every query word (3+ chars) appears in `text`. CIRCL full-text search stems words
+ * ("Shelly" also matches "Windows Shell", "CamHi" matches unrelated "cam..." records), so raw
+ * CIRCL records are checked against the query before they're used.
+ */
+export function mentionsAllWords(text: string, q: string): boolean {
+  const words = q.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+  if (!words.length) return true;
+  const hay = text.toLowerCase();
+  // Match at a word start so "pro" doesn't match "product", while "shelly" still matches "www.shelly.com".
+  return words.every((w) => new RegExp(`(^|[^a-z0-9])${w}`).test(hay));
+}
+
+/** All string values in a JSON value (not keys), joined, so field names can't cause matches. */
+export function jsonText(x: unknown): string {
+  const out: string[] = [];
+  const walk = (v: unknown): void => {
+    if (typeof v === "string") out.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") Object.values(v).forEach(walk);
+  };
+  walk(x);
+  return out.join(" \n ");
+}
+
 async function searchCircl(q: string, opts: VulnSearchOpts): Promise<[VulnRecord[], SourceStatus]> {
-  const key = `circl:${q.toLowerCase()}`;
+  const key = `circl3:${q.toLowerCase()}`;
   const hit = cacheGet<VulnRecord[]>(key);
   if (hit) return [hit, { source: "circl", status: "cached", count: hit.length }];
   try {
     const data = await getJson(`https://cve.circl.lu/api/vulnerability/fulltext?${new URLSearchParams({ q, per_page: "100" })}`, {}, opts.timeoutMs);
-    const recs = (data.data ?? []).map(parseCircl).filter(Boolean) as VulnRecord[];
+    // Keep only records whose raw JSON (descriptions, affected vendor/product, references) names the query.
+    const recs = (data.data ?? []).filter((x: any) => mentionsAllWords(jsonText(x), q)).map(parseCircl).filter(Boolean) as VulnRecord[];
     cacheSet(key, recs, cfg.cacheTtlHours * 3600000);
     return [recs, { source: "circl", status: recs.length ? "ok" : "empty", count: recs.length, note: `${data.metadata?.count ?? recs.length} total matches` }];
   } catch (e) {

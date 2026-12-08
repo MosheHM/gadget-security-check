@@ -2,7 +2,7 @@
 
 _Last updated: 8 December 2026_
 
-This policy covers **AliExpress Security MCP**: the open-source server in this repository and the hosted endpoint at `https://aliexpress-security-mcp.vercel.app/mcp`. It describes what the code in this repository actually does.
+This policy covers **AliExpress Security MCP** (listed in the ChatGPT directory as **Gadget Security Check**): the open-source server in this repository and the hosted endpoint at `https://aliexpress-security-mcp.vercel.app/mcp`, operated by Moshe Haim Makies ("the maintainer"). It describes what the code in this repository actually does.
 
 ## Summary
 

@@ -1,0 +1,754 @@
+{
+  "bands": {
+    "medium": 35,
+    "high": 65
+  },
+  "categories": [
+    {
+      "id": "carplay-dongle",
+      "label": "Wireless CarPlay / Android Auto adapter",
+      "baseScore": 68,
+      "keywords": [
+        "carplay",
+        "android\\s*auto",
+        "ai\\s*box",
+        "carlinkit",
+        "wireless\\s+adapter.*car",
+        "car\\s*play"
+      ],
+      "issues": [
+        "carplay-unsigned-fw",
+        "carplay-shared-creds",
+        "carplay-cloud-keys",
+        "carplay-bt-unauth",
+        "carplay-airborne",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "IP / Wi-Fi security camera, baby monitor, video doorbell",
+      "baseScore": 60,
+      "keywords": [
+        "ip\\s*cam",
+        "camera",
+        "cctv",
+        "webcam",
+        "baby\\s*monitor",
+        "doorbell",
+        "\\bptz\\b",
+        "surveillance",
+        "nvr",
+        "dvr",
+        "security\\s*cam"
+      ],
+      "issues": [
+        "cam-p2p",
+        "cam-default-creds",
+        "cam-weak-pairing",
+        "cam-shared-cloud-2026",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "gps-tracker",
+      "label": "GPS tracker (vehicle / kids / pets)",
+      "baseScore": 66,
+      "keywords": [
+        "gps\\s*tracker",
+        "\\bgps\\b.*locator",
+        "tracker",
+        "anti[- ]?theft.*gps",
+        "\\bgsm\\b.*gps",
+        "kids?\\s*smart\\s*watch",
+        "child.*watch"
+      ],
+      "issues": [
+        "gps-hardcoded",
+        "gps-default-pin",
+        "gps-platform-2025-26",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "dashcam",
+      "label": "Dashcam",
+      "baseScore": 55,
+      "keywords": [
+        "dash\\s*cam",
+        "dashcam",
+        "car\\s*dvr",
+        "driving\\s*recorder",
+        "car\\s*camera"
+      ],
+      "issues": [
+        "dashcam-wifi",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "tv-box",
+      "label": "Android TV box / projector / tablet (AOSP, uncertified)",
+      "baseScore": 72,
+      "keywords": [
+        "tv\\s*box",
+        "android\\s*box",
+        "set[- ]?top",
+        "\\bx96",
+        "\\bt95\\b",
+        "mecool",
+        "projector",
+        "streaming\\s*box",
+        "iptv"
+      ],
+      "issues": [
+        "tvbox-badbox",
+        "tvbox-2026",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "smart-plug",
+      "label": "Smart plug / switch / relay",
+      "baseScore": 42,
+      "keywords": [
+        "smart\\s*plug",
+        "smart\\s*socket",
+        "wi-?fi\\s*plug",
+        "smart\\s*switch",
+        "relay\\s*module",
+        "smart\\s*breaker",
+        "power\\s*strip.*wi-?fi"
+      ],
+      "issues": [
+        "plug-cloud-ota",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "smart-bulb",
+      "label": "Smart bulb / LED strip",
+      "baseScore": 38,
+      "keywords": [
+        "smart\\s*bulb",
+        "wi-?fi\\s*bulb",
+        "smart\\s*light",
+        "led\\s*strip.*(wifi|app|smart)",
+        "rgb.*bulb.*app"
+      ],
+      "issues": [
+        "bulb-cred-leak",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "usb-charging",
+      "label": "USB charger / cable / power bank",
+      "baseScore": 25,
+      "keywords": [
+        "usb\\s*(cable|charger|hub)",
+        "charging\\s*cable",
+        "charger",
+        "power\\s*bank",
+        "type[- ]?c\\s*cable",
+        "lightning\\s*cable",
+        "magnetic\\s*cable"
+      ],
+      "issues": [
+        "usb-juicejacking"
+      ]
+    },
+    {
+      "id": "car-head-unit",
+      "label": "Aftermarket car stereo / Android head unit",
+      "baseScore": 62,
+      "keywords": [
+        "car\\s*radio",
+        "car\\s*stereo",
+        "head\\s*unit",
+        "2\\s*din",
+        "1\\s*din",
+        "android\\s*(car|auto)\\s*(radio|multimedia|player)",
+        "car\\s*multimedia",
+        "autoradio",
+        "navigation\\s*player"
+      ],
+      "issues": [
+        "hu-badbox",
+        "hu-pwn2own",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "bluetooth-audio",
+      "label": "Bluetooth earbuds / headphones / speaker",
+      "baseScore": 35,
+      "keywords": [
+        "earbuds?",
+        "headphones?",
+        "headset",
+        "\\btws\\b",
+        "bluetooth\\s*speaker",
+        "earphones?",
+        "neckband"
+      ],
+      "issues": [
+        "bt-airoha",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "smart-lock",
+      "label": "Smart lock / fingerprint lock",
+      "baseScore": 58,
+      "keywords": [
+        "smart\\s*lock",
+        "fingerprint\\s*(door\\s*)?lock",
+        "keyless\\s*lock",
+        "ttlock",
+        "padlock.*(bluetooth|app|fingerprint)",
+        "door\\s*lock.*(app|wifi|bluetooth)"
+      ],
+      "issues": [
+        "lock-ttlock",
+        "no-security-update-commitment"
+      ]
+    },
+    {
+      "id": "smart-home-hub",
+      "label": "Smart-home hub / gateway / sensor / smart lock",
+      "baseScore": 50,
+      "keywords": [
+        "gateway",
+        "\\bhub\\b",
+        "zigbee",
+        "door\\s*sensor",
+        "smart\\s*home",
+        "alarm\\s*system",
+        "ir\\s*blaster",
+        "inverter",
+        "solar"
+      ],
+      "issues": [
+        "hub-cloud",
+        "no-security-update-commitment"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "white-label-cloud-2026",
+      "weight": 10,
+      "patterns": [
+        "cloudedge",
+        "meari",
+        "eseecloud",
+        "esee\\s*cloud",
+        "x\\s*smart\\s*home",
+        "\\bv720\\b",
+        "ix\\s*cam",
+        "naxclow"
+      ]
+    },
+    {
+      "id": "tracker-platforms",
+      "weight": 10,
+      "patterns": [
+        "setracker",
+        "sinotrack",
+        "tkstar",
+        "thinkrace",
+        "\\bst-?90\\d\\b"
+      ]
+    },
+    {
+      "id": "ttlock",
+      "weight": 8,
+      "patterns": [
+        "ttlock",
+        "sciener"
+      ]
+    },
+    {
+      "id": "airoha-chip",
+      "weight": 8,
+      "patterns": [
+        "airoha",
+        "\\bab15[6-9]\\d",
+        "\\bab1627"
+      ]
+    },
+    {
+      "id": "badbox-models",
+      "weight": 6,
+      "patterns": [
+        "\\bx96",
+        "mecool",
+        "\\bt95\\b",
+        "\\bh96\\b",
+        "\\btx\\d{1,2}\\b",
+        "videostrong"
+      ],
+      "categories": [
+        "tv-box"
+      ]
+    },
+    {
+      "id": "esp32-note",
+      "weight": 0,
+      "patterns": [
+        "esp32",
+        "esp8266",
+        "espressif"
+      ]
+    },
+    {
+      "id": "p2p-app",
+      "weight": 10,
+      "patterns": [
+        "\\bp2p\\b",
+        "camhi",
+        "v380",
+        "icsee",
+        "ycc365",
+        "cloudedge",
+        "ipc360",
+        "yoosee",
+        "carecam",
+        "\\bxmeye\\b",
+        "little\\s*stars",
+        "tuya.*camera",
+        "o-?kam"
+      ]
+    },
+    {
+      "id": "xiongmai",
+      "weight": 8,
+      "patterns": [
+        "xiongmai",
+        "\\bxm\\b.*(camera|dvr)",
+        "xmeye",
+        "hi3518",
+        "hi3516"
+      ]
+    },
+    {
+      "id": "hikvision-dahua",
+      "weight": 4,
+      "patterns": [
+        "hikvision",
+        "hik-?connect",
+        "dahua",
+        "imou"
+      ]
+    },
+    {
+      "id": "unlocked-free-content",
+      "weight": 14,
+      "patterns": [
+        "free\\s*(channels|tv|movies|iptv)",
+        "unlocked",
+        "fully\\s*loaded",
+        "jailbroken",
+        "rooted",
+        "no\\s*subscription.*channels",
+        "no\\s*play\\s*protect"
+      ]
+    },
+    {
+      "id": "aosp-uncertified",
+      "weight": 6,
+      "patterns": [
+        "android\\s*1[0-4]\\b.*(box|tablet|projector)",
+        "allwinner\\s*h6\\d\\d",
+        "\\bh616\\b",
+        "\\bh618\\b",
+        "rk3318",
+        "rk3328",
+        "amlogic\\s*s905"
+      ],
+      "categories": [
+        "tv-box"
+      ]
+    },
+    {
+      "id": "wifi-hotspot",
+      "weight": 5,
+      "patterns": [
+        "hotspot",
+        "wi-?fi\\s*direct",
+        "ap\\s*mode",
+        "built-?in\\s*wi-?fi",
+        "app\\s*download",
+        "wireless\\s*transfer"
+      ],
+      "categories": [
+        "carplay-dongle",
+        "dashcam",
+        "camera",
+        "gps-tracker"
+      ]
+    },
+    {
+      "id": "remote-control",
+      "weight": 8,
+      "patterns": [
+        "fuel\\s*cut",
+        "oil\\s*cut",
+        "relay\\s*cut",
+        "remote\\s*(engine|immobili)",
+        "voice\\s*monitor",
+        "remote\\s*listen",
+        "sos\\s*call"
+      ]
+    },
+    {
+      "id": "sms-commands",
+      "weight": 4,
+      "patterns": [
+        "sms\\s*command",
+        "sms\\s*control",
+        "sim\\s*card",
+        "2g\\s*gsm",
+        "\\bgsm\\b"
+      ],
+      "categories": [
+        "gps-tracker",
+        "smart-home-hub"
+      ]
+    },
+    {
+      "id": "kids-elderly",
+      "weight": 4,
+      "patterns": [
+        "\\bkids?\\b",
+        "children",
+        "child",
+        "elderly",
+        "baby",
+        "pet"
+      ],
+      "categories": [
+        "gps-tracker",
+        "camera"
+      ]
+    },
+    {
+      "id": "rtsp-onvif-local",
+      "weight": -6,
+      "patterns": [
+        "\\bonvif\\b",
+        "\\brtsp\\b",
+        "local\\s*storage\\s*only",
+        "no\\s*cloud",
+        "offline\\s*mode",
+        "lan\\s*only"
+      ],
+      "categories": [
+        "camera"
+      ]
+    },
+    {
+      "id": "local-first",
+      "weight": -8,
+      "patterns": [
+        "\\bmatter\\b",
+        "tasmota",
+        "esphome",
+        "home\\s*assistant",
+        "zigbee\\s*3",
+        "\\bthread\\b",
+        "local\\s*control"
+      ]
+    },
+    {
+      "id": "tuya-cloud",
+      "weight": 3,
+      "patterns": [
+        "tuya",
+        "smart\\s*life",
+        "smartlife"
+      ]
+    },
+    {
+      "id": "wired-only-usb",
+      "weight": -10,
+      "patterns": [
+        "charge\\s*only",
+        "data\\s*block",
+        "no\\s*data\\s*transfer"
+      ],
+      "categories": [
+        "usb-charging"
+      ]
+    },
+    {
+      "id": "data-cable-magic",
+      "weight": 20,
+      "patterns": [
+        "keylogger",
+        "hidden\\s*(camera|recorder|chip)",
+        "spy",
+        "\\bo\\.?mg\\b",
+        "pentest",
+        "badusb"
+      ]
+    },
+    {
+      "id": "update-commitment",
+      "weight": -6,
+      "patterns": [
+        "security\\s*update",
+        "ota\\s*update.*signed",
+        "signed\\s*firmware",
+        "support\\s*period",
+        "etsi\\s*en\\s*303\\s*645",
+        "en\\s*18031",
+        "psti"
+      ]
+    }
+  ],
+  "references": {
+    "gainsec_carplay": {
+      "title": "GainSec — Mayton AutoPro2 / Lylink wireless CarPlay adapter research (9 findings)",
+      "url": "https://github.com/GainSec/3rdParty-Carplay-AndroidAuto-Dongle-Security-Research"
+    },
+    "herilary_carplay": {
+      "title": "louis-e — From Wi-Fi access to root: reverse engineering a $50 CarPlay dongle (Herilary C-4)",
+      "url": "https://medium.com/@louis-e/from-wi-fi-access-to-root-reverse-engineering-a-50-carplay-dongle-a3fbeeeb0be9"
+    },
+    "aa_smartbox": {
+      "title": "gxcreator/aa-smartbox-re — V851S Android Auto dongle exposes ADB at boot",
+      "url": "https://github.com/gxcreator/aa-smartbox-re"
+    },
+    "carlinkit_re": {
+      "title": "ludwig-v — Carlinkit wireless CarPlay dongle reverse engineering",
+      "url": "https://github.com/ludwig-v/wireless-carplay-dongle-reverse-engineering"
+    },
+    "micodus": {
+      "title": "CISA ICSA-22-200-01 — MiCODUS MV720 GPS tracker",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-22-200-01",
+      "ids": [
+        "CVE-2022-2107",
+        "CVE-2022-2141",
+        "ICSA-22-200-01"
+      ]
+    },
+    "bitsight_micodus": {
+      "title": "Bitsight — Critical vulnerabilities in MiCODUS MV720 (report)",
+      "url": "https://www.bitsight.com/sites/default/files/2022-07/MiCODUS-GPS-Report-Final.pdf"
+    },
+    "avast_t8": {
+      "title": "Ars Technica / Avast — 600,000 GPS trackers use 123456 as password (T8 Mini)",
+      "url": "https://arstechnica.com/information-technology/2019/09/600000-gps-trackers-for-people-and-pets-are-using-123456-as-a-password/"
+    },
+    "ilnkp2p": {
+      "title": "KrebsOnSecurity — P2P weakness (iLnkP2P) exposes millions of IoT devices",
+      "url": "https://krebsonsecurity.com/2019/04/p2p-weakness-exposes-millions-of-iot-devices/",
+      "ids": [
+        "CVE-2019-11219",
+        "CVE-2019-11220"
+      ]
+    },
+    "marrapese_defcon": {
+      "title": "Paul Marrapese, DEF CON 28 — Abusing P2P to hack 3 million cameras (iLnkP2P, CS2)",
+      "url": "https://media.defcon.org/DEF%20CON%2028/DEF%20CON%20Safe%20Mode%20presentations/DEF%20CON%20Safe%20Mode%20-%20Paul%20Marrapese%20-%20Abusing%20P2P%20to%20Hack%203%20Million%20Cameras%20Ain%27t%20Nobody%20Got%20Time%20for%20NAT.pdf",
+      "ids": [
+        "CVE-2020-9525"
+      ]
+    },
+    "kalay": {
+      "title": "CISA ICSA-21-229-01 — ThroughTek Kalay P2P SDK (Mandiant)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-21-229-01",
+      "ids": [
+        "CVE-2021-28372",
+        "ICSA-21-229-01"
+      ]
+    },
+    "hikvision_rce": {
+      "title": "CISA — RCE vulnerability in Hikvision cameras (in KEV catalog)",
+      "url": "https://www.cisa.gov/news-events/alerts/2021/09/28/rce-vulnerability-hikvision-cameras-cve-2021-36260",
+      "ids": [
+        "CVE-2021-36260"
+      ]
+    },
+    "mirai_xiongmai": {
+      "title": "KrebsOnSecurity — Hacked cameras, DVRs powered the Dyn outage (Mirai, XiongMai root/xc3511)",
+      "url": "https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/"
+    },
+    "eken_doorbells": {
+      "title": "Consumer Reports — Video doorbells sold by big retailers have major security flaws (Eken/Tuck)",
+      "url": "https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/"
+    },
+    "dashcam_bha25": {
+      "title": "Black Hat Asia 2025 — DriveThru Car Hacking (dashcams, whitepaper)",
+      "url": "https://i.blackhat.com/Asia-25/Asia-25-Chen-Drive-Thru-Car-Hacking-wp.pdf"
+    },
+    "tuya_convert": {
+      "title": "ct-Open-Source/tuya-convert — OTA-flash Tuya devices without soldering (35C3 'Smart Home – Smart Hack')",
+      "url": "https://github.com/ct-Open-Source/tuya-convert"
+    },
+    "tapo_bulb": {
+      "title": "BleepingComputer — TP-Link Tapo L530E smart bulb flaws let attackers steal Wi-Fi password",
+      "url": "https://www.bleepingcomputer.com/news/security/tp-link-smart-bulbs-can-let-hackers-steal-your-wifi-password/",
+      "ids": [
+        "CVE-2023-38906"
+      ]
+    },
+    "badbox2_fbi": {
+      "title": "FBI PSA I-060525-PSA — BADBOX 2.0: home IoT devices facilitate criminal activity",
+      "url": "https://www.fbi.gov/investigate/cyber/alerts/2025/home-internet-connected-devices-facilitate-criminal-activity",
+      "ids": [
+        "I-060525-PSA"
+      ]
+    },
+    "badbox2_human": {
+      "title": "HUMAN Satori — BADBOX 2.0 targets consumer devices",
+      "url": "https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/"
+    },
+    "t95_malware": {
+      "title": "BleepingComputer — Android TV box (T95) came pre-installed with malware",
+      "url": "https://www.bleepingcomputer.com/news/security/android-tv-box-on-amazon-came-pre-installed-with-malware/"
+    },
+    "choicejacking": {
+      "title": "USENIX Security 2025 — ChoiceJacking: compromising mobile devices through malicious chargers",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/draschbacher"
+    },
+    "watchout": {
+      "title": "Norwegian Consumer Council — #WatchOut: security flaws in kids' smartwatches",
+      "url": "https://www.forbrukerradet.no/side/significant-security-flaws-in-smartwatches-for-children/"
+    },
+    "inverters_reuters": {
+      "title": "Reuters — Rogue communication devices found in Chinese solar inverters (May 2025)",
+      "url": "https://www.reuters.com/sustainability/climate-energy/ghost-machine-rogue-communication-devices-found-chinese-inverters-2025-05-14/"
+    },
+    "uk_psti": {
+      "title": "UK PSTI Regulations 2023, Schedule 1–2 (no universal default passwords, published support period)",
+      "url": "https://www.legislation.gov.uk/uksi/2023/1007/schedule/2"
+    },
+    "eu_red": {
+      "title": "EU Delegated Regulation 2022/30 (RED cybersecurity, applies from 1 Aug 2025)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R0030"
+    },
+    "carlinkit_zdi": {
+      "title": "ZDI-25-179 — CarlinKit CPC200-CCPA improper signature verification (unsigned update → root)",
+      "url": "https://www.zerodayinitiative.com/advisories/ZDI-25-179/",
+      "ids": [
+        "CVE-2025-2763",
+        "ZDI-25-179"
+      ]
+    },
+    "airborne_carplay": {
+      "title": "Oligo — Pwn My Ride: CarPlay attack surface (AirBorne, CVE-2025-24132; Apple patched SDK Apr 2025, few vendors shipped it)",
+      "url": "https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface",
+      "ids": [
+        "CVE-2025-24132"
+      ]
+    },
+    "apple_airplay_sdk": {
+      "title": "Apple — security content of AirPlay SDK 2.7.1 / CarPlay Communication Plug-in R18.1",
+      "url": "https://support.apple.com/en-us/122403",
+      "ids": [
+        "CVE-2025-24132"
+      ]
+    },
+    "pwn2own_auto_2026": {
+      "title": "ZDI — Pwn2Own Automotive 2026 results (Alpine / Kenwood head units, EV chargers)",
+      "url": "https://www.thezdi.com/blog/2026/1/23/pwn2own-automotive-2026-day-three-results-and-the-master-of-pwn"
+    },
+    "meari_2026": {
+      "title": "The Verge (May 2026) — ~1.1M Meari/CloudEdge white-label cameras & baby monitors exposed via shared MQTT key",
+      "url": "https://www.theverge.com/tech/926487/meari-technology-hack-baby-monitor-security-camera"
+    },
+    "eseecloud_2026": {
+      "title": "CISA ICSA-26-288-02 — Guangzhou Juan EseeCloud app/firmware: hard-coded credential (Oct 2026, vendor unresponsive)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-288-02",
+      "ids": [
+        "CVE-2026-107617",
+        "CVE-2026-97858",
+        "CVE-2026-105664",
+        "ICSA-26-288-02"
+      ]
+    },
+    "naxclow_2026": {
+      "title": "ABGEO (May 2026) — Temu $12 doorbell / Naxclow platform takeover; CISA ICSA-26-162-02 (7 CVEs, vendor unresponsive)",
+      "url": "https://www.abgeo.dev/blog/anyone-can-ring-your-doorbell/",
+      "ids": [
+        "ICSA-26-162-02"
+      ]
+    },
+    "edimax_kev": {
+      "title": "Akamai (Mar 2025) — Edimax cameras exploited by Mirai; EOL, no patch (CISA KEV)",
+      "url": "https://www.akamai.com/blog/security-research/march-edimax-cameras-command-injection-mirai",
+      "ids": [
+        "CVE-2025-1316"
+      ]
+    },
+    "sinotrack_2025": {
+      "title": "CISA ICSA-25-160-01 — SinoTrack GPS receiver (default password 123456 = device ID login)",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-160-01",
+      "ids": [
+        "CVE-2025-5484",
+        "ICSA-25-160-01"
+      ]
+    },
+    "defcon34_trackers": {
+      "title": "DEF CON 34 (2026) — Tracking the Trackers: taking over ~36M GPS devices (SETracker, SinoTrack, TKSTAR/Thinkrace; 45 CVEs)",
+      "url": "https://cybertalks.org/talks/main-how-we-took-over-36-million-gps-devices"
+    },
+    "xplora_39c3": {
+      "title": "heise (39C3, Dec 2025) — Xplora kids' smartwatch flaws: static firmware secrets → API keys, spoofed location",
+      "url": "https://www.heise.de/en/news/39C3-Vulnerabilities-in-Xplora-smartwatches-endangered-millions-of-children-11126151.html"
+    },
+    "badbox3": {
+      "title": "HUMAN Satori — BADBOX 3.0 (2026): new backdoors in uncertified AOSP TV boxes, up to 40B ad requests/day",
+      "url": "https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-3-0-hides-the-largest-ad-fraud-operation-ever-disclosed-inside-infected-tv-boxes/"
+    },
+    "vo1d": {
+      "title": "XLab — Vo1d botnet: 1.6M Android TV devices (2025)",
+      "url": "https://blog.xlab.qianxin.com/long-live-the-vo1d_botnet/"
+    },
+    "airoha": {
+      "title": "Airoha 2025 security bulletin / ERNW — Bluetooth audio SDK RACE flaws (headphone jacking)",
+      "url": "https://www.airoha.com/product-security-bulletin/2025",
+      "ids": [
+        "CVE-2025-20700",
+        "CVE-2025-20701",
+        "CVE-2025-20702"
+      ]
+    },
+    "ernw_airoha": {
+      "title": "ERNW Insinuator — Bluetooth Headphone Jacking: full disclosure of Airoha RACE vulnerabilities (Dec 2025)",
+      "url": "https://insinuator.net/2025/12/bluetooth-headphone-jacking-full-disclosure-of-airoha-race-vulnerabilities/"
+    },
+    "ttlock_dc34": {
+      "title": "DEF CON 34 (2026) — The Ghost Key: TTLock/Sciener locks accept deleted/unregistered keys",
+      "url": "https://media.defcon.org/DEF%20CON%2034/DEF%20CON%2034%20presentations/DEF%20CON%2034%20-%20Yang%20Liu%2C%20Zhenghan%20Wang%20-%20The%20Ghost%20Key%20Illusions%20of%20Time%20Management%20in%20TTLock%20Smart%20Locks%20-%20V1.pdf"
+    },
+    "sciener_cert": {
+      "title": "CERT/CC VU#949046 — Sciener firmware locks: encryption downgrade & arbitrary file upload",
+      "url": "https://kb.cert.org/vuls/id/949046"
+    },
+    "tuyaopen_2026": {
+      "title": "SecMate (2026) — four TuyaOpen framework vulnerabilities (LAN DNS heap overflow → RCE), fixed in 1.2.1",
+      "url": "https://blog.secmate.dev/posts/tuya-arduino-tuyaopen-vulnerabilities-disclosure/",
+      "ids": [
+        "CVE-2026-28519",
+        "CVE-2026-28520",
+        "CVE-2026-28521",
+        "CVE-2026-28522"
+      ]
+    },
+    "esp32_hci": {
+      "title": "Espressif — response on undocumented ESP32 HCI commands (not remotely reachable; fixed in ESP-IDF 5.4.1)",
+      "url": "https://www.espressif.com/en/news/response_esp32_bluetooth",
+      "ids": [
+        "CVE-2025-27840"
+      ]
+    },
+    "cisa_kev": {
+      "title": "CISA Known Exploited Vulnerabilities catalog (live)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  }
+}

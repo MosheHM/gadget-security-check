@@ -49,6 +49,12 @@ const sp = (await client.listTools()).tools.find((t) => t.name === "score_produc
 check(sp?._meta?.ui?.resourceUri === "ui://aliexpress-sec/score-card", "score_product carries MCP Apps _meta.ui.resourceUri");
 const tpl = await client.readResource({ uri: "ui://aliexpress-sec/score-card" });
 check(tpl.contents[0].mimeType === "text/html;profile=mcp-app" && tpl.contents[0].text.includes("McpExtApps"), "UI template served over HTTP");
+const lan = await client.callTool({ name: "score_product", arguments: { url: "http://192.168.1.1/" } });
+check(lan.isError === true && /only reads public product pages/.test(lan.content[0].text), "score_product refuses a private-network URL with a clear error (no score)");
+const uiMeta = tpl.contents[0]._meta?.ui ?? {};
+check(/^https:\/\//.test(uiMeta.domain ?? "") && Array.isArray(uiMeta.csp?.connectDomains) && uiMeta.csp.connectDomains.length === 0 && Array.isArray(uiMeta.csp?.resourceDomains), "UI resource declares _meta.ui.domain and an empty CSP allowlist");
+const toolsAnn = (await client.listTools()).tools;
+check(toolsAnn.every((t) => t.title && typeof t.annotations?.readOnlyHint === "boolean" && typeof t.annotations?.destructiveHint === "boolean" && typeof t.annotations?.openWorldHint === "boolean"), "every tool has a title and explicit readOnly/destructive/openWorld hints");
 
 const r = await client.callTool({ name: "score_product", arguments: { title: "1080P WiFi IP Camera P2P CamHi App baby monitor", price: "US $8.50", fetch: false, live: false } });
 check(typeof r.structuredContent?.score === "number" && r.structuredContent.band === "high", `score_product over HTTP (score ${r.structuredContent?.score})`);

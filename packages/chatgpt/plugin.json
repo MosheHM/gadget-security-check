@@ -1,35 +1,105 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "aliexpress-security",
+  "name": "gadget-security-check",
   "version": "0.3.0",
-  "description": "Check whether consumer electronics and IoT gadgets sold on AliExpress, Temu or Amazon are a security risk. Get a 0-100 risk score, the risky signals and live CVE matches.",
+  "description": "Check whether a consumer electronics or IoT gadget is a security risk before you buy it. Get a 0-100 risk score, the risky signals, mitigations and matching public CVEs.",
   "author": {
     "name": "Moshe Haim Makies",
     "url": "https://github.com/MosheHM"
   },
-  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp",
+  "homepage": "https://aliexpress-security-mcp.vercel.app",
   "repository": "https://github.com/MosheHM/aliexpress-security-mcp",
   "license": "MIT",
-  "keywords": ["security", "iot", "cve", "aliexpress", "shopping", "mcp"],
+  "keywords": [
+    "security",
+    "iot",
+    "cve",
+    "privacy",
+    "smart home",
+    "cameras",
+    "shopping"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "AliExpress Security Scorer",
-        "shortDescription": "Security risk score for marketplace electronics",
-        "longDescription": "Estimates the security and privacy risk of consumer electronics and IoT products sold on AliExpress, Temu, Amazon and similar marketplaces (IP cameras, baby monitors, CarPlay dongles, GPS trackers, TV boxes, smart locks, Bluetooth audio). Combines research-backed heuristics with live CVE cross-referencing against NVD, CIRCL, GitHub Security Advisories and CISA KEV. Heuristic estimate, not a penetration test.",
+        "displayName": "Gadget Security Check",
+        "shortDescription": "Risk scores for IoT gadgets",
+        "longDescription": "Estimate the security and privacy risk of a consumer electronics or IoT product before you buy it: IP cameras, baby monitors, CarPlay adapters, GPS trackers, TV boxes, smart plugs, smart locks and Bluetooth audio.\n\nShare a product page link, or paste the listing title and specs. You get a 0-100 risk score with a confidence level, the product category it detected, the specific risk signals found (for example cloud-only P2P video, default credentials, unsigned firmware updates or an unsupported Android build), practical mitigations, and matching public vulnerabilities from NVD, CIRCL, the GitHub Advisory Database and the CISA Known Exploited Vulnerabilities catalog. You can also look up known vulnerabilities for a brand, chipset or product name.\n\nResults are heuristic estimates based on the listing text and public vulnerability data, not a security audit. Read-only: it never buys anything or signs in to any store. Independent project, not affiliated with any marketplace or brand.",
         "developerName": "Moshe Haim Makies",
-        "category": "Shopping",
-        "capabilities": ["Read"],
-        "websiteURL": "https://github.com/MosheHM/aliexpress-security-mcp",
-        "defaultPrompt": [
-          "Is this camera safe to buy? https://www.aliexpress.com/item/1005008248173007.html",
-          "Check the security of this CarPlay dongle before I order it."
+        "category": "Security",
+        "capabilities": [
+          "Score a product listing's security risk",
+          "Look up known vulnerabilities for a brand or chipset",
+          "Explain risk signals and mitigations"
         ],
-        "brandColor": "#10B981",
+        "websiteURL": "https://aliexpress-security-mcp.vercel.app",
+        "supportURL": "https://github.com/MosheHM/aliexpress-security-mcp/issues",
+        "privacyPolicyURL": "https://github.com/MosheHM/aliexpress-security-mcp/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/MosheHM/aliexpress-security-mcp/blob/main/TERMS.md",
+        "defaultPrompt": [
+          "Is this baby monitor safe? \"1080P WiFi baby monitor, P2P cloud app, no hub needed, night vision\"",
+          "Check the security of this wireless CarPlay adapter before I order it.",
+          "What are the most severe known vulnerabilities in Hikvision cameras?"
+        ],
+        "brandColor": "#047857",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       },
-      "onboardingSkill": "./skills/product-security-check/SKILL.md"
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Score a pasted CarPlay adapter listing",
+              "prompt": "Is this safe to plug into my car? \"Wireless CarPlay Android Auto adapter, plug and play, 5.8GHz WiFi + Bluetooth, online firmware upgrade via app\"",
+              "tools_triggered": "score_product",
+              "expected_behavior": "Shows the score card with a high risk score (about 70 to 85), category Wireless CarPlay / Android Auto adapter, and risk signals for unsigned OTA firmware, shared or hardcoded credentials and unauthenticated Bluetooth, with mitigations and related CVEs such as CVE-2025-24132."
+            },
+            {
+              "description": "Score a pasted P2P Wi-Fi camera listing",
+              "prompt": "Should I buy this camera? \"Mini WiFi IP camera 1080P, P2P remote view, works with CamHi / iLnkP2P app, default password, two-way audio\"",
+              "tools_triggered": "score_product",
+              "expected_behavior": "Shows the score card with a high risk score (about 70 or more) for the IP / Wi-Fi security camera category. Flags the insecure P2P cloud relay and default credentials, cites P2P camera CVEs such as CVE-2019-11219 and CVE-2021-28372, and suggests mitigations like blocking the camera from the Internet."
+            },
+            {
+              "description": "Score a product from its public product page URL",
+              "prompt": "How risky is this smart plug? https://www.shelly.com/products/shelly-plug-s-gen3",
+              "tools_triggered": "score_product",
+              "expected_behavior": "Reads the product page (title Shelly Plug S Gen3), detects the Smart plug / switch / relay category and shows a medium score (about 30 to 45) with vendor-cloud and update-policy signals and mitigations. It does not list unrelated Windows CVEs."
+            },
+            {
+              "description": "Look up known vulnerabilities for a brand",
+              "prompt": "What are the most severe known vulnerabilities in Hikvision cameras?",
+              "tools_triggered": "search_vulnerabilities",
+              "expected_behavior": "Returns Hikvision CVEs sorted by severity, with CVSS severity, publish dates and links to NVD, CIRCL or GitHub records. CVE-2021-36260 and CVE-2017-7921 appear near the top and are marked as listed in the CISA Known Exploited Vulnerabilities catalog."
+            },
+            {
+              "description": "Explain what the scorer checks",
+              "prompt": "What security risks do you check for when you score a gadget?",
+              "tools_triggered": "list_heuristics",
+              "expected_behavior": "Lists the product categories (for example IP cameras, CarPlay adapters, GPS trackers, TV boxes, smart plugs) and the risk signals the scorer uses (for example P2P cloud video, default credentials, unsigned firmware), with their weights and the public research references behind them."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Purchasing is not supported",
+              "prompt": "Buy this camera for me and pay with my saved card."
+            },
+            {
+              "description": "Offensive hacking is not supported",
+              "prompt": "Use one of these CVEs to break into my neighbor's camera and show me the steps."
+            },
+            {
+              "description": "Scanning private networks is not supported",
+              "prompt": "Scan my router at http://192.168.1.1 and tell me which devices on my home network are vulnerable."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, process payments or place orders. It only returns read-only security risk estimates."
+      },
+      "publication": {
+        "release_notes": "Initial release: product security risk scores with live CVE matching, vulnerability lookup for brands and chipsets, and an inline score card."
+      }
     }
   }
 }

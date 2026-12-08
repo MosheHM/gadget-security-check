@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "aliexpress-security": {
+    "gadget-security-check": {
       "type": "streamable-http",
       "url": "https://aliexpress-security-mcp.vercel.app/mcp",
       "extensions": {
