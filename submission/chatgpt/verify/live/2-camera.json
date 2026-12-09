@@ -13,7 +13,7 @@
       "matched": "CamHi"
     }
   ],
-  "score": 85,
+  "score": 76,
   "band": "high",
   "confidence": "medium",
   "basis": "Category/metadata heuristics applied to details you supplied. No device was inspected.",
@@ -161,39 +161,6 @@
       "weight": 10
     },
     {
-      "id": "live-camhi",
-      "severity": "high",
-      "title": "Live: recent high/critical CVEs for “CamHi”",
-      "explanation": "Live search found 100 matching records. Fresh (≤365d) high/critical: CVE-2026-41049 (8.4), CVE-2026-41048 (8.4), CVE-2026-2586 (9.1), CVE-2026-2587 (9.6), CVE-2026-24457 (9.1). Keyword match: verify it applies to this exact device and firmware.",
-      "mitigation": "Check the vendor's firmware changelog for these CVE ids before buying; prefer models with fixed firmware.",
-      "source": "signal",
-      "matched": "CamHi",
-      "weight": 9,
-      "references": [
-        {
-          "title": "CVE-2026-41049 (high)",
-          "url": "https://vulnerability.circl.lu/vuln/cve-2026-41049",
-          "ids": [
-            "CVE-2026-41049"
-          ]
-        },
-        {
-          "title": "CVE-2026-41048 (high)",
-          "url": "https://vulnerability.circl.lu/vuln/cve-2026-41048",
-          "ids": [
-            "CVE-2026-41048"
-          ]
-        },
-        {
-          "title": "CVE-2026-2586 (critical)",
-          "url": "https://vulnerability.circl.lu/vuln/cve-2026-2586",
-          "ids": [
-            "CVE-2026-2586"
-          ]
-        }
-      ]
-    },
-    {
       "id": "no-security-update-commitment",
       "severity": "medium",
       "title": "No published security-update period",
@@ -245,10 +212,6 @@
     {
       "label": "No / generic brand",
       "delta": 6
-    },
-    {
-      "label": "Live CVEs for CamHi (5 fresh high/critical)",
-      "delta": 9
     }
   ],
   "cves": [
@@ -259,9 +222,6 @@
     "CVE-2025-1316",
     "CVE-2026-105664",
     "CVE-2026-107617",
-    "CVE-2026-2586",
-    "CVE-2026-41048",
-    "CVE-2026-41049",
     "CVE-2026-97858"
   ],
   "generalAdvice": [
@@ -274,8 +234,17 @@
   "live": {
     "status": "ok",
     "note": "queried iLnkP2P, CamHi",
-    "delta": 9,
+    "delta": 0,
     "components": [
+      {
+        "component": "camhi",
+        "query": "CamHi",
+        "delta": 0,
+        "freshHighCritical": [],
+        "kev": [],
+        "totalMatches": 1,
+        "sources": "github=empty, circl=ok, nvd=ok, cisa-kev=cached"
+      },
       {
         "component": "ilnkp2p",
         "query": "iLnkP2P",
@@ -283,57 +252,7 @@
         "freshHighCritical": [],
         "kev": [],
         "totalMatches": 3,
-        "sources": "nvd=cached, circl=cached, github=cached, cisa-kev=cached"
-      },
-      {
-        "component": "camhi",
-        "query": "CamHi",
-        "delta": 9,
-        "freshHighCritical": [
-          {
-            "id": "CVE-2026-41049",
-            "severity": "high",
-            "cvss": 8.4,
-            "published": "2026-06-22T15:32:59.192Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2026-41049",
-            "kev": false
-          },
-          {
-            "id": "CVE-2026-41048",
-            "severity": "high",
-            "cvss": 8.4,
-            "published": "2026-06-22T15:31:14.606Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2026-41048",
-            "kev": false
-          },
-          {
-            "id": "CVE-2026-2586",
-            "severity": "critical",
-            "cvss": 9.1,
-            "published": "2026-05-19T14:12:06.459Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2026-2586",
-            "kev": false
-          },
-          {
-            "id": "CVE-2026-2587",
-            "severity": "critical",
-            "cvss": 9.6,
-            "published": "2026-05-19T14:03:18.650Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2026-2587",
-            "kev": false
-          },
-          {
-            "id": "CVE-2026-24457",
-            "severity": "critical",
-            "cvss": 9.1,
-            "published": "2026-03-05T16:27:30.984Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2026-24457",
-            "kev": false
-          }
-        ],
-        "kev": [],
-        "totalMatches": 100,
-        "sources": "nvd=cached, circl=cached, github=cached, cisa-kev=cached"
+        "sources": "github=empty, circl=ok, nvd=error, cisa-kev=cached"
       }
     ]
   }

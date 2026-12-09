@@ -9,12 +9,12 @@
 | [screenshots/](screenshots/) | Score card renders from real tool results (positive cases 1-3) |
 | [verify/](verify/) | Scripts that ran the cases and rendered the screenshots, plus raw results |
 
-`verify/local/` holds results from this commit's code with live CVE sources; `verify/live/` holds results from the production deployment before this commit (it still shows unrelated CVEs that the relevance fix removes).
+`verify/live/` holds the tool results from the production server (`https://gadget-security-check.vercel.app/mcp`, v0.4.0, 9 December 2026). `verify/prod-check.mjs` is the production smoke check (initialize, 6 tools, score, Shelly fix, private-URL refusal).
 
 Re-run:
 
 ```bash
-npm run build && PORT=8917 node dist/server.js --http &
-node submission/chatgpt/verify/run-cases.mjs http://127.0.0.1:8917/mcp submission/chatgpt/verify/local
-node submission/chatgpt/verify/screenshots.mjs http://127.0.0.1:8917/mcp submission/chatgpt/verify/local submission/chatgpt/screenshots 1-carplay 2-camera 3-shelly-url
+node submission/chatgpt/verify/run-cases.mjs https://gadget-security-check.vercel.app/mcp submission/chatgpt/verify/live
+node submission/chatgpt/verify/screenshots.mjs https://gadget-security-check.vercel.app/mcp submission/chatgpt/verify/live submission/chatgpt/screenshots 1-carplay 2-camera 3-shelly-url
+node submission/chatgpt/verify/prod-check.mjs https://gadget-security-check.vercel.app
 ```

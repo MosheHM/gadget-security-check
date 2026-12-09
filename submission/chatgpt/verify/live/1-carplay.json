@@ -1,6 +1,6 @@
 {
   "components": [],
-  "score": 77,
+  "score": 74,
   "band": "high",
   "confidence": "medium",
   "basis": "Category/metadata heuristics applied to details you supplied. No device was inspected.",
@@ -107,32 +107,6 @@
       ]
     },
     {
-      "id": "live-category:carplay-dongle",
-      "severity": "high",
-      "title": "Live: recent high/critical CVEs for “CarPlay”",
-      "explanation": "Live search found 8 matching records. Fresh (≤365d) high/critical: CVE-2020-36904 (9.3), CVE-2020-36903 (8.5). Keyword match: verify it applies to this exact device and firmware.",
-      "mitigation": "Check the vendor's firmware changelog for these CVE ids before buying; prefer models with fixed firmware.",
-      "source": "signal",
-      "matched": "CarPlay",
-      "weight": 3,
-      "references": [
-        {
-          "title": "CVE-2020-36904 (critical)",
-          "url": "https://vulnerability.circl.lu/vuln/cve-2020-36904",
-          "ids": [
-            "CVE-2020-36904"
-          ]
-        },
-        {
-          "title": "CVE-2020-36903 (high)",
-          "url": "https://vulnerability.circl.lu/vuln/cve-2020-36903",
-          "ids": [
-            "CVE-2020-36903"
-          ]
-        }
-      ]
-    },
-    {
       "id": "carplay-cloud-keys",
       "severity": "medium",
       "title": "Hardcoded cloud (Alibaba/Aliyun) credentials and log uploads",
@@ -197,15 +171,9 @@
     {
       "label": "No / generic brand",
       "delta": 6
-    },
-    {
-      "label": "Live CVEs for CarPlay (2 fresh high/critical)",
-      "delta": 3
     }
   ],
   "cves": [
-    "CVE-2020-36903",
-    "CVE-2020-36904",
     "CVE-2025-24132",
     "CVE-2025-2763"
   ],
@@ -219,32 +187,15 @@
   "live": {
     "status": "ok",
     "note": "queried CarPlay",
-    "delta": 3,
+    "delta": 0,
     "components": [
       {
         "component": "category:carplay-dongle",
         "query": "CarPlay",
-        "delta": 3,
-        "freshHighCritical": [
-          {
-            "id": "CVE-2020-36904",
-            "severity": "critical",
-            "cvss": 9.3,
-            "published": "2025-12-31T18:39:08.542Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2020-36904",
-            "kev": false
-          },
-          {
-            "id": "CVE-2020-36903",
-            "severity": "high",
-            "cvss": 8.5,
-            "published": "2025-12-31T18:39:08.084Z",
-            "url": "https://vulnerability.circl.lu/vuln/cve-2020-36903",
-            "kev": false
-          }
-        ],
+        "delta": 0,
+        "freshHighCritical": [],
         "kev": [],
-        "totalMatches": 8,
+        "totalMatches": 4,
         "sources": "nvd=cached, circl=cached, github=cached, cisa-kev=cached"
       }
     ]

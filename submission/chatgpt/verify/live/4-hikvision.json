@@ -78,24 +78,6 @@
       ]
     },
     {
-      "id": "CVE-2017-20237",
-      "aliases": [],
-      "severity": "critical",
-      "cvss": 9.8,
-      "cvssVersion": "3.1",
-      "published": "2026-04-03T21:05:49.713Z",
-      "modified": "2026-05-14T02:06:29.788Z",
-      "summary": "Hirschmann Industrial HiVision versions prior to 06.0.07 and 07.0.03 contains an authentication bypass vulnerability in the master service that allows unauthenticated remote attackers to execute arbitrary commands with administrative privileges. Attackers can invoke exposed interface methods over the remote service to bypass authentication and achieve remote code execution on the underlying operating system.",
-      "url": "https://vulnerability.circl.lu/vuln/cve-2017-20237",
-      "sources": [
-        "circl"
-      ],
-      "references": [
-        "https://assets.belden.com/m/1cb01df62f1f31e3/original/Unauthenticated-Remote-Code-Execution-Security-Bulletin-Hirschmann-BSECV-2017-02.pdf",
-        "https://www.vulncheck.com/advisories/hirschmann-industrial-hivision-authentication-bypass-remote-code-execution"
-      ]
-    },
-    {
       "id": "CVE-2023-28815",
       "aliases": [],
       "severity": "critical",
@@ -411,6 +393,27 @@
       "references": [
         "https://www.hikvision.com/en/support/cybersecurity/security-advisory/security-vulnerabilities-in-some-hikcentral-products/"
       ]
+    },
+    {
+      "id": "CVE-2024-58274",
+      "aliases": [],
+      "severity": "high",
+      "cvss": 8.3,
+      "cvssVersion": "3.1",
+      "published": "2025-10-22T04:15:55.680Z",
+      "modified": "2026-10-02T00:10:00.180Z",
+      "summary": "Hikvision CSMP (Comprehensive Security Management Platform) iSecure Center through 2024-08-01 allows execution of a command within $( ) in /center/api/installation/detection JSON data, as exploited in the wild in 2024 and 2025.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-58274",
+      "sources": [
+        "nvd",
+        "circl"
+      ],
+      "references": [
+        "https://forum.butian.net/article/498",
+        "https://github.com/ahisec/nuclei-tps/blob/main/http/vulnerabilities/hikvision/hikvision-csmp-installation-rce.yaml",
+        "https://xz.aliyun.com/news/14639",
+        "https://xz.aliyun.com/news/14639"
+      ]
     }
   ],
   "sources": [
@@ -422,7 +425,7 @@
     {
       "source": "circl",
       "status": "cached",
-      "count": 77
+      "count": 70
     },
     {
       "source": "github",
@@ -433,11 +436,11 @@
       "source": "cisa-kev",
       "status": "cached",
       "count": 0,
-      "note": "catalog 2026.12.07, 1815 entries"
+      "note": "catalog 2026.12.08, 1815 entries"
     }
   ],
-  "totalBeforeLimit": 77,
-  "generatedAt": "2026-12-08T14:18:40.796Z",
+  "totalBeforeLimit": 70,
+  "generatedAt": "2026-12-09T09:46:44.257Z",
   "notes": [
     "Keyword matching is fuzzy: verify that each CVE applies to the exact product/firmware."
   ]

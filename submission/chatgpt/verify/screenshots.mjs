@@ -7,7 +7,7 @@ import { readFileSync, mkdirSync } from "node:fs";
 
 const [endpoint, dir, out, ...names] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-const r = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "resources/read", params: { uri: "ui://aliexpress-sec/score-card" } }) });
+const r = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "resources/read", params: { uri: "ui://gadget-security/score-card" } }) });
 const tpl = (await r.json()).result.contents[0].text;
 
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });

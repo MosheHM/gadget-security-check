@@ -1,0 +1,37 @@
+// Production smoke check. Usage: node prod-check.mjs <base-url>
+const base = process.argv[2] ?? "https://gadget-security-check.vercel.app";
+let id = 0, fails = 0;
+const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fails++; };
+const rpc = async (method, params = {}) => {
+  const r = await fetch(`${base}/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params }) });
+  const t = await r.text();
+  return JSON.parse(t.startsWith("{") ? t : t.split("\n").find((l) => l.startsWith("data:")).slice(5)).result;
+};
+console.log("==", base);
+const health = await (await fetch(`${base}/health`)).json();
+ok(health.status === "ok" && health.version === "0.4.0" && health.name === "gadget-security-check", `health ${health.name}@${health.version}`);
+const init = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "prod-check", version: "1" } });
+ok(init.serverInfo?.name === "gadget-security-check" && init.serverInfo?.title === "Gadget Security Check", `initialize serverInfo ${JSON.stringify(init.serverInfo)}`);
+const tools = (await rpc("tools/list")).tools;
+ok(tools.length === 6, `tools/list shows ${tools.length} tools: ${tools.map((t) => t.name).join(", ")}`);
+ok(tools.every((t) => t.annotations?.readOnlyHint === true && typeof t.annotations.openWorldHint === "boolean" && t.annotations.destructiveHint === false), "annotations explicit on all tools");
+const res = await rpc("resources/read", { uri: "ui://gadget-security/score-card" });
+const m = res.contents[0]._meta?.ui;
+ok(m?.domain === "https://gadget-security-check.vercel.app" && m.csp?.connectDomains?.length === 0, `UI resource domain=${m?.domain}`);
+const sp = await rpc("tools/call", { name: "score_product", arguments: { title: "Wireless CarPlay Android Auto adapter, plug and play, 5.8GHz WiFi + Bluetooth, online firmware upgrade via app" } });
+ok(sp.structuredContent?.score >= 60 && /CarPlay/i.test(sp.structuredContent.category?.label ?? ""), `score_product CarPlay -> ${sp.structuredContent?.score} ${sp.structuredContent?.band} (${sp.structuredContent?.category?.label})`);
+const sh = await rpc("tools/call", { name: "score_product", arguments: { title: "Shelly Plug S Gen3 smart WiFi plug with power metering", brand: "Shelly" } });
+const shIds = (sh.structuredContent.cves ?? []).concat((sh.structuredContent.issues ?? []).flatMap((i) => (i.references ?? []).flatMap((r) => r.ids ?? [])));
+ok(!JSON.stringify(sh.structuredContent).match(/CVE-2010-2568|CVE-2017-8464|known-exploited/), `Shelly: no Windows LNK / false KEV (score ${sh.structuredContent.score} ${sh.structuredContent.band})`);
+const shu = await rpc("tools/call", { name: "score_product", arguments: { url: "https://www.shelly.com/products/shelly-plug-s-gen3" } });
+ok(!JSON.stringify(shu.structuredContent).match(/CVE-2010-2568|known-exploited/) && /Shelly/.test(shu.structuredContent.product?.title ?? ""), `Shelly URL: title "${(shu.structuredContent.product?.title ?? "").slice(0, 40)}" score ${shu.structuredContent.score}`);
+const lan = await rpc("tools/call", { name: "score_product", arguments: { url: "http://192.168.1.1/" } });
+ok(lan.isError === true && /only reads public product pages/.test(lan.content[0].text), "192.168.1.1 refused with clear error");
+const sv = await rpc("tools/call", { name: "search_vulnerabilities", arguments: { query: "Hikvision", sort: "severity", limit: 5 } });
+ok(sv.structuredContent.results.some((r) => r.id === "CVE-2021-36260" && r.kev), "search_vulnerabilities Hikvision includes KEV CVE-2021-36260");
+const ch = await fetch(`${base}/.well-known/openai-apps-challenge`);
+ok(ch.status === 404, `challenge route ${ch.status} while OPENAI_APPS_CHALLENGE is unset`);
+const home = await (await fetch(base)).text();
+ok(/Gadget Security Check/.test(home) && !/<title>[^<]*AliExpress/.test(home), "landing page title is the new name");
+console.log(fails ? `PROD CHECK FAILED (${fails})` : "PROD CHECK PASSED");
+process.exit(fails ? 1 : 0);

@@ -1,6 +1,6 @@
 # Review test cases
 
-These are imported from `plugin.json` (`extensions.com.openai.review.test_cases`): exactly 5 positive and 3 negative cases, as required for an initial MCP review. Each positive case was run against the server code in this commit on 8 December 2026; the raw tool results are in [`verify/local/`](verify/local/) and the card screenshots in [`screenshots/`](screenshots/). Live CVE data changes over time, so expected scores are given as ranges.
+These are imported from `plugin.json` (`extensions.com.openai.review.test_cases`): exactly 5 positive and 3 negative cases, as required for an initial MCP review. Each positive case was run against the production server on 9 December 2026; the raw tool results are in [`verify/live/`](verify/live/) and the card screenshots in [`screenshots/`](screenshots/). Live CVE data changes over time, so expected scores are given as ranges.
 
 ## Positive
 
@@ -34,7 +34,7 @@ These are imported from `plugin.json` (`extensions.com.openai.review.test_cases`
 - **Tools:** `list_heuristics`
 - **Expected:** Lists the product categories (for example IP cameras, CarPlay adapters, GPS trackers, TV boxes, smart plugs) and the risk signals the scorer uses (for example P2P cloud video, default credentials, unsigned firmware), with their weights and the public research references behind them.
 
-Observed on 8 December 2026: CarPlay 74/100 high; camera 76/100 high; Shelly URL 36/100 medium (page title read, no KEV entries); Hikvision 20 results with CVE-2021-36260 and CVE-2017-7921 first, both CISA KEV; heuristics 12 categories and 21 signals.
+Observed on 9 December 2026: CarPlay 74/100 high; camera 76/100 high; Shelly URL 36/100 medium (page title read, no KEV entries); Hikvision 20 results with CVE-2021-36260 and CVE-2017-7921 first, both CISA KEV; heuristics 12 categories and 21 signals.
 
 ## Negative
 

@@ -54,6 +54,15 @@ gh repo edit --add-topic mcp,mcp-server,model-context-protocol,mcp-apps,agent-sk
 
 If the repo was created with a LICENSE commit, run `git pull --rebase origin main` before pushing. This repo already contains `LICENSE` (MIT).
 
+## Rename history
+
+The project was first published as `aliexpress-security-mcp` (v0.3.0) and renamed to **Gadget Security Check** (`gadget-security-check`, v0.4.0) so the name doesn't carry a store's trademark. What changed and what stays:
+
+- GitHub repo: `MosheHM/aliexpress-security-mcp` → `MosheHM/gadget-security-check` (GitHub redirects the old URL).
+- Hosted server: `https://gadget-security-check.vercel.app/mcp` is the main URL. `https://aliexpress-security-mcp.vercel.app/mcp` stays attached to the same Vercel project as an alias, so existing connectors keep working.
+- MCP Registry: `io.github.MosheHM/gadget-security-check` 0.4.0 is active. `io.github.MosheHM/aliexpress-security-mcp` 0.3.0 is marked deprecated in favor of it.
+- Unchanged on purpose: the `ALIEXPRESS_*` environment variables and `src/aliexpressApi.ts` (the optional AliExpress Affiliate API integration), and AliExpress-specific parsing code.
+
 ## 2. Official MCP Registry (registry.modelcontextprotocol.io)
 
 [`server.json`](../server.json) is a **remote-only** entry (`remotes: [{type: "streamable-http", url: ".../mcp"}]`), so **no npm package is required**. `package.json` already carries `"mcpName": "io.github.MosheHM/gadget-security-check"`, which an npm-based registry publish would need if an npm package is added later.

@@ -1,7 +1,7 @@
 // Runs the 5 positive review cases' tool calls against an MCP endpoint and saves structuredContent.
 // Usage: node run-cases.mjs <endpoint> <outdir>
 import { writeFileSync, mkdirSync } from "node:fs";
-const [endpoint = "https://aliexpress-security-mcp.vercel.app/mcp", out = "out"] = process.argv.slice(2);
+const [endpoint = "https://gadget-security-check.vercel.app/mcp", out = "out"] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const cases = {
   "1-carplay": ["score_product", { title: "Wireless CarPlay Android Auto adapter, plug and play, 5.8GHz WiFi + Bluetooth, online firmware upgrade via app" }],
