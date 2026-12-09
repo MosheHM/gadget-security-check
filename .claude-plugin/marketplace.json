@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "aliexpress-security",
+      "name": "gadget-security-check",
       "source": "./packages/claude-plugin",
-      "description": "Security risk score for marketplace electronics, with live CVE lookups and an interactive score card."
+      "description": "Security risk scores for gadgets from AliExpress, Amazon, Temu, eBay and more, with live CVE lookups and a score card."
     }
   ],
   "description": "Claude plugins by Moshe Haim Makies (MosheHM)."

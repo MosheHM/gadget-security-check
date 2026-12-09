@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "aliexpress-security": {
+    "gadget-security-check": {
       "type": "http",
-      "url": "https://aliexpress-security-mcp.vercel.app/mcp"
+      "url": "https://gadget-security-check.vercel.app/mcp"
     }
   }
 }

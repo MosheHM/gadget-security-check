@@ -1,8 +1,8 @@
 # Terms of Service
 
-_Last updated: 8 December 2026_
+_Last updated: 9 December 2026_
 
-These terms cover the public hosted instance of AliExpress Security MCP (listed in the ChatGPT directory as Gadget Security Check) at `https://aliexpress-security-mcp.vercel.app` (the "Service"), operated by Moshe Haim Makies ("the maintainer"), and the ChatGPT, Claude and other client packages that connect to it. The source code is licensed separately under the [MIT License](LICENSE). If you self-host it, these terms don't apply to your deployment.
+These terms cover the public hosted instance of Gadget Security Check at `https://gadget-security-check.vercel.app` (the "Service", also reachable at the older alias `aliexpress-security-mcp.vercel.app`), operated by Moshe Haim Makies ("the maintainer"), and the ChatGPT, Claude and other client packages that connect to it. The source code is licensed separately under the [MIT License](LICENSE). If you self-host it, these terms don't apply to your deployment.
 
 ## What the Service does
 
@@ -33,7 +33,7 @@ See the [Privacy Policy](PRIVACY.md).
 
 ## Trademarks
 
-AliExpress and other marketplace and brand names are trademarks of their respective owners. This project is independent and isn't affiliated with, endorsed by, or sponsored by AliExpress, Alibaba Group or any brand it mentions.
+AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other store and brand names are trademarks of their respective owners. They are used only to say which product pages the Service can read. This project is independent and isn't affiliated with, endorsed by, or sponsored by any of these stores, their parent companies or any brand it mentions.
 
 ## Liability
 
@@ -45,4 +45,4 @@ These terms may be updated. Changes are published in this file in the GitHub rep
 
 ## Contact
 
-Open an issue at <https://github.com/MosheHM/aliexpress-security-mcp/issues>.
+Open an issue at <https://github.com/MosheHM/gadget-security-check/issues>.

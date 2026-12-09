@@ -36,7 +36,7 @@ const plain = await connect(false);
 const tools = await plain.listTools();
 const st = tools.tools.find((t) => t.name === "score_product");
 check(!!st, "score_product is listed");
-check(st?._meta?.ui?.resourceUri === "ui://aliexpress-sec/score-card", "tool _meta.ui.resourceUri points at the UI template");
+check(st?._meta?.ui?.resourceUri === "ui://gadget-security/score-card", "tool _meta.ui.resourceUri points at the UI template");
 
 check(tools.tools.some((t) => t.name === "search_vulnerabilities"), "search_vulnerabilities is listed");
 
@@ -95,7 +95,7 @@ const r3 = await apps.callTool({ name: "score_product", arguments: {
 const s3 = summarize("3-apps-host-carplay", r3);
 check(s3?.category?.id === "carplay-dongle", "CarPlay dongle category detected");
 check(!r3.content.some((c) => c.type === "resource"), "MCP Apps host gets NO embedded resource (uses _meta.ui template)");
-const tpl = await apps.readResource({ uri: "ui://aliexpress-sec/score-card" });
+const tpl = await apps.readResource({ uri: "ui://gadget-security/score-card" });
 const html = tpl.contents[0];
 check(html.mimeType === "text/html;profile=mcp-app", "template mimeType is text/html;profile=mcp-app");
 check(html.text.includes("window.McpExtApps") && html.text.includes("ontoolresult"), "template inlines ext-apps App + handles tool-result");

@@ -127,7 +127,7 @@ export async function serverCard(): Promise<unknown> {
   await client.close();
   await server.close();
   cardCache = {
-    serverInfo: { name: SERVER_NAME, title: "AliExpress Security Scorer", version: VERSION },
+    serverInfo: { name: SERVER_NAME, title: "Gadget Security Check", version: VERSION },
     authentication: { required: !!cfg.mcpBearerToken, schemes: cfg.mcpBearerToken ? ["bearer"] : [] },
     tools: tools.tools,
     resources: resources.resources,
@@ -172,7 +172,7 @@ export async function handleHttp(req: IncomingMessage & { body?: unknown }, res:
   if (path === "/.well-known/mcp/server-card.json" && method === "GET") return json(res, 200, await serverCard());
   if (path === "/.well-known/openai-apps-challenge") return openAiAppsChallenge(res, method);
   if (path === "/" && method === "GET") {
-    return json(res, 200, { name: SERVER_NAME, version: VERSION, mcp: "/mcp", health: "/health", docs: "https://github.com/MosheHM/aliexpress-security-mcp" });
+    return json(res, 200, { name: SERVER_NAME, version: VERSION, mcp: "/mcp", health: "/health", docs: "https://github.com/MosheHM/gadget-security-check" });
   }
   if (path !== "/mcp" && path !== "/api/mcp") return json(res, 404, { error: "not found" });
 

@@ -15,7 +15,7 @@ import { mcpAppTemplateHtml, legacyCardHtml } from "./ui.js";
 import { BANDS, CATEGORIES, SIGNALS, REFERENCES } from "./heuristics.js";
 import { VERSION, SERVER_NAME } from "./version.js";
 
-export const CARD_URI = "ui://aliexpress-sec/score-card";
+export const CARD_URI = "ui://gadget-security/score-card";
 
 function parseSpecs(s: Record<string, string> | string | undefined): Record<string, string> {
   if (!s) return {};
@@ -44,8 +44,8 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
   /** auto = embed legacy MCP-UI resource only when the client doesn't advertise MCP Apps. */
   const LEGACY_UI = cfg.legacyUi;
   const server = new McpServer(
-    { name: SERVER_NAME, version: VERSION, title: "AliExpress Security Scorer" },
-    { instructions: "Use score_product for a marketplace product link or pasted listing details; use search_vulnerabilities for CVEs of a brand/chipset/SDK. Results are heuristic estimates, not a pentest." },
+    { name: SERVER_NAME, version: VERSION, title: "Gadget Security Check" },
+    { instructions: "Use score_product for a product link (AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or any shop) or pasted listing details; use search_vulnerabilities for CVEs of a brand/chipset/SDK. Results are heuristic estimates, not a pentest." },
   );
 
   // 1) MCP Apps UI template resource
@@ -54,7 +54,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
   }));
 
   const inputShape = {
-    url: z.string().optional().describe("Product URL (AliExpress, Temu, Amazon, Banggood, ...)."),
+    url: z.string().optional().describe("Product URL (AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish, or any shop)."),
     title: z.string().optional().describe("Fallback: product title pasted from the page."),
     description: z.string().optional().describe("Fallback: description / bullet points."),
     category: z.string().optional().describe("Fallback: category, e.g. 'IP camera', 'CarPlay adapter'."),
@@ -74,7 +74,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
     {
       title: "Score product security risk",
       description:
-        "Estimate the security risk (0–100, low/medium/high) of a consumer electronics / IoT product from a marketplace link (AliExpress etc.). " +
+        "Estimate the security risk (0–100, low/medium/high) of a consumer electronics / IoT product from a product link on AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or another shop (or pasted listing details). " +
           "Pulls the full listing (title, description, all specs, seller, price) via the AliExpress Affiliate API when configured, plain HTTP, or headless Chrome (local only). AliExpress may block scraping; pasted title/specs are then used as fallback. Only public http(s) URLs are fetched. " +
         "Returns documented red flags (default creds, unsigned firmware, P2P cloud, BADBOX, etc.) with mitigations and references, and cross-references detected chipsets/SDKs/apps against live CVE sources. Heuristic, not a pentest.",
       inputSchema: inputShape,
@@ -117,7 +117,7 @@ export function createServer(opts: { transport: "stdio" | "http" } = { transport
         const id = (p.itemId ?? Date.now().toString(36)).replace(/[^a-z0-9]/gi, "");
         content.push(
           createUIResource({
-            uri: `ui://aliexpress-sec/score-card/${id}`,
+            uri: `ui://gadget-security/score-card/${id}`,
             content: { type: "rawHtml", htmlString: legacyCardHtml(result) },
             encoding: "text",
             uiMetadata: { "preferred-frame-size": ["760px", "640px"] },

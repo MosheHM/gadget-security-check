@@ -1,25 +1,25 @@
 {
   "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
   "manifest_version": "0.4",
-  "name": "aliexpress-security-mcp",
-  "display_name": "AliExpress Security Scorer",
-  "version": "0.3.0",
-  "description": "Security risk score for AliExpress / marketplace electronics, with live CVE lookups and an MCP Apps score card.",
-  "long_description": "Scores consumer electronics and IoT products sold on AliExpress, Temu, Amazon and similar marketplaces (IP cameras, baby monitors, CarPlay dongles, GPS trackers, TV boxes, smart locks, Bluetooth audio). It combines research-backed heuristics with live CVE cross-referencing against NVD, CIRCL, GitHub Security Advisories and CISA KEV. Results are heuristic estimates, not a penetration test.",
+  "name": "gadget-security-check",
+  "display_name": "Gadget Security Check",
+  "version": "0.4.0",
+  "description": "Security risk scores for gadgets from AliExpress, Amazon, Temu, eBay and more, with live CVE lookups and a score card.",
+  "long_description": "Scores consumer electronics and IoT gadgets for security risk from a product link or pasted listing. Works with AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops (IP cameras, baby monitors, CarPlay dongles, GPS trackers, TV boxes, smart plugs and locks, Bluetooth audio). It combines research-backed heuristics with live CVE cross-referencing against NVD, CIRCL, GitHub Security Advisories and CISA KEV. Results are heuristic estimates, not a penetration test. Independent project, not affiliated with any store.",
   "author": {
     "name": "Moshe Haim Makies",
     "url": "https://github.com/MosheHM"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/MosheHM/aliexpress-security-mcp.git"
+    "url": "https://github.com/MosheHM/gadget-security-check.git"
   },
-  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp",
-  "documentation": "https://github.com/MosheHM/aliexpress-security-mcp#readme",
-  "support": "https://github.com/MosheHM/aliexpress-security-mcp/issues",
+  "homepage": "https://github.com/MosheHM/gadget-security-check",
+  "documentation": "https://github.com/MosheHM/gadget-security-check#readme",
+  "support": "https://github.com/MosheHM/gadget-security-check/issues",
   "icon": "icon.png",
   "license": "MIT",
-  "keywords": ["mcp", "security", "iot", "cve", "aliexpress", "shopping"],
+  "keywords": ["mcp", "security", "iot", "cve", "marketplace", "shopping"],
   "server": {
     "type": "node",
     "entry_point": "dist/server.js",

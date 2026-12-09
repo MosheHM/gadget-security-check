@@ -3,7 +3,7 @@
  *
  * Two delivery paths, following the MCP-UI docs (mcpui.dev, "Legacy MCP-UI Adapter"):
  *  1. MCP Apps (SEP-1865, ext-apps spec 2026-01-26): a static template registered as
- *     resource ui://aliexpress-sec/score-card (mimeType text/html;profile=mcp-app),
+ *     resource ui://gadget-security/score-card (mimeType text/html;profile=mcp-app),
  *     linked from the tool's _meta.ui.resourceUri. The template uses the official
  *     @modelcontextprotocol/ext-apps `App` class (inlined, no CDN → no CSP needed)
  *     and renders `structuredContent` received via ui/notifications/tool-result.
@@ -118,7 +118,7 @@ export function mcpAppTemplateHtml(): string {
 ${RENDER_JS}
 const { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } = window.McpExtApps;
 const root = document.getElementById('root');
-const app = new App({ name: 'aliexpress-sec-scorecard', version: '0.1.0' });
+const app = new App({ name: 'gadget-security-scorecard', version: '0.1.0' });
 const applyCtx = (ctx) => {
   if (!ctx) return;
   if (ctx.theme) { applyDocumentTheme(ctx.theme); document.documentElement.dataset.theme = ctx.theme; }

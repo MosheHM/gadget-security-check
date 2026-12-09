@@ -1,8 +1,8 @@
 # Privacy Policy
 
-_Last updated: 8 December 2026_
+_Last updated: 9 December 2026_
 
-This policy covers **AliExpress Security MCP** (listed in the ChatGPT directory as **Gadget Security Check**): the open-source server in this repository and the hosted endpoint at `https://aliexpress-security-mcp.vercel.app/mcp`, operated by Moshe Haim Makies ("the maintainer"). It describes what the code in this repository actually does.
+This policy covers **Gadget Security Check**: the open-source server in this repository and the hosted endpoint at `https://gadget-security-check.vercel.app/mcp`, operated by Moshe Haim Makies ("the maintainer"). The older host `aliexpress-security-mcp.vercel.app` is an alias of the same deployment, and this policy covers it too. It describes what the code in this repository actually does.
 
 ## Summary
 
@@ -61,4 +61,4 @@ Changes to this policy are made in this file and are visible in the repository's
 
 ## Contact
 
-Questions or requests: open an issue at <https://github.com/MosheHM/aliexpress-security-mcp/issues>. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+Questions or requests: open an issue at <https://github.com/MosheHM/gadget-security-check/issues>. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).

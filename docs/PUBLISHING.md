@@ -1,22 +1,22 @@
 # Distribution plan
 
-How to get **AliExpress Security MCP** into every major LLM client and directory. The artifacts are built in this repo. Nothing here is published automatically: every submission step is manual and needs the owner's approval.
+How to get **Gadget Security Check** into every major LLM client and directory. The artifacts are built in this repo. Nothing here is published automatically: every submission step is manual and needs the owner's approval.
 
 | | |
 |---|---|
-| Hosted endpoint | `https://aliexpress-security-mcp.vercel.app/mcp` (Streamable HTTP, stateless, **no auth**) |
-| Health | `https://aliexpress-security-mcp.vercel.app/health` |
-| Server card | `https://aliexpress-security-mcp.vercel.app/.well-known/mcp/server-card.json` |
-| Domain-verification route | `https://aliexpress-security-mcp.vercel.app/.well-known/openai-apps-challenge` (token from `OPENAI_APPS_CHALLENGE`) |
-| Source | `https://github.com/MosheHM/aliexpress-security-mcp` (MIT) |
-| Registry name | `io.github.MosheHM/aliexpress-security-mcp` |
+| Hosted endpoint | `https://gadget-security-check.vercel.app/mcp` (Streamable HTTP, stateless, **no auth**) |
+| Health | `https://gadget-security-check.vercel.app/health` |
+| Server card | `https://gadget-security-check.vercel.app/.well-known/mcp/server-card.json` |
+| Domain-verification route | `https://gadget-security-check.vercel.app/.well-known/openai-apps-challenge` (token from `OPENAI_APPS_CHALLENGE`) |
+| Source | `https://github.com/MosheHM/gadget-security-check` (MIT) |
+| Registry name | `io.github.MosheHM/gadget-security-check` |
 
 ## Overview
 
 | Channel | What users get | Artifact in this repo | Needs |
 |---|---|---|---|
 | Official MCP Registry | Machine-readable listing that other directories and clients ingest | [`server.json`](../server.json) | GitHub login as `MosheHM` |
-| Claude Desktop: one-click local install | Desktop extension (`.mcpb`) that runs the server locally over stdio | [`manifest.json`](../manifest.json), [`scripts/build-mcpb.sh`](../scripts/build-mcpb.sh) → `dist-packages/aliexpress-security-mcp.mcpb` | Node.js 20+ on the user's machine |
+| Claude Desktop: one-click local install | Desktop extension (`.mcpb`) that runs the server locally over stdio | [`manifest.json`](../manifest.json), [`scripts/build-mcpb.sh`](../scripts/build-mcpb.sh) → `dist-packages/gadget-security-check.mcpb` | Node.js 20+ on the user's machine |
 | Claude directory | Connector listing (remote server) + plugin bundle (connector + skill) | [`packages/claude-plugin/`](../packages/claude-plugin/), [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | Paid Claude plan (Pro/Max/Ultra/Team/Enterprise), public GitHub repo for the bundle |
 | ChatGPT + Codex universal plugin directory | Plugin listing with the remote server + skill | [`packages/chatgpt/`](../packages/chatgpt/), [`scripts/build-chatgpt-zip.sh`](../scripts/build-chatgpt-zip.sh) → `dist-packages/gadget-security-check-chatgpt-plugin.zip` | OpenAI submission portal, domain verification |
 | ChatGPT Developer Mode (personal test) | Custom MCP server in your own ChatGPT | none (UI only) | ChatGPT plan that allows custom MCP servers |
@@ -45,18 +45,18 @@ Directories link to the public repository, and the Claude plugin bundle is submi
 
 ```bash
 gh auth login                       # once, as MosheHM
-gh repo create MosheHM/aliexpress-security-mcp --public \
-  --description "MCP server: security risk score for AliExpress/marketplace electronics with live CVE lookups and an MCP Apps card"
-git remote add origin https://github.com/MosheHM/aliexpress-security-mcp.git
+gh repo create MosheHM/gadget-security-check --public \
+  --description "MCP server: security risk scores for gadgets from AliExpress, Amazon, Temu, eBay and more, with live CVE lookups and an MCP Apps card. Not affiliated with any store"
+git remote add origin https://github.com/MosheHM/gadget-security-check.git
 git push -u origin main
-gh repo edit --add-topic mcp,mcp-server,model-context-protocol,mcp-apps,agent-skills,claude-plugin,chatgpt-plugin,iot-security,cve,aliexpress,security
+gh repo edit --add-topic mcp,mcp-server,model-context-protocol,mcp-apps,agent-skills,claude-plugin,chatgpt-plugin,iot-security,cve,marketplace,security
 ```
 
 If the repo was created with a LICENSE commit, run `git pull --rebase origin main` before pushing. This repo already contains `LICENSE` (MIT).
 
 ## 2. Official MCP Registry (registry.modelcontextprotocol.io)
 
-[`server.json`](../server.json) is a **remote-only** entry (`remotes: [{type: "streamable-http", url: ".../mcp"}]`), so **no npm package is required**. `package.json` already carries `"mcpName": "io.github.MosheHM/aliexpress-security-mcp"`, which an npm-based registry publish would need if an npm package is added later.
+[`server.json`](../server.json) is a **remote-only** entry (`remotes: [{type: "streamable-http", url: ".../mcp"}]`), so **no npm package is required**. `package.json` already carries `"mcpName": "io.github.MosheHM/gadget-security-check"`, which an npm-based registry publish would need if an npm package is added later.
 
 ```bash
 # install the publisher CLI
@@ -65,16 +65,16 @@ curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/downlo
 ./mcp-publisher validate server.json     # or, from scratch: ./mcp-publisher init
 ./mcp-publisher login github             # device flow: open the URL, enter the code, sign in as MosheHM
 ./mcp-publisher publish
-curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.MosheHM/aliexpress-security-mcp"
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.MosheHM/gadget-security-check"
 ```
 
-Optional npm package (lets stdio users run `npx aliexpress-security-mcp`):
+Optional npm package (lets stdio users run `npx gadget-security-check`):
 
 ```bash
 npm login
 npm publish --access public          # prepublishOnly runs the build
 # then add to server.json:
-# "packages": [{ "registryType": "npm", "identifier": "aliexpress-security-mcp", "version": "0.3.0", "transport": { "type": "stdio" } }]
+# "packages": [{ "registryType": "npm", "identifier": "gadget-security-check", "version": "0.4.0", "transport": { "type": "stdio" } }]
 ```
 
 ## 3. Claude
@@ -85,9 +85,9 @@ An MCP Bundle (`.mcpb`, formerly `.dxt`) is a ZIP with a `manifest.json` (manife
 
 ```bash
 npm run build:mcpb                   # = bash scripts/build-mcpb.sh
-# -> dist-packages/aliexpress-security-mcp.mcpb
+# -> dist-packages/gadget-security-check.mcpb
 npx -y @anthropic-ai/mcpb validate manifest.json
-npx -y @anthropic-ai/mcpb info dist-packages/aliexpress-security-mcp.mcpb
+npx -y @anthropic-ai/mcpb info dist-packages/gadget-security-check.mcpb
 ```
 
 What `scripts/build-mcpb.sh` does:
@@ -111,9 +111,9 @@ Install: open the `.mcpb` file, or in Claude Desktop go to Settings → Extensio
 Portal: https://claude.ai/directory/manage (documentation: https://claude.com/docs/directory/publish). Anyone on a **paid Claude plan** (Pro, Max, Ultra, Team or Enterprise) can submit.
 
 1. Open the developer portal → **New submission** → under **What would you like to submit?** choose **MCP connector**.
-2. Server URL: `https://aliexpress-security-mcp.vercel.app/mcp`. Transport: Streamable HTTP. Authentication: **none**.
+2. Server URL: `https://gadget-security-check.vercel.app/mcp`. Transport: Streamable HTTP. Authentication: **none**.
 3. Listing details:
-   - Name: *AliExpress Security Scorer*
+   - Name: *Gadget Security Check*
    - Description: the first paragraph of the README
    - Category: Shopping / Security
    - Icon: `icon.png`
@@ -126,7 +126,7 @@ The plugin bundle is [`packages/claude-plugin/`](../packages/claude-plugin/):
 ```
 packages/claude-plugin/
 ├── .claude-plugin/plugin.json              # manifest: name, displayName, version, description, author, license
-├── .mcp.json                               # remote connector: {"type":"http","url":"https://aliexpress-security-mcp.vercel.app/mcp"}
+├── .mcp.json                               # remote connector: {"type":"http","url":"https://gadget-security-check.vercel.app/mcp"}
 ├── skills/product-security-check/SKILL.md  # when/how to use the connector
 ├── README.md                               # >= 40 words (directory requirement) + privacy note
 ├── LICENSE                                 # MIT (directory requirement)
@@ -138,15 +138,15 @@ claude plugin validate ./packages/claude-plugin     # local validation (Claude C
 claude plugin validate .                            # validates the marketplace at the repo root
 ```
 
-Then, in the portal: **New submission** → **Plugin bundle** → point it at the public GitHub repo `MosheHM/aliexpress-security-mcp`, folder `packages/claude-plugin`. The repo must be public before the listing goes live. Submit the connector (3b) and the bundle from the same organization so they can be paired.
+Then, in the portal: **New submission** → **Plugin bundle** → point it at the public GitHub repo `MosheHM/gadget-security-check`, folder `packages/claude-plugin`. The repo must be public before the listing goes live. Submit the connector (3b) and the bundle from the same organization so they can be paired.
 
 ### 3d. Claude Code marketplace (no review needed)
 
 The repo root has [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json), which lists `packages/claude-plugin`. Once the repo is public:
 
 ```
-/plugin marketplace add MosheHM/aliexpress-security-mcp
-/plugin install aliexpress-security --marketplace MosheHM/aliexpress-security-mcp
+/plugin marketplace add MosheHM/gadget-security-check
+/plugin install gadget-security-check --marketplace MosheHM/gadget-security-check
 ```
 
 ## 4. ChatGPT + Codex universal plugin directory
@@ -154,9 +154,9 @@ The repo root has [`.claude-plugin/marketplace.json`](../.claude-plugin/marketpl
 ### 4a. Personal test in Developer Mode (no submission)
 
 1. ChatGPT (web) → **Plugins** → **＋** → **Add custom MCP server**. On older UIs: Settings → Apps & Connectors → Advanced → Developer mode → Create.
-2. Name `AliExpress Security`, URL `https://aliexpress-security-mcp.vercel.app/mcp`, Authentication **No authentication**.
+2. Name `Gadget Security Check`, URL `https://gadget-security-check.vercel.app/mcp`, Authentication **No authentication**.
 3. Accept the risk notice → **Create**. You should see 6 tools.
-4. New chat → `@AliExpress Security` → paste a product link.
+4. New chat → `@Gadget Security Check` → paste a product link.
 
 ### 4b. Plugin ZIP package
 
@@ -184,7 +184,7 @@ npm run build:chatgpt                # = bash scripts/build-chatgpt-zip.sh
   "mcpServers": {
     "gadget-security-check": {
       "type": "streamable-http",
-      "url": "https://aliexpress-security-mcp.vercel.app/mcp",
+      "url": "https://gadget-security-check.vercel.app/mcp",
       "extensions": { "com.openai": { "auth": { "type": "none" } } }
     }
   }
@@ -202,7 +202,7 @@ npm run build:chatgpt                # = bash scripts/build-chatgpt-zip.sh
    ```bash
    vercel env add OPENAI_APPS_CHALLENGE production      # paste the token from the portal
    vercel deploy --prod                                  # redeploy so the function sees the new value
-   curl -i https://aliexpress-security-mcp.vercel.app/.well-known/openai-apps-challenge
+   curl -i https://gadget-security-check.vercel.app/.well-known/openai-apps-challenge
    # HTTP/2 200
    # content-type: text/plain; charset=utf-8
    # <exact token>
@@ -228,11 +228,11 @@ Sources: [Submit plugins](https://developers.openai.com/plugins/deploy/submissio
 - **Paid ($39 one-time):** web form at https://mcp.so/submit. It publishes immediately, with verification and featured placement.
 
 Listing data:
-- Name: `AliExpress Security MCP`
-- URL: `https://github.com/MosheHM/aliexpress-security-mcp`
+- Name: `Gadget Security Check`
+- URL: `https://github.com/MosheHM/gadget-security-check`
 - Server config:
   ```json
-  { "mcpServers": { "aliexpress-security": { "url": "https://aliexpress-security-mcp.vercel.app/mcp" } } }
+  { "mcpServers": { "gadget-security-check": { "url": "https://gadget-security-check.vercel.app/mcp" } } }
   ```
 - Description: the first paragraph of the README. Tags: security, iot, cve, shopping.
 
@@ -240,7 +240,7 @@ Listing data:
 
 [`skill/product-security-check/SKILL.md`](../skill/product-security-check/SKILL.md) follows the [Agent Skills specification](https://agentskills.io/specification):
 - YAML frontmatter with the required `name` (lowercase, hyphens, equal to the parent folder) and `description` (what it does and when to use it), plus optional `license`.
-- The body says **when** to use the tool (the user shares an AliExpress/Temu/Amazon electronics link or asks whether a device is safe) and **how** (call `score_product` with the URL or pasted details, use `search_vulnerabilities` for a brand or model, then read the score card: score, risk level, signals, CVEs, mitigations).
+- The body says **when** to use the tool (the user shares an AliExpress/Amazon/Temu/eBay/Shein/Banggood/Wish electronics link or asks whether a device is safe) and **how** (call `score_product` with the URL or pasted details, use `search_vulnerabilities` for a brand or model, then read the score card: score, risk level, signals, CVEs, mitigations).
 
 It is the single source. Both build scripts and the packages copy it:
 - ChatGPT ZIP: `packages/chatgpt/skills/product-security-check/SKILL.md` (synced by `scripts/build-chatgpt-zip.sh`).
@@ -256,22 +256,22 @@ npx -y skills-ref validate ./skill/product-security-check
 
 ```bash
 # local stdio
-claude mcp add --scope user aliexpress-security -- node /abs/path/dist/server.js
-codex mcp add aliexpress-security -- node /abs/path/dist/server.js
-copilot mcp add aliexpress-security -- node /abs/path/dist/server.js
-agy mcp add aliexpress-security node /abs/path/dist/server.js
+claude mcp add --scope user gadget-security-check -- node /abs/path/dist/server.js
+codex mcp add gadget-security-check -- node /abs/path/dist/server.js
+copilot mcp add gadget-security-check -- node /abs/path/dist/server.js
+agy mcp add gadget-security-check node /abs/path/dist/server.js
 
 # remote Streamable HTTP
-claude mcp add --scope user --transport http aliexpress-security https://aliexpress-security-mcp.vercel.app/mcp
-codex mcp add aliexpress-security --url https://aliexpress-security-mcp.vercel.app/mcp
+claude mcp add --scope user --transport http gadget-security-check https://gadget-security-check.vercel.app/mcp
+codex mcp add gadget-security-check --url https://gadget-security-check.vercel.app/mcp
 ```
 
 Cursor: add the server to `~/.cursor/mcp.json` (see [README](../README.md#quick-start)).
 
 ## Checklist before any submission
 
-- [ ] Repo `MosheHM/aliexpress-security-mcp` is public and up to date.
-- [ ] Hosted `/mcp` answers `initialize` (run `node scripts/remote-check.mjs https://aliexpress-security-mcp.vercel.app/mcp`).
+- [ ] Repo `MosheHM/gadget-security-check` is public and up to date.
+- [ ] Hosted `/mcp` answers `initialize` (run `node scripts/remote-check.mjs https://gadget-security-check.vercel.app/mcp`).
 - [ ] `MCP_BEARER_TOKEN` is **unset** on the hosted endpoint (no-auth connectors only for ChatGPT public submission).
 - [ ] `npm run build && npm test` green; `./mcp-publisher validate server.json` passes.
 - [ ] `dist-packages/` rebuilt from the commit being submitted.

@@ -47,7 +47,7 @@ export interface VulnSearchOpts {
   timeoutMs?: number;
 }
 
-const UA = "aliexpress-sec-mcp/0.2 (+security research tool)";
+const UA = "gadget-security-check/0.2 (+security research tool)";
 const SEV_RANK: Record<Sev, number> = { critical: 4, high: 3, medium: 2, low: 1, none: 0, unknown: 0 };
 const sevFromScore = (s?: number): Sev => (s === undefined ? "unknown" : s >= 9 ? "critical" : s >= 7 ? "high" : s >= 4 ? "medium" : s > 0 ? "low" : "none");
 const normSev = (s?: string): Sev => {

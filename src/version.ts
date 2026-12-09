@@ -1,2 +1,2 @@
-export const VERSION = "0.3.0";
-export const SERVER_NAME = "aliexpress-security-mcp";
+export const VERSION = "0.4.0";
+export const SERVER_NAME = "gadget-security-check";

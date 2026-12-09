@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gadget-security-check",
-  "version": "0.3.0",
-  "description": "Check whether a consumer electronics or IoT gadget is a security risk before you buy it. Get a 0-100 risk score, the risky signals, mitigations and matching public CVEs.",
+  "version": "0.4.0",
+  "description": "Check whether a gadget or electronics product from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or any other shop is a security risk before you buy it. Get a 0-100 risk score, risk signals, mitigations and matching public CVEs.",
   "author": {
     "name": "Moshe Haim Makies",
     "url": "https://github.com/MosheHM"
   },
-  "homepage": "https://aliexpress-security-mcp.vercel.app",
-  "repository": "https://github.com/MosheHM/aliexpress-security-mcp",
+  "homepage": "https://gadget-security-check.vercel.app",
+  "repository": "https://github.com/MosheHM/gadget-security-check",
   "license": "MIT",
   "keywords": [
     "security",
@@ -17,25 +17,26 @@
     "privacy",
     "smart home",
     "cameras",
-    "shopping"
+    "shopping",
+    "marketplace"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Gadget Security Check",
         "shortDescription": "Risk scores for IoT gadgets",
-        "longDescription": "Estimate the security and privacy risk of a consumer electronics or IoT product before you buy it: IP cameras, baby monitors, CarPlay adapters, GPS trackers, TV boxes, smart plugs, smart locks and Bluetooth audio.\n\nShare a product page link, or paste the listing title and specs. You get a 0-100 risk score with a confidence level, the product category it detected, the specific risk signals found (for example cloud-only P2P video, default credentials, unsigned firmware updates or an unsupported Android build), practical mitigations, and matching public vulnerabilities from NVD, CIRCL, the GitHub Advisory Database and the CISA Known Exploited Vulnerabilities catalog. You can also look up known vulnerabilities for a brand, chipset or product name.\n\nResults are heuristic estimates based on the listing text and public vulnerability data, not a security audit. Read-only: it never buys anything or signs in to any store. Independent project, not affiliated with any marketplace or brand.",
+        "longDescription": "Check whether a gadget is a security risk before you buy it. Share a product link or paste the listing title and specs, and get a 0-100 risk score for IP cameras, baby monitors, CarPlay adapters, GPS trackers, TV boxes, smart plugs, smart locks, Bluetooth audio and other connected electronics.\n\nWorks with product pages and listings from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops. When a shop blocks automatic page reads (AliExpress often does), paste the title and specs instead.\n\nYou get the score with a confidence level, the product category it detected, the specific risk signals found (for example cloud-only P2P video, default credentials, unsigned firmware updates or an unsupported Android build), practical mitigations, and matching public vulnerabilities from NVD, CIRCL, the GitHub Advisory Database and the CISA Known Exploited Vulnerabilities catalog. You can also look up known vulnerabilities for a brand, chipset or product name.\n\nResults are heuristic estimates based on the listing text and public vulnerability data, not a security audit. Read-only: it never buys anything or signs in to any store. Independent project: not affiliated with, endorsed by or sponsored by AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or any other store or brand.",
         "developerName": "Moshe Haim Makies",
         "category": "Security",
         "capabilities": [
-          "Score a product listing's security risk",
+          "Score a product's security risk from a link or pasted listing",
           "Look up known vulnerabilities for a brand or chipset",
           "Explain risk signals and mitigations"
         ],
-        "websiteURL": "https://aliexpress-security-mcp.vercel.app",
-        "supportURL": "https://github.com/MosheHM/aliexpress-security-mcp/issues",
-        "privacyPolicyURL": "https://github.com/MosheHM/aliexpress-security-mcp/blob/main/PRIVACY.md",
-        "termsOfServiceURL": "https://github.com/MosheHM/aliexpress-security-mcp/blob/main/TERMS.md",
+        "websiteURL": "https://gadget-security-check.vercel.app",
+        "supportURL": "https://github.com/MosheHM/gadget-security-check/issues",
+        "privacyPolicyURL": "https://github.com/MosheHM/gadget-security-check/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/MosheHM/gadget-security-check/blob/main/TERMS.md",
         "defaultPrompt": [
           "Is this baby monitor safe? \"1080P WiFi baby monitor, P2P cloud app, no hub needed, night vision\"",
           "Check the security of this wireless CarPlay adapter before I order it.",

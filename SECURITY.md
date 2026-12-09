@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability in this project
 
-Please report vulnerabilities in **aliexpress-security-mcp itself** privately, through GitHub's **"Report a vulnerability"** button (Security → Advisories) on this repository. Don't open a public issue. You should get an answer within 7 days.
+Please report vulnerabilities in **gadget-security-check itself** privately, through GitHub's **"Report a vulnerability"** button (Security → Advisories) on this repository. Don't open a public issue. You should get an answer within 7 days.
 
 ## Scope notes
 

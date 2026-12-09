@@ -1,14 +1,14 @@
-# 🛡️ AliExpress Security MCP
+# 🛡️ Gadget Security Check
 
-[![CI](https://github.com/MosheHM/aliexpress-security-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/MosheHM/aliexpress-security-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/MosheHM/gadget-security-check/actions/workflows/ci.yml/badge.svg)](https://github.com/MosheHM/gadget-security-check/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20stdio-blue)](https://modelcontextprotocol.io)
 [![MCP Apps](https://img.shields.io/badge/MCP%20Apps-score%20card-purple)](https://github.com/modelcontextprotocol/ext-apps)
-[![Live](https://img.shields.io/badge/live-aliexpress--security--mcp.vercel.app-black)](https://aliexpress-security-mcp.vercel.app)
+[![Live](https://img.shields.io/badge/live-gadget--security--check.vercel.app-black)](https://gadget-security-check.vercel.app)
 
 **An open-source MCP server that answers the question: "Is this cheap gadget a security risk?"**
 
-Give it an AliExpress, Temu, Amazon or Banggood product link, or paste the listing text. It returns:
+Give it a product link from **AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish** or any other shop, or paste the listing text. It returns:
 - a **0–100 security risk score** (low / medium / high);
 - documented red flags with mitigations and references;
 - **live CVE intelligence** from NVD, CIRCL, GitHub Security Advisories and CISA KEV;
@@ -16,9 +16,11 @@ Give it an AliExpress, Temu, Amazon or Banggood product link, or paste the listi
 
 Use it from ChatGPT, Claude, Cursor, Codex, Copilot or any MCP client. Run it locally over stdio, or remotely over Streamable HTTP.
 
-<p align="center"><img src="examples/screenshot-mcp-apps.png" width="560" alt="MCP Apps score card for a wireless CarPlay adapter: 88/100 high risk"></p>
+<p align="center"><img src="examples/screenshot-mcp-apps.png" width="560" alt="Gadget Security Check score card for a wireless CarPlay adapter: high risk"></p>
 
 ---
+
+> **Not affiliated with any store.** not affiliated with, endorsed by or sponsored by AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or any other store or brand. Store and brand names are trademarks of their owners and are used only to say which product pages the tool can read.
 
 ## Why this exists
 
@@ -50,8 +52,8 @@ All tools are **read-only** (`readOnlyHint: true`). The server never writes anyw
 ### 1. Use the hosted endpoint (nothing to install)
 
 ```
-https://aliexpress-security-mcp.vercel.app/mcp      (Streamable HTTP, no auth)
-https://aliexpress-security-mcp.vercel.app/health
+https://gadget-security-check.vercel.app/mcp      (Streamable HTTP, no auth)
+https://gadget-security-check.vercel.app/health
 ```
 
 > The public hosted instance is free and rate-limited. It runs with no AliExpress API keys and no headless browser, and makes one plain request to the page you give it. Marketplaces that answer with a bot check (AliExpress often does) give URL-only results. Paste the title/specs, or self-host with your own keys, for full results.
@@ -59,8 +61,8 @@ https://aliexpress-security-mcp.vercel.app/health
 ### 2. Run locally over stdio (full browser fetch)
 
 ```bash
-git clone https://github.com/MosheHM/aliexpress-security-mcp.git
-cd aliexpress-security-mcp
+git clone https://github.com/MosheHM/gadget-security-check.git
+cd gadget-security-check
 npm ci && npm run build
 cp .env.example .env && chmod 600 .env    # optional keys, see below
 ```
@@ -71,19 +73,19 @@ Add it to your client:
 // Claude Desktop / Cursor (~/.cursor/mcp.json) / any "mcpServers" config
 {
   "mcpServers": {
-    "aliexpress-security": {
+    "gadget-security-check": {
       "command": "node",
-      "args": ["/absolute/path/to/aliexpress-security-mcp/dist/server.js"]
+      "args": ["/absolute/path/to/gadget-security-check/dist/server.js"]
     }
   }
 }
 ```
 
 ```bash
-claude mcp add --scope user aliexpress-security -- node /abs/path/dist/server.js     # Claude Code
-codex mcp add aliexpress-security -- node /abs/path/dist/server.js                  # Codex CLI
-copilot mcp add aliexpress-security -- node /abs/path/dist/server.js                # GitHub Copilot CLI
-agy mcp add aliexpress-security node /abs/path/dist/server.js                       # Antigravity
+claude mcp add --scope user gadget-security-check -- node /abs/path/dist/server.js     # Claude Code
+codex mcp add gadget-security-check -- node /abs/path/dist/server.js                  # Codex CLI
+copilot mcp add gadget-security-check -- node /abs/path/dist/server.js                # GitHub Copilot CLI
+agy mcp add gadget-security-check node /abs/path/dist/server.js                       # Antigravity
 ```
 
 For the headless-browser fetch, install Chrome or Chromium (`npx @puppeteer/browsers install chrome@stable`) or set `CHROME_PATH`.
@@ -98,8 +100,8 @@ curl http://localhost:8080/health
 ### 4. Docker
 
 ```bash
-docker build -t aliexpress-security-mcp .
-docker run -p 8080:8080 --env-file .env aliexpress-security-mcp
+docker build -t gadget-security-check .
+docker run -p 8080:8080 --env-file .env gadget-security-check
 ```
 
 The image is a slim Node 22 image running as a non-root user, with a `HEALTHCHECK`. It has **no Chrome**: hosted mode relies on the AliExpress API plus plain fetch.
@@ -214,10 +216,10 @@ More JSON outputs are in [`examples/`](examples/). The legacy MCP-UI card: [`exa
 
 | Provider | Install path | Artifact / location |
 |---|---|---|
-| **Claude Desktop** (local, one-click) | Download `aliexpress-security-mcp.mcpb` and open it, or use Settings → Extensions → Install Extension | [`manifest.json`](manifest.json), built by `npm run build:mcpb` |
+| **Claude Desktop** (local, one-click) | Download `gadget-security-check.mcpb` and open it, or use Settings → Extensions → Install Extension | [`manifest.json`](manifest.json), built by `npm run build:mcpb` |
 | **Claude** (claude.ai, Cowork, Claude Code): directory | Remote server listed as an **MCP connector**, plus a **plugin bundle** (connector + skill) | [`packages/claude-plugin/`](packages/claude-plugin/) |
-| **Claude Code**: marketplace | `/plugin marketplace add MosheHM/aliexpress-security-mcp` then `/plugin install aliexpress-security --marketplace MosheHM/aliexpress-security-mcp` | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
-| **ChatGPT** (personal test) | Plugins → ＋ → Add custom MCP server → URL `https://aliexpress-security-mcp.vercel.app/mcp`, **No authentication** | none |
+| **Claude Code**: marketplace | `/plugin marketplace add MosheHM/gadget-security-check` then `/plugin install gadget-security-check --marketplace MosheHM/gadget-security-check` | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
+| **ChatGPT** (personal test) | Plugins → ＋ → Add custom MCP server → URL `https://gadget-security-check.vercel.app/mcp`, **No authentication** | none |
 | **ChatGPT + Codex**: universal plugin directory | Upload the plugin ZIP in the OpenAI submission portal; domain verification via `/.well-known/openai-apps-challenge` | [`packages/chatgpt/`](packages/chatgpt/), built by `npm run build:chatgpt` |
 | **Official MCP Registry** | `mcp-publisher login github && mcp-publisher publish` | [`server.json`](server.json) |
 | **mcp.so** | Free: comment on the intake issue. Paid: $39 one-time web form | none |
@@ -229,11 +231,11 @@ More JSON outputs are in [`examples/`](examples/). The legacy MCP-UI card: [`exa
 ChatGPT implements MCP Apps, so the score card renders inline.
 1. Go to ChatGPT → **Plugins** (Settings → Apps & Connectors on older UIs) → **＋** → **Add custom MCP server**.
 2. Fill in:
-   - Name: `AliExpress Security`
-   - URL: `https://aliexpress-security-mcp.vercel.app/mcp` (or your own deployment)
+   - Name: `Gadget Security Check`
+   - URL: `https://gadget-security-check.vercel.app/mcp` (or your own deployment)
    - Authentication: **No authentication**
 3. Accept the risk notice, then choose **Create**.
-4. In a chat, type `@AliExpress Security` and paste a product link or listing text.
+4. In a chat, type `@Gadget Security Check` and paste a product link or listing text.
 
 Availability of custom MCP servers depends on your ChatGPT plan and workspace policy. All tools are read-only, and `search`/`fetch` are provided for read-only/deep-research modes. For the public directory, the plugin is submitted as a **no-auth** connector, because public ChatGPT submissions accept OAuth or no authentication only (no API keys or bearer tokens). Optional API keys are server-side environment variables.
 
@@ -241,7 +243,7 @@ Availability of custom MCP servers depends on your ChatGPT plan and workspace po
 
 ```bash
 npm ci && npm run build
-npm run build:mcpb        # -> dist-packages/aliexpress-security-mcp.mcpb            (Claude Desktop)
+npm run build:mcpb        # -> dist-packages/gadget-security-check.mcpb            (Claude Desktop)
 npm run build:chatgpt     # -> dist-packages/gadget-security-check-chatgpt-plugin.zip   (ChatGPT / Codex directory)
 ```
 
@@ -254,7 +256,7 @@ npm ci
 npm run build
 npm test            # smoke (stdio, live sources, real AliExpress URL) + HTTP transport + UI render
 npm run test:http   # HTTP transport only (used in CI)
-node scripts/remote-check.mjs https://aliexpress-security-mcp.vercel.app/mcp
+node scripts/remote-check.mjs https://gadget-security-check.vercel.app/mcp
 ```
 
 Layout:

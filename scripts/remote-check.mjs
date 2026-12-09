@@ -1,13 +1,13 @@
 // Usage: node scripts/remote-check.mjs https://your-host/mcp
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-const url = new URL(process.argv[2] ?? "https://aliexpress-security-mcp.vercel.app/mcp");
+const url = new URL(process.argv[2] ?? "https://gadget-security-check.vercel.app/mcp");
 const t0 = Date.now();
 const c = new Client({ name: "remote-check", version: "1.0.0" }, { capabilities: { extensions: { "io.modelcontextprotocol/ui": { mimeTypes: ["text/html;profile=mcp-app"] } } } });
 await c.connect(new StreamableHTTPClientTransport(url));
 console.log("initialize:", c.getServerVersion(), `${Date.now() - t0}ms`);
 console.log("tools:", (await c.listTools()).tools.map((t) => t.name).join(", "));
-const tpl = await c.readResource({ uri: "ui://aliexpress-sec/score-card" });
+const tpl = await c.readResource({ uri: "ui://gadget-security/score-card" });
 console.log("ui resource:", tpl.contents[0].mimeType, tpl.contents[0].text.length, "chars");
 let t = Date.now();
 const v = await c.callTool({ name: "search_vulnerabilities", arguments: { query: "Hikvision", limit: 5 } }, undefined, { timeout: 120000 });

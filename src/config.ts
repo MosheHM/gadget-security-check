@@ -61,12 +61,12 @@ export const cfg = {
   headlessTimeoutMs: num("HEADLESS_TIMEOUT_MS", 60000),
   fetchTimeoutMs: num("FETCH_TIMEOUT_MS", 12000),
   liveCve: (str("LIVE_CVE") ?? "on") as "on" | "off",
-  cacheDir: str("CACHE_DIR") ?? (process.env.VERCEL ? "/tmp/aliexpress-sec-cache" : resolve(ROOT, "cache-data")),
+  cacheDir: str("CACHE_DIR") ?? (process.env.VERCEL ? "/tmp/gadget-security-cache" : resolve(ROOT, "cache-data")),
   cacheTtlHours: num("CACHE_TTL_HOURS", 6),
   // Stateless HTTP can't see the client's capabilities on tools/call, so don't embed the legacy card by default.
   legacyUi: (str("LEGACY_UI") ?? (IS_HTTP ? "never" : "auto")) as "auto" | "always" | "never",
   /** App origin declared on the MCP Apps UI resource (_meta.ui.domain). Override for self-hosted deployments. */
-  uiDomain: str("UI_DOMAIN") ?? "https://aliexpress-security-mcp.vercel.app",
+  uiDomain: str("UI_DOMAIN") ?? "https://gadget-security-check.vercel.app",
 };
 
 /** Which optional capabilities are configured (booleans only — never values). */

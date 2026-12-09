@@ -1,6 +1,6 @@
 # Security problems in cheap marketplace electronics (AliExpress & co.): research brief
 
-_Compiled 7 Dec 2026 for the `aliexpress-sec-mcp` scorer. Every source below was opened or found through web search while this was written. CVE IDs appear only where an advisory, CVE record or the original researcher confirmed them. Each section ends with the heuristic it feeds in `src/heuristics.ts`._
+_Compiled 7 Dec 2026 for the `gadget-security-check` scorer. Every source below was opened or found through web search while this was written. CVE IDs appear only where an advisory, CVE record or the original researcher confirmed them. Each section ends with the heuristic it feeds in `src/heuristics.ts`._
 
 ## TL;DR
 

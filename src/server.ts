@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * aliexpress-security-mcp entry point.
+ * gadget-security-check entry point.
  *   stdio (default):           node dist/server.js
  *   Streamable HTTP (hosted):  node dist/server.js --http      (or MCP_TRANSPORT=http; PORT, HOST)
  */

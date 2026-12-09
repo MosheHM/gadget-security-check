@@ -1,7 +1,7 @@
 {
-  "name": "aliexpress-security-mcp",
-  "version": "0.3.0",
-  "description": "MCP server that scores AliExpress / marketplace electronics for security risk (IoT cameras, CarPlay dongles, trackers, TV boxes...) with live CVE cross-reference (NVD, CIRCL, GitHub, CISA KEV) and an MCP Apps score card",
+  "name": "gadget-security-check",
+  "version": "0.4.0",
+  "description": "MCP server that scores consumer electronics and IoT gadgets from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops for security risk, with live CVE cross-reference (NVD, CIRCL, GitHub, CISA KEV) and an MCP Apps score card",
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
@@ -35,12 +35,12 @@
     "typescript": "^7.0.2"
   },
   "bin": {
-    "aliexpress-security-mcp": "dist/server.js"
+    "gadget-security-check": "dist/server.js"
   },
   "engines": {
     "node": ">=20"
   },
-  "mcpName": "io.github.MosheHM/aliexpress-security-mcp",
+  "mcpName": "io.github.MosheHM/gadget-security-check",
   "files": [
     "dist",
     "README.md",
@@ -51,11 +51,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MosheHM/aliexpress-security-mcp.git"
+    "url": "git+https://github.com/MosheHM/gadget-security-check.git"
   },
-  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp#readme",
+  "homepage": "https://github.com/MosheHM/gadget-security-check#readme",
   "bugs": {
-    "url": "https://github.com/MosheHM/aliexpress-security-mcp/issues"
+    "url": "https://github.com/MosheHM/gadget-security-check/issues"
   },
   "keywords": [
     "mcp",
@@ -63,7 +63,9 @@
     "mcp-server",
     "mcp-apps",
     "mcp-ui",
-    "aliexpress",
+    "marketplace",
+    "amazon",
+    "temu",
     "iot-security",
     "cve",
     "nvd",

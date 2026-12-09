@@ -1,16 +1,16 @@
 ---
 name: product-security-check
-description: Estimate the security risk of a consumer electronics or IoT product sold on AliExpress, Temu, Amazon or a similar marketplace. Use when the user shares a product link, pastes a listing, or asks whether a device (camera, baby monitor, CarPlay dongle, GPS tracker, TV box, smart lock, Bluetooth speaker) is safe, has vulnerabilities, or is a privacy risk.
+description: Estimate the security risk of a consumer electronics or IoT product sold on AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or a similar marketplace. Use when the user shares a product link, pastes a listing, or asks whether a device (camera, baby monitor, CarPlay dongle, GPS tracker, TV box, smart lock, Bluetooth speaker) is safe, has vulnerabilities, or is a privacy risk.
 license: MIT
 ---
 
 # Product security check
 
-Use the **aliexpress-security-mcp** tools to give the user a clear, evidence-based security risk score for a marketplace electronics product.
+Use the **gadget-security-check** tools to give the user a clear, evidence-based security risk score for a marketplace electronics product.
 
 ## When to use
 
-- The user shares a product link from AliExpress, Temu, Amazon, eBay or a similar marketplace.
+- The user shares a product link from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or a similar marketplace.
 - The user pastes a listing title or specifications for an electronic or IoT device.
 - The user asks things like "Is this camera safe?", "Does this dongle have security issues?", "Any CVEs for brand X model Y?"
 

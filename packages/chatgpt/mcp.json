@@ -3,7 +3,7 @@
   "mcpServers": {
     "gadget-security-check": {
       "type": "streamable-http",
-      "url": "https://aliexpress-security-mcp.vercel.app/mcp",
+      "url": "https://gadget-security-check.vercel.app/mcp",
       "extensions": {
         "com.openai": {
           "auth": { "type": "none" }

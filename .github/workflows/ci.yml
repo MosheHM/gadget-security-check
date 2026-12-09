@@ -29,8 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t aliexpress-security-mcp .
+      - run: docker build -t gadget-security-check .
       - run: |
-          docker run -d --name asm -p 8080:8080 aliexpress-security-mcp
+          docker run -d --name asm -p 8080:8080 gadget-security-check
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/health && exit 0; sleep 1; done
           docker logs asm; exit 1

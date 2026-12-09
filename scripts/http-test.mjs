@@ -41,13 +41,13 @@ check(Object.values(h.capabilities).every((v) => typeof v === "boolean" || ["on"
 
 const client = new Client({ name: "http-test", version: "1.0.0" }, { capabilities: { extensions: { "io.modelcontextprotocol/ui": { mimeTypes: ["text/html;profile=mcp-app"] } } } });
 await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
-check(client.getServerVersion()?.name === "aliexpress-security-mcp", "initialize over Streamable HTTP");
+check(client.getServerVersion()?.name === "gadget-security-check", "initialize over Streamable HTTP");
 const tools = (await client.listTools()).tools.map((t) => t.name).sort();
 console.log("tools:", tools.join(", "));
 check(["fetch", "list_heuristics", "score_product", "search", "search_vulnerabilities", "server_status"].every((t) => tools.includes(t)), "all tools listed (incl. search/fetch)");
 const sp = (await client.listTools()).tools.find((t) => t.name === "score_product");
-check(sp?._meta?.ui?.resourceUri === "ui://aliexpress-sec/score-card", "score_product carries MCP Apps _meta.ui.resourceUri");
-const tpl = await client.readResource({ uri: "ui://aliexpress-sec/score-card" });
+check(sp?._meta?.ui?.resourceUri === "ui://gadget-security/score-card", "score_product carries MCP Apps _meta.ui.resourceUri");
+const tpl = await client.readResource({ uri: "ui://gadget-security/score-card" });
 check(tpl.contents[0].mimeType === "text/html;profile=mcp-app" && tpl.contents[0].text.includes("McpExtApps"), "UI template served over HTTP");
 const lan = await client.callTool({ name: "score_product", arguments: { url: "http://192.168.1.1/" } });
 check(lan.isError === true && /only reads public product pages/.test(lan.content[0].text), "score_product refuses a private-network URL with a clear error (no score)");
@@ -71,7 +71,7 @@ if (sr[0]) {
 await client.close();
 
 const card = await (await fetch(`${base}/.well-known/mcp/server-card.json`)).json();
-check(card.serverInfo?.name === "aliexpress-security-mcp" && card.tools?.length >= 6, "/.well-known/mcp/server-card.json lists the tools");
+check(card.serverInfo?.name === "gadget-security-check" && card.tools?.length >= 6, "/.well-known/mcp/server-card.json lists the tools");
 const ct = await fetch(`${base}/mcp`, { method: "POST", headers: { "content-type": "text/plain" }, body: "{}" });
 check(ct.status === 415, "non-JSON Content-Type → 415");
 const { request } = await import("node:http");
@@ -116,7 +116,7 @@ const noAuth = await fetch(`http://127.0.0.1:${P2}/mcp`, { method: "POST", heade
 check(noAuth.status === 401, "MCP_BEARER_TOKEN set: missing token → 401");
 const withAuth = await fetch(`http://127.0.0.1:${P2}/mcp`, { method: "POST", headers: { ...hdr, authorization: `Bearer ${TOKEN}` }, body: JSON.stringify(init) });
 const wj = await withAuth.json();
-check(withAuth.status === 200 && wj.result?.serverInfo?.name === "aliexpress-security-mcp", "valid bearer token → initialize OK");
+check(withAuth.status === 200 && wj.result?.serverInfo?.name === "gadget-security-check", "valid bearer token → initialize OK");
 const health2 = await (await fetch(`http://127.0.0.1:${P2}/health`)).text();
 srv2.kill("SIGTERM");
 await new Promise((res) => srv2.on("exit", res));

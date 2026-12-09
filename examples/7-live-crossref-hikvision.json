@@ -7,7 +7,7 @@
     {
       "type": "resource",
       "resource": {
-        "uri": "ui://aliexpress-sec/score-card/mxdsof93",
+        "uri": "ui://gadget-security/score-card/mxdsof93",
         "mimeType": "text/html;profile=mcp-app",
         "_meta": {
           "mcpui.dev/ui-preferred-frame-size": [

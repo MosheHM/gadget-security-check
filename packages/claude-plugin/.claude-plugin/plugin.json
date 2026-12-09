@@ -1,23 +1,23 @@
 {
-  "name": "aliexpress-security",
-  "displayName": "AliExpress Security Scorer",
-  "version": "0.3.0",
-  "description": "Security risk score for consumer electronics and IoT gadgets sold on AliExpress, Temu or Amazon, with live CVE lookups and an interactive score card.",
+  "name": "gadget-security-check",
+  "displayName": "Gadget Security Check",
+  "version": "0.4.0",
+  "description": "Security risk score for consumer electronics and IoT gadgets from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops, with live CVE lookups and an interactive score card. Not affiliated with any store.",
   "author": {
     "name": "Moshe Haim Makies",
     "url": "https://github.com/MosheHM"
   },
-  "homepage": "https://github.com/MosheHM/aliexpress-security-mcp",
-  "repository": "https://github.com/MosheHM/aliexpress-security-mcp",
+  "homepage": "https://github.com/MosheHM/gadget-security-check",
+  "repository": "https://github.com/MosheHM/gadget-security-check",
   "license": "MIT",
   "keywords": [
     "security",
     "iot",
     "cve",
-    "aliexpress",
+    "marketplace",
     "shopping",
     "mcp"
   ],
   "icon": "icon.png",
-  "privacyPolicyUrl": "https://github.com/MosheHM/aliexpress-security-mcp/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/MosheHM/gadget-security-check/blob/main/PRIVACY.md"
 }

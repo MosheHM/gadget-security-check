@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AliExpress Security MCP</title>
+<title>Gadget Security Check</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;color:#1d2430}code,pre{background:#f2f4f7;border-radius:6px;padding:2px 6px}pre{padding:12px;overflow:auto}h1{margin-bottom:4px}.muted{color:#5b6472}</style></head>
 <body>
-<h1>🛡️ AliExpress Security MCP</h1>
-<p class="muted">An open-source MCP server that scores marketplace electronics (IP cameras, CarPlay dongles, GPS trackers, TV boxes, smart locks…) for security risk. It cross-references live CVE sources (NVD, CIRCL, GitHub, CISA KEV) and renders an MCP Apps score card.</p>
+<h1>🛡️ Gadget Security Check</h1>
+<p class="muted">An open-source MCP server that scores gadgets and electronics (IP cameras, CarPlay dongles, GPS trackers, TV boxes, smart locks…) for security risk. Works with product links or listings from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops. It cross-references live CVE sources (NVD, CIRCL, GitHub, CISA KEV) and renders an MCP Apps score card.</p>
 <h2>Connect</h2>
 <p>MCP endpoint (Streamable HTTP, no auth, read-only tools):</p>
 <pre id="ep">https://&lt;this-host&gt;/mcp</pre>
@@ -16,8 +16,8 @@
 <li><code>search</code> / <code>fetch</code>: the same data in the ChatGPT search/fetch format</li>
 <li><code>server_status</code>, <code>list_heuristics</code></li>
 </ul>
-<p>Operated by Moshe Haim Makies. Source, docs and self-hosting: <a href="https://github.com/MosheHM/aliexpress-security-mcp">github.com/MosheHM/aliexpress-security-mcp</a></p>
-<p><a href="https://github.com/MosheHM/aliexpress-security-mcp/blob/main/PRIVACY.md">Privacy Policy</a> · <a href="https://github.com/MosheHM/aliexpress-security-mcp/blob/main/TERMS.md">Terms of Service</a> · <a href="https://github.com/MosheHM/aliexpress-security-mcp/issues">Support</a></p>
-<p class="muted">The scores are heuristic estimates, not a penetration test. Hosted mode uses plain HTTP fetch or the official AliExpress API. It does not run a headless browser.</p>
+<p>Operated by Moshe Haim Makies. Source, docs and self-hosting: <a href="https://github.com/MosheHM/gadget-security-check">github.com/MosheHM/gadget-security-check</a></p>
+<p><a href="https://github.com/MosheHM/gadget-security-check/blob/main/PRIVACY.md">Privacy Policy</a> · <a href="https://github.com/MosheHM/gadget-security-check/blob/main/TERMS.md">Terms of Service</a> · <a href="https://github.com/MosheHM/gadget-security-check/issues">Support</a></p>
+<p class="muted">Independent project: not affiliated with, endorsed by or sponsored by AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or any other store or brand. The scores are heuristic estimates, not a penetration test. Hosted mode uses plain HTTP fetch or the official AliExpress API. It does not run a headless browser.</p>
 <script>document.getElementById("ep").textContent=location.origin+"/mcp"</script>
 </body></html>

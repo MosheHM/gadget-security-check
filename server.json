@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.MosheHM/aliexpress-security-mcp",
-  "title": "AliExpress Security Scorer",
-  "description": "Security risk score for AliExpress/marketplace electronics, with live CVE (NVD, CIRCL, KEV) lookups.",
+  "name": "io.github.MosheHM/gadget-security-check",
+  "title": "Gadget Security Check",
+  "description": "Security risk scores for gadgets from AliExpress, Amazon, Temu, eBay and more, with live CVE data.",
   "repository": {
-    "url": "https://github.com/MosheHM/aliexpress-security-mcp",
+    "url": "https://github.com/MosheHM/gadget-security-check",
     "source": "github"
   },
-  "websiteUrl": "https://aliexpress-security-mcp.vercel.app",
-  "version": "0.3.0",
+  "websiteUrl": "https://gadget-security-check.vercel.app",
+  "version": "0.4.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://aliexpress-security-mcp.vercel.app/mcp"
+      "url": "https://gadget-security-check.vercel.app/mcp"
     }
   ]
 }
