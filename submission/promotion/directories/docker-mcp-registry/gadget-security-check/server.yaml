@@ -1,0 +1,17 @@
+name: gadget-security-check
+type: remote
+meta:
+  category: security
+  tags:
+    - security
+    - iot
+    - cve
+    - shopping
+    - remote
+about:
+  title: Gadget Security Check
+  description: Security risk scores for gadgets from AliExpress, Amazon, Temu, eBay and more, with live CVE data (NVD, CIRCL, GitHub, CISA KEV).
+  icon: https://raw.githubusercontent.com/MosheHM/gadget-security-check/main/assets/icon.png
+remote:
+  transport_type: streamable-http
+  url: https://gadget-security-check.vercel.app/mcp

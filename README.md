@@ -36,6 +36,12 @@ Windsurf, Zed, Cline, Continue, JetBrains, Copilot CLI, Antigravity, Copilot Stu
 
 <p align="center"><img src="examples/screenshot-mcp-apps.png" width="560" alt="Gadget Security Check score card for a wireless CarPlay adapter: high risk"></p>
 
+## Listings
+
+<a href="https://glama.ai/mcp/servers/MosheHM/gadget-security-check"><img width="380" alt="Gadget Security Check MCP server" src="https://glama.ai/mcp/servers/MosheHM/gadget-security-check/badges/card.svg"></a>
+
+Browse the tools, see the quality score and try the server online on its [Glama listing](https://glama.ai/mcp/servers/MosheHM/gadget-security-check) (test it with [MCP Inspector](https://glama.ai/mcp/inspector)). It is also in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.MosheHM/gadget-security-check`.
+
 ---
 
 > **Not affiliated with any store.** not affiliated with, endorsed by or sponsored by AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish or any other store or brand. Store and brand names are trademarks of their owners and are used only to say which product pages the tool can read.
