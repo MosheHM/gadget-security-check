@@ -2,6 +2,7 @@
  * Streamable HTTP transport (stateless) for hosted deployments: ChatGPT connectors, registries, Docker, Vercel.
  * - POST /mcp     MCP JSON-RPC (Streamable HTTP, JSON responses, no session state)
  * - GET  /health  liveness + capability booleans (never values)
+ * - GET  /openapi.json, POST /v1/<tool>  optional OpenAPI/REST wrapper over the read-only tools
  * - GET  /        short JSON description
  * Each request gets a fresh McpServer + transport, so it scales horizontally and works on serverless.
  */
@@ -14,6 +15,7 @@ import { cfg, capabilities } from "./config.js";
 import { createServer } from "./mcp.js";
 import { log } from "./log.js";
 import { VERSION, SERVER_NAME } from "./version.js";
+import { callRestTool, isRestTool, openApiSpec } from "./restApi.js";
 
 const startedAt = Date.now();
 
@@ -155,6 +157,39 @@ export function openAiAppsChallenge(res: ServerResponse, method: string): void {
   res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" }).end(method === "HEAD" ? undefined : token);
 }
 
+/** REST/OpenAPI wrapper: same guards as /mcp (host, rate limit, auth, JSON only, body size, timeout). */
+async function handleRest(req: IncomingMessage & { body?: unknown }, res: ServerResponse, method: string, tool: string): Promise<void> {
+  if (!isRestTool(tool)) return json(res, 404, { error: "unknown tool", tools: ["score_product", "search_vulnerabilities", "list_heuristics"] });
+  if (method !== "POST") return json(res, 405, { error: "use POST with a JSON body" }, { Allow: "POST, OPTIONS" });
+  if (!hostAllowed(req)) return json(res, 403, { error: "Host header not allowed" });
+  const rl = rateLimited(clientIp(req));
+  if (rl.limited) return json(res, 429, { error: "Rate limit exceeded" }, { "Retry-After": String(rl.retryAfter) });
+  if (!authorized(req)) return json(res, 401, { error: "Unauthorized" }, { "WWW-Authenticate": "Bearer" });
+  if (!contentTypeOk(req)) return json(res, 415, { error: "Content-Type must be application/json" });
+  const declared = Number(req.headers["content-length"] ?? 0);
+  if (declared > cfg.maxBodyBytes) return json(res, 413, { error: "Request body too large" }, { Connection: "close" });
+  let body: unknown;
+  try {
+    body = await readBody(req);
+  } catch (e: any) {
+    return json(res, e?.status ?? 400, { error: e?.status === 413 ? "Request body too large" : "Invalid JSON" });
+  }
+  try {
+    const r = await Promise.race([
+      callRestTool(tool, body),
+      new Promise<never>((_, rej) => setTimeout(() => rej(Object.assign(new Error("timeout"), { status: 504 })), cfg.requestTimeoutMs).unref?.()),
+    ]);
+    return json(res, r.status, r.body);
+  } catch (e: any) {
+    if (e?.status === 504) return json(res, 504, { error: "Request timed out" });
+    // Schema validation errors from the MCP layer are the caller's fault.
+    const msg = String(e?.message ?? e);
+    if (/invalid|required|expected|validation/i.test(msg)) return json(res, 400, { error: msg.slice(0, 500) });
+    log("error", "rest request failed", { tool, err: msg });
+    return json(res, 500, { error: "Internal server error" });
+  }
+}
+
 /** Node (req, res) handler, usable from node:http, Express, or a Vercel Node function. */
 export async function handleHttp(req: IncomingMessage & { body?: unknown }, res: ServerResponse): Promise<void> {
   const reqId = randomUUID().slice(0, 8);
@@ -174,6 +209,14 @@ export async function handleHttp(req: IncomingMessage & { body?: unknown }, res:
   if (path === "/" && method === "GET") {
     return json(res, 200, { name: SERVER_NAME, version: VERSION, mcp: "/mcp", health: "/health", docs: "https://github.com/MosheHM/gadget-security-check" });
   }
+  if (path === "/openapi.json" && method === "GET") {
+    const proto = String(req.headers["x-forwarded-proto"] ?? "https").split(",")[0].trim();
+    const host = String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "");
+    const base = host ? `${/^[a-z]+$/.test(proto) ? proto : "https"}://${host.replace(/[^A-Za-z0-9.:-]/g, "")}` : "https://gadget-security-check.vercel.app";
+    return json(res, 200, await openApiSpec(base));
+  }
+  const rest = /^\/v1\/([a-z_]+)$/.exec(path);
+  if (rest) return handleRest(req, res, method, rest[1]);
   if (path !== "/mcp" && path !== "/api/mcp") return json(res, 404, { error: "not found" });
 
   if (!hostAllowed(req)) return rpcError(res, 403, -32000, "Forbidden: Host header not allowed");

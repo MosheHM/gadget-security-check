@@ -1,0 +1,12 @@
+# Self-host the Streamable HTTP server:  docker compose up -d   ->  http://localhost:8080/mcp
+services:
+  gadget-security-check:
+    build: .
+    # image: ghcr.io/moshehm/gadget-security-check:latest   # after the first tagged release
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Optional: NVD_API_KEY for higher NVD rate limits, GITHUB_TOKEN for GitHub advisories.
+      - NVD_API_KEY=${NVD_API_KEY:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    restart: unless-stopped

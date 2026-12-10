@@ -1,5 +1,6 @@
 // Offline unit tests (no network): relevance filter for stemmed CIRCL full-text CVE search.
 import { mentionsAllWords, jsonText } from "../dist/vulnSearch.js";
+import { links, decodeConfig, URL_MCP } from "./install-links.mjs";
 
 let failures = 0;
 const check = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) failures++; };
@@ -18,6 +19,20 @@ check(mentionsAllWords(shellyByProduct, "Shelly Plus"), "multi-word query: kept 
 check(!mentionsAllWords(shellyByProduct, "Shelly Pro"), "multi-word query: dropped when a word is missing");
 check(!mentionsAllWords(raw({ product: "x" }), "product"), "JSON field names are not matched");
 check(mentionsAllWords(lnk, "a b"), "query with only short words is not filtered");
+
+// One-click install links must embed the right URL and decode cleanly.
+for (const [k, v] of Object.entries(links())) {
+  if (k === "goose") { check(new URL(v.url.replace("goose:", "https:")).searchParams.get("url") === URL_MCP, "goose link carries the server URL"); continue; }
+  const cfg = decodeConfig(k, v.url);
+  check(cfg && cfg.url === URL_MCP, `${k} install link decodes to the server URL`);
+}
+// Static manifests that point at the server must agree on the URL and version.
+import { readFileSync } from "node:fs";
+const j = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
+const pkg = j("package.json");
+check(j("server.json").version === pkg.version && j("manifest.json").version === pkg.version && j("gemini-extension.json").version === pkg.version, "package.json, server.json, manifest.json and gemini-extension.json share one version");
+check(j("gemini-extension.json").mcpServers["gadget-security-check"].httpUrl === URL_MCP, "gemini-extension.json points at the hosted server");
+check(j("glama.json").maintainers.includes("MosheHM"), "glama.json lists the maintainer");
 
 console.log(`\n${failures ? "UNIT TEST FAILED" : "UNIT TEST PASSED"} (${failures} failures)`);
 process.exit(failures ? 1 : 0);

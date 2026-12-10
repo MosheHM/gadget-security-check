@@ -16,6 +16,24 @@ Give it a product link from **AliExpress, Amazon, Temu, eBay, Shein, Banggood, W
 
 Use it from ChatGPT, Claude, Cursor, Codex, Copilot or any MCP client. Run it locally over stdio, or remotely over Streamable HTTP.
 
+### One-click install
+
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Add%20MCP%20server-000000?logo=cursor&logoColor=white)](cursor://anysphere.cursor-deeplink/mcp/install?name=gadget-security-check&config=eyJ1cmwiOiJodHRwczovL2dhZGdldC1zZWN1cml0eS1jaGVjay52ZXJjZWwuYXBwL21jcCJ9)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install%20MCP%20server-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=gadget-security-check&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fgadget-security-check.vercel.app%2Fmcp%22%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install%20MCP%20server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=gadget-security-check&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fgadget-security-check.vercel.app%2Fmcp%22%7D&quality=insiders)
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=gadget-security-check&config=%7B%22url%22%3A%22https%3A%2F%2Fgadget-security-check.vercel.app%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+[![Add to LM Studio](https://img.shields.io/badge/LM_Studio-Add%20MCP%20server-5b5bd6)](lmstudio://add_mcp?name=gadget-security-check&config=eyJ1cmwiOiJodHRwczovL2dhZGdldC1zZWN1cml0eS1jaGVjay52ZXJjZWwuYXBwL21jcCJ9)
+[![Add to Goose](https://img.shields.io/badge/Goose-Add%20extension-f59e0b)](goose://extension?url=https%3A%2F%2Fgadget-security-check.vercel.app%2Fmcp&transport=streamable_http&id=gadget-security-check&name=Gadget%20Security%20Check&description=Security%20risk%20scores%20for%20gadgets%2C%20with%20live%20CVE%20lookups)
+
+```bash
+claude mcp add --transport http gadget-security-check https://gadget-security-check.vercel.app/mcp   # Claude Code
+codex mcp add gadget-security-check --url https://gadget-security-check.vercel.app/mcp               # Codex CLI
+gemini extensions install https://github.com/MosheHM/gadget-security-check                          # Gemini CLI
+npx skills add MosheHM/gadget-security-check                                                          # Agent Skill only
+```
+
+Windsurf, Zed, Cline, Continue, JetBrains, Copilot CLI, Antigravity, Copilot Studio, LangChain, OpenAI Agents SDK, Vercel AI SDK and more: see **[docs/INSTALL.md](docs/INSTALL.md)**. A plain REST/OpenAPI wrapper (`/openapi.json`, `POST /v1/score_product`) is also available.
+
 <p align="center"><img src="examples/screenshot-mcp-apps.png" width="560" alt="Gadget Security Check score card for a wireless CarPlay adapter: high risk"></p>
 
 ---
@@ -102,6 +120,7 @@ curl http://localhost:8080/health
 ```bash
 docker build -t gadget-security-check .
 docker run -p 8080:8080 --env-file .env gadget-security-check
+# or: docker compose up -d      (image on GHCR after the first tagged release: ghcr.io/moshehm/gadget-security-check)
 ```
 
 The image is a slim Node 22 image running as a non-root user, with a `HEALTHCHECK`. It has **no Chrome**: hosted mode relies on the AliExpress API plus plain fetch.
@@ -127,6 +146,8 @@ Render, Railway and Fly.io work with the Dockerfile as-is. Use them if you prefe
 | `/mcp` | `GET` / `DELETE` | `405`: the server keeps no SSE streams or sessions |
 | `/health` | `GET` | `{status, version, uptimeSec, capabilities}`, booleans only |
 | `/.well-known/mcp/server-card.json` | `GET` | Static server card (SEP-1649) generated from the real `tools/list`, for registries and scanners |
+| `/openapi.json` | `GET` | OpenAPI 3.0 description of the REST wrapper, generated from the real tool list |
+| `/v1/score_product`, `/v1/search_vulnerabilities`, `/v1/list_heuristics` | `POST` | Plain JSON REST wrapper over the read-only tools (same code, validation, SSRF guard and rate limit as `/mcp`); `400` on invalid input |
 
 Hardening:
 - Per-IP rate limit (`RATE_LIMIT_PER_MIN`, default 60). It is in-memory, per instance.
@@ -224,7 +245,7 @@ More JSON outputs are in [`examples/`](examples/). The legacy MCP-UI card: [`exa
 | **Official MCP Registry** | `mcp-publisher login github && mcp-publisher publish` | [`server.json`](server.json) |
 | **mcp.so** | Free: comment on the intake issue. Paid: $39 one-time web form | none |
 | **Agent CLIs** (Claude Code, Codex CLI, Cursor, Copilot CLI, Antigravity) | Local stdio or remote HTTP entry in the client's MCP config (see [Quick start](#quick-start)) | `dist/server.js` or the hosted URL |
-| **Agent Skill** (any skills-capable agent) | Copy [`skill/product-security-check/`](skill/product-security-check/) into the agent's skills folder; it is also bundled in the Claude and ChatGPT packages | [`skill/product-security-check/SKILL.md`](skill/product-security-check/SKILL.md) |
+| **Agent Skill** (any skills-capable agent) | Copy [`skills/product-security-check/`](skills/product-security-check/) into the agent's skills folder; it is also bundled in the Claude and ChatGPT packages | [`skills/product-security-check/SKILL.md`](skills/product-security-check/SKILL.md) |
 
 ### ChatGPT personal test
 

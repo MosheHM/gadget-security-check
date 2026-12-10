@@ -1,6 +1,6 @@
 {
   "name": "gadget-security-check",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "MCP server that scores consumer electronics and IoT gadgets from AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops for security risk, with live CVE cross-reference (NVD, CIRCL, GitHub, CISA KEV) and an MCP Apps score card",
   "main": "dist/server.js",
   "scripts": {

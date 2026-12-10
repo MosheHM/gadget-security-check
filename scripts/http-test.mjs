@@ -72,6 +72,22 @@ await client.close();
 
 const card = await (await fetch(`${base}/.well-known/mcp/server-card.json`)).json();
 check(card.serverInfo?.name === "gadget-security-check" && card.tools?.length >= 6, "/.well-known/mcp/server-card.json lists the tools");
+// --- OpenAPI / REST wrapper ---
+const oa = await (await fetch(`${base}/openapi.json`)).json();
+check(oa.openapi?.startsWith("3.0") && ["/v1/score_product", "/v1/search_vulnerabilities", "/v1/list_heuristics"].every((p) => oa.paths?.[p]?.post?.operationId) && oa.servers?.[0]?.url, "GET /openapi.json describes the REST tools (OpenAPI 3.0)");
+const restOk = await fetch(`${base}/v1/score_product`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: "Mini WiFi IP camera P2P default password", live: false }) });
+const restOkJson = await restOk.json();
+check(restOk.status === 200 && typeof restOkJson.score === "number" && restOkJson.band, `POST /v1/score_product returns the structured result (score ${restOkJson.score})`);
+const restLan = await fetch(`${base}/v1/score_product`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: "http://192.168.1.1/" }) });
+const restLanJson = await restLan.json();
+check(restLan.status === 400 && /only reads public product pages/.test(restLanJson.error ?? ""), "POST /v1/score_product refuses a private-network URL (400)");
+const restBad = await fetch(`${base}/v1/search_vulnerabilities`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: "x" }) });
+check(restBad.status === 400, "POST /v1/search_vulnerabilities rejects invalid input (400)");
+check((await fetch(`${base}/v1/score_product`)).status === 405 && (await fetch(`${base}/v1/nope`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).status === 404, "REST: GET is 405, unknown tool is 404");
+check((await fetch(`${base}/v1/list_heuristics`, { method: "POST", headers: { "content-type": "text/plain" }, body: "{}" })).status === 415, "REST: non-JSON content type is 415");
+const restH = await (await fetch(`${base}/v1/list_heuristics`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).json();
+check(Array.isArray(restH.categories) && restH.categories.length > 5, "POST /v1/list_heuristics returns categories");
+
 const ct = await fetch(`${base}/mcp`, { method: "POST", headers: { "content-type": "text/plain" }, body: "{}" });
 check(ct.status === 415, "non-JSON Content-Type → 415");
 const { request } = await import("node:http");

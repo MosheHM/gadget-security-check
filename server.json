@@ -8,11 +8,20 @@
     "source": "github"
   },
   "websiteUrl": "https://gadget-security-check.vercel.app",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://gadget-security-check.vercel.app/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/MosheHM/gadget-security-check/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }

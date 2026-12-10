@@ -16,7 +16,9 @@
     { "source": "/health", "destination": "/api/mcp" },
     { "source": "/healthz", "destination": "/api/mcp" },
     { "source": "/.well-known/mcp/server-card.json", "destination": "/api/mcp" },
-    { "source": "/.well-known/openai-apps-challenge", "destination": "/api/mcp" }
+    { "source": "/.well-known/openai-apps-challenge", "destination": "/api/mcp" },
+    { "source": "/openapi.json", "destination": "/api/mcp" },
+    { "source": "/v1/:tool", "destination": "/api/mcp" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }

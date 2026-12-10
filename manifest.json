@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "gadget-security-check",
   "display_name": "Gadget Security Check",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Security risk scores for gadgets from AliExpress, Amazon, Temu, eBay and more, with live CVE lookups and a score card.",
   "long_description": "Scores consumer electronics and IoT gadgets for security risk from a product link or pasted listing. Works with AliExpress, Amazon, Temu, eBay, Shein, Banggood, Wish and other shops (IP cameras, baby monitors, CarPlay dongles, GPS trackers, TV boxes, smart plugs and locks, Bluetooth audio). It combines research-backed heuristics with live CVE cross-referencing against NVD, CIRCL, GitHub Security Advisories and CISA KEV. Results are heuristic estimates, not a penetration test. Independent project, not affiliated with any store.",
   "author": {

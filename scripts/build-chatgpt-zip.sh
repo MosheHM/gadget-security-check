@@ -10,7 +10,7 @@ OUT="${1:-$ROOT/dist-packages/gadget-security-check-chatgpt-plugin.zip}"
 
 # Keep the bundled skill in sync with the canonical one.
 mkdir -p "$SRC/skills/product-security-check"
-cp "$ROOT/skill/product-security-check/SKILL.md" "$SRC/skills/product-security-check/SKILL.md"
+cp "$ROOT/skills/product-security-check/SKILL.md" "$SRC/skills/product-security-check/SKILL.md"
 
 for f in plugin.json mcp.json skills/product-security-check/SKILL.md assets/icon.png; do
   [ -f "$SRC/$f" ] || { echo "missing: packages/chatgpt/$f" >&2; exit 1; }

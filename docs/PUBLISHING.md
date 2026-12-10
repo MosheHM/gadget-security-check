@@ -22,7 +22,7 @@ How to get **Gadget Security Check** into every major LLM client and directory. 
 | ChatGPT Developer Mode (personal test) | Custom MCP server in your own ChatGPT | none (UI only) | ChatGPT plan that allows custom MCP servers |
 | mcp.so | Community directory listing | none (web form or GitHub issue) | Free (review) or $39 one-time (instant) |
 | Agent CLIs (Claude Code, Codex, Cursor, Copilot CLI, Antigravity) | Local stdio or remote HTTP entry in the client's MCP config | see [README](../README.md#quick-start) | none |
-| Agent Skill (shared) | Instructions on when and how to use the tools | [`skill/product-security-check/SKILL.md`](../skill/product-security-check/SKILL.md) | none |
+| Agent Skill (shared) | Instructions on when and how to use the tools | [`skills/product-security-check/SKILL.md`](../skills/product-security-check/SKILL.md) | none |
 
 > **Smithery is not a target.** Smithery stopped accepting new submissions, accounts and CLI publishing on 31 October 2026 and is now a curated directory.
 
@@ -175,7 +175,7 @@ The repo root has [`.claude-plugin/marketplace.json`](../.claude-plugin/marketpl
 packages/chatgpt/
 ├── plugin.json                             # Agent Plugins schema 1.0.0 + extensions.com.openai.interface
 ├── mcp.json                                # exactly one remote server, auth.type "none"
-├── skills/product-security-check/SKILL.md  # copy of skill/product-security-check/SKILL.md
+├── skills/product-security-check/SKILL.md  # copy of skills/product-security-check/SKILL.md
 ├── assets/icon.png                         # 512x512 square icon
 └── README.md                               # not included in the ZIP
 ```
@@ -247,7 +247,7 @@ Listing data:
 
 ## 6. Agent Skill (shared across providers)
 
-[`skill/product-security-check/SKILL.md`](../skill/product-security-check/SKILL.md) follows the [Agent Skills specification](https://agentskills.io/specification):
+[`skills/product-security-check/SKILL.md`](../skills/product-security-check/SKILL.md) follows the [Agent Skills specification](https://agentskills.io/specification):
 - YAML frontmatter with the required `name` (lowercase, hyphens, equal to the parent folder) and `description` (what it does and when to use it), plus optional `license`.
 - The body says **when** to use the tool (the user shares an AliExpress/Amazon/Temu/eBay/Shein/Banggood/Wish electronics link or asks whether a device is safe) and **how** (call `score_product` with the URL or pasted details, use `search_vulnerabilities` for a brand or model, then read the score card: score, risk level, signals, CVEs, mitigations).
 
@@ -258,7 +258,7 @@ It is the single source. Both build scripts and the packages copy it:
 Manual install for local agents: copy the folder to `~/.claude/skills/product-security-check/` (Claude Code), `~/.codex/skills/product-security-check/` (Codex), or upload it as a skill in claude.ai / ChatGPT where the plan supports custom skills.
 
 ```bash
-npx -y skills-ref validate ./skill/product-security-check
+npx -y skills-ref validate ./skills/product-security-check
 ```
 
 ## 7. Agent CLIs (stdio or remote)

@@ -1,0 +1,11 @@
+{
+  "name": "gadget-security-check",
+  "version": "0.5.0",
+  "description": "Security risk scores for consumer electronics and IoT gadgets (AliExpress, Amazon, Temu, eBay and more) with live CVE lookups from NVD, CIRCL, GitHub and CISA KEV.",
+  "mcpServers": {
+    "gadget-security-check": {
+      "httpUrl": "https://gadget-security-check.vercel.app/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -9,7 +9,7 @@ const rpc = async (method, params = {}) => {
 };
 console.log("==", base);
 const health = await (await fetch(`${base}/health`)).json();
-ok(health.status === "ok" && health.version === "0.4.0" && health.name === "gadget-security-check", `health ${health.name}@${health.version}`);
+ok(health.status === "ok" && /^\d+\.\d+\.\d+$/.test(health.version) && health.name === "gadget-security-check", `health ${health.name}@${health.version}`);
 const init = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "prod-check", version: "1" } });
 ok(init.serverInfo?.name === "gadget-security-check" && init.serverInfo?.title === "Gadget Security Check", `initialize serverInfo ${JSON.stringify(init.serverInfo)}`);
 const tools = (await rpc("tools/list")).tools;
