@@ -16,6 +16,10 @@ Give it a product link from **AliExpress, Amazon, Temu, eBay, Shein, Banggood, W
 
 Use it from ChatGPT, Claude, Cursor, Codex, Copilot or any MCP client. Run it locally over stdio, or remotely over Streamable HTTP.
 
+**Website:** https://gadget-security-check-site.vercel.app (source in [`site/`](site/): Next.js + Tailwind, with a [Remotion](https://www.remotion.dev) Player demo)
+
+<p align="center"><img src="submission/promotion/gadget-security-check-demo.gif" width="420" alt="Animated demo: a CarPlay adapter listing is scanned, risk signals and CVE IDs appear, and the risk gauge reaches 74 out of 100, high risk"></p>
+
 ### One-click install
 
 [![Add to Cursor](https://img.shields.io/badge/Cursor-Add%20MCP%20server-000000?logo=cursor&logoColor=white)](cursor://anysphere.cursor-deeplink/mcp/install?name=gadget-security-check&config=eyJ1cmwiOiJodHRwczovL2dhZGdldC1zZWN1cml0eS1jaGVjay52ZXJjZWwuYXBwL21jcCJ9)

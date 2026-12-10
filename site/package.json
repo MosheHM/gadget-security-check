@@ -1,0 +1,36 @@
+{
+  "name": "gadget-security-check-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marketing site for Gadget Security Check, with a Remotion Player demo in the hero.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "remotion:studio": "remotion studio remotion/index.ts",
+    "render:video": "remotion render remotion/index.ts ScanDemo ../submission/promotion/gadget-security-check-demo.mp4 --codec=h264 --crf=20",
+    "render:gif": "ffmpeg -y -i ../submission/promotion/gadget-security-check-demo.mp4 -vf \"fps=12,scale=540:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4\" ../submission/promotion/gadget-security-check-demo.gif",
+    "render:poster": "remotion still remotion/index.ts ScanDemo public/poster.png --frame=385 && remotion still remotion/index.ts OgImage public/og.png --frame=0"
+  },
+  "dependencies": {
+    "@remotion/player": "4.0.549",
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0"
+  }
+}

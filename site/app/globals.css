@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050d0a;
+  --color-surface: #0b1511;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-brand: #047857;
+  --color-brand-hover: #059669;
+  --color-glow: #34d399;
+  --color-mint: #6ee7b7;
+  --color-text: #e8f1ee;
+  --color-muted: #9bb0a9;
+  --color-crit: #ef4444;
+  --color-high: #f97316;
+  --color-med: #fbbf24;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgba(52, 211, 153, 0.35); }
+
+/* Ambient background: emerald glows plus a faint grid that fades out. */
+.bg-ambient {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(60rem 32rem at 80% -8%, rgba(4, 120, 87, 0.42), transparent 70%),
+    radial-gradient(40rem 26rem at -5% 30%, rgba(52, 211, 153, 0.1), transparent 70%);
+}
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 20%, #000 25%, transparent 100%);
+}
+
+.glass { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--color-line); backdrop-filter: blur(6px); }
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)); border: 1px solid var(--color-line); transition: border-color .25s, transform .25s, box-shadow .25s; }
+.card:hover { border-color: rgba(52, 211, 153, 0.4); box-shadow: 0 0 40px -12px rgba(52, 211, 153, 0.35); }
+.text-gradient { background: linear-gradient(120deg, #ecfdf5 10%, #6ee7b7 55%, #34d399 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Scroll reveal: only hidden once JS has marked the page as ready. */
+.reveal-ready [data-reveal] {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1), transform .8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+
+:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: 6px; }
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .animate-rise, .animate-float { animation: none !important; }
+  .card, .card:hover { transition: none; }
+}

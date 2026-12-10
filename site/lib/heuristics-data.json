@@ -1,0 +1,327 @@
+{
+ "bands": {
+  "medium": 35,
+  "high": 65
+ },
+ "referenceCount": 44,
+ "categories": [
+  {
+   "id": "carplay-dongle",
+   "label": "Wireless CarPlay / Android Auto adapter",
+   "baseScore": 68,
+   "issues": [
+    {
+     "severity": "critical",
+     "title": "Unauthenticated, unsigned firmware update over Wi-Fi"
+    },
+    {
+     "severity": "high",
+     "title": "Shared hardcoded Wi-Fi/root credentials across the model family"
+    },
+    {
+     "severity": "medium",
+     "title": "Hardcoded cloud (Alibaba/Aliyun) credentials and log uploads"
+    },
+    {
+     "severity": "high",
+     "title": "Unauthenticated Bluetooth services / outdated CarPlay stack"
+    },
+    {
+     "severity": "high",
+     "title": "CarPlay/AirPlay SDK RCE (AirBorne, CVE-2025-24132) unlikely to be patched"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "label": "IP / Wi-Fi security camera, baby monitor, video doorbell",
+   "baseScore": 60,
+   "issues": [
+    {
+     "severity": "critical",
+     "title": "Insecure P2P cloud relay (UID-based access)"
+    },
+    {
+     "severity": "high",
+     "title": "Default/hardcoded credentials and Telnet"
+    },
+    {
+     "severity": "high",
+     "title": "Weak account pairing / stills leaked by serial number"
+    },
+    {
+     "severity": "critical",
+     "title": "Shared white-label cloud platforms still being broken in 2026"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "gps-tracker",
+   "label": "GPS tracker (vehicle / kids / pets)",
+   "baseScore": 66,
+   "issues": [
+    {
+     "severity": "critical",
+     "title": "Hardcoded master password / broken API auth"
+    },
+    {
+     "severity": "high",
+     "title": "Universal default password 123456 and unencrypted HTTP"
+    },
+    {
+     "severity": "critical",
+     "title": "Tracker cloud platforms with mass-takeover flaws (2025–2026)"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "dashcam",
+   "label": "Dashcam",
+   "baseScore": 55,
+   "issues": [
+    {
+     "severity": "high",
+     "title": "Fixed default Wi-Fi password and unauthenticated file APIs"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "tv-box",
+   "label": "Android TV box / projector / tablet (AOSP, uncertified)",
+   "baseScore": 72,
+   "issues": [
+    {
+     "severity": "critical",
+     "title": "Pre-installed backdoor (BADBOX / BADBOX 2.0)"
+    },
+    {
+     "severity": "critical",
+     "title": "New generations keep appearing (Vo1d 2025, BADBOX 3.0 2026)"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "smart-plug",
+   "label": "Smart plug / switch / relay",
+   "baseScore": 42,
+   "issues": [
+    {
+     "severity": "medium",
+     "title": "Vendor-cloud dependency; white-label (Tuya-type) plugs had weak OTA/provisioning"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "smart-bulb",
+   "label": "Smart bulb / LED strip",
+   "baseScore": 38,
+   "issues": [
+    {
+     "severity": "medium",
+     "title": "Pairing flaws can leak your Wi-Fi password"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "usb-charging",
+   "label": "USB charger / cable / power bank",
+   "baseScore": 25,
+   "issues": [
+    {
+     "severity": "medium",
+     "title": "Malicious charger/cable can bypass phone USB-data prompts (ChoiceJacking)"
+    }
+   ]
+  },
+  {
+   "id": "car-head-unit",
+   "label": "Aftermarket car stereo / Android head unit",
+   "baseScore": 62,
+   "issues": [
+    {
+     "severity": "high",
+     "title": "Aftermarket infotainment named in the BADBOX 2.0 FBI PSA"
+    },
+    {
+     "severity": "high",
+     "title": "Head units are routinely rooted (Pwn2Own Automotive 2026)"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "bluetooth-audio",
+   "label": "Bluetooth earbuds / headphones / speaker",
+   "baseScore": 35,
+   "issues": [
+    {
+     "severity": "high",
+     "title": "Airoha-chipset audio: unauthenticated RACE protocol (headphone jacking)"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "smart-lock",
+   "label": "Smart lock / fingerprint lock",
+   "baseScore": 58,
+   "issues": [
+    {
+     "severity": "high",
+     "title": "TTLock/Sciener-platform locks: deleted or forged keys still open the lock"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  },
+  {
+   "id": "smart-home-hub",
+   "label": "Smart-home hub / gateway / sensor / smart lock",
+   "baseScore": 50,
+   "issues": [
+    {
+     "severity": "medium",
+     "title": "Always-on vendor cloud with broad network position"
+    },
+    {
+     "severity": "medium",
+     "title": "No published security-update period"
+    }
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "id": "white-label-cloud-2026",
+   "weight": 10,
+   "severity": "critical",
+   "title": "Companion platform with a 2026 public compromise / CISA advisory"
+  },
+  {
+   "id": "tracker-platforms",
+   "weight": 10,
+   "severity": "critical",
+   "title": "Tracker platform with mass-takeover research (SETracker / SinoTrack / TKSTAR)"
+  },
+  {
+   "id": "ttlock",
+   "weight": 8,
+   "severity": "high",
+   "title": "TTLock / Sciener app ecosystem"
+  },
+  {
+   "id": "airoha-chip",
+   "weight": 8,
+   "severity": "high",
+   "title": "Airoha Bluetooth audio chipset named"
+  },
+  {
+   "id": "badbox-models",
+   "weight": 6,
+   "severity": "high",
+   "title": "Model family named in BADBOX / T95 reports"
+  },
+  {
+   "id": "p2p-app",
+   "weight": 10,
+   "severity": "high",
+   "title": "Listing mentions a P2P / white-label camera app"
+  },
+  {
+   "id": "xiongmai",
+   "weight": 8,
+   "severity": "high",
+   "title": "XiongMai / HiSilicon white-label platform"
+  },
+  {
+   "id": "hikvision-dahua",
+   "weight": 4,
+   "severity": "medium",
+   "title": "Vendor with critical, actively exploited camera CVEs"
+  },
+  {
+   "id": "unlocked-free-content",
+   "weight": 14,
+   "severity": "critical",
+   "title": "FBI BADBOX 2.0 indicator: 'unlocked' / free-content device"
+  },
+  {
+   "id": "aosp-uncertified",
+   "weight": 6,
+   "severity": "high",
+   "title": "SoC/OS combo seen in pre-infected AOSP boxes"
+  },
+  {
+   "id": "wifi-hotspot",
+   "weight": 5,
+   "severity": "medium",
+   "title": "Device runs its own Wi-Fi hotspot"
+  },
+  {
+   "id": "remote-control",
+   "weight": 8,
+   "severity": "high",
+   "title": "Safety/privacy-critical remote functions (fuel cut-off / remote listening)"
+  },
+  {
+   "id": "sms-commands",
+   "weight": 4,
+   "severity": "medium",
+   "title": "SMS / cellular command channel"
+  },
+  {
+   "id": "kids-elderly",
+   "weight": 4,
+   "severity": "medium",
+   "title": "Product targets children/elderly — higher impact if breached"
+  },
+  {
+   "id": "tuya-cloud",
+   "weight": 3,
+   "severity": "low",
+   "title": "Tuya / Smart Life cloud ecosystem"
+  },
+  {
+   "id": "data-cable-magic",
+   "weight": 20,
+   "severity": "critical",
+   "title": "Listing advertises hidden/spy/implant functionality"
+  }
+ ]
+}
